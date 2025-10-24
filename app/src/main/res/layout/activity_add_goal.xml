@@ -71,7 +71,7 @@
                         android:contentDescription="@string/action_close"
                         android:padding="8dp"
                         android:src="@drawable/ic_close"
-                        app:tint="@color/text_primary" />
+                        app:tint="@color/accent_yellow" />
                 </LinearLayout>
 
                 <TextView

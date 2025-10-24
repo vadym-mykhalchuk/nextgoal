@@ -1,29 +1,44 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="16dp"
-    android:background="?android:attr/selectableItemBackground">
+    android:layout_marginVertical="8dp"
+    android:background="@drawable/bg_goal_card"
+    android:padding="20dp"
+    app:cardBackgroundColor="@android:color/transparent"
+    app:cardCornerRadius="22dp"
+    app:cardElevation="0dp">
 
-    <TextView
-        android:id="@+id/goalTitle"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Goal Title"
-        android:textSize="18sp"
-        android:textColor="#FFFFFF"/>
+        android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/goalProgress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="0 / 1000 грн"
-        android:textColor="#BDBDBD"/>
+        <TextView
+            android:id="@+id/goalTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Goal Title"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/goalDate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Очікувана дата: 23 листопада 2029"
-        android:textColor="#BDBDBD"/>
-</LinearLayout>
+        <TextView
+            android:id="@+id/goalProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="0 / 1000 грн"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/goalDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Очікувана дата: 23 листопада 2029"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

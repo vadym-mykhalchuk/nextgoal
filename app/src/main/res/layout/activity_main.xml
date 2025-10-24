@@ -222,8 +222,9 @@
         android:layout_marginBottom="96dp"
         android:backgroundTint="@color/accent_yellow"
         android:contentDescription="Add Goal"
-        android:src="@android:drawable/ic_input_add"
+        android:src="@drawable/ic_add_goal"
         app:borderWidth="0dp"
+        app:tint="@color/bg_dark"
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
         app:layout_constraintEnd_toEndOf="parent" />
 
