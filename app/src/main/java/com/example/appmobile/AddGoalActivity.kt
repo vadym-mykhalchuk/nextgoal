@@ -19,19 +19,18 @@ class AddGoalActivity : AppCompatActivity() {
         binding = ActivityAddGoalBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Кнопка "Зберегти"
         binding.saveGoalButton.setOnClickListener {
             saveGoal()
         }
 
-        // Кнопка "Скасувати"
-        binding.cancelButton.setOnClickListener {
-            finish() // Закриває активність
+        binding.closeButton.setOnClickListener {
+            finish()
         }
     }
 
     private fun saveGoal() {
         val goalTitle = binding.goalTitleInput.text.toString()
+        val goalDescription = binding.goalDescriptionInput.text.toString()
         val currentAmount = binding.currentAmountInput.text.toString().toIntOrNull()
         val targetAmount = binding.targetAmountInput.text.toString().toIntOrNull()
         val dailyContribution = binding.dailyContributionInput.text.toString().toIntOrNull()
@@ -53,7 +52,7 @@ class AddGoalActivity : AppCompatActivity() {
             val expectedDate = SimpleDateFormat("dd MMMM yyyy", Locale.getDefault()).format(calendar.time)
 
             // Створюємо нову ціль
-            val newGoal = FinancialGoal(goalTitle, currentAmount, targetAmount, 0, dailyContribution, expectedDate)
+            val newGoal = FinancialGoal(goalTitle, goalDescription, currentAmount, targetAmount, 0, dailyContribution, expectedDate)
 
             // Отримуємо SharedPreferences і додаємо нову ціль
             val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
