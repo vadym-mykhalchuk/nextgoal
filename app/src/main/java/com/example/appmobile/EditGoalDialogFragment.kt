@@ -22,6 +22,7 @@ class EditGoalDialogFragment(
 
         // Встановлюємо початкові значення в поля вводу
         binding.goalTitleInput.setText(goal.title)
+        binding.goalDescriptionInput.setText(goal.description)
         binding.goalAmountInput.setText(goal.targetAmount.toString())
         binding.dailyContributionInput.setText(goal.dailyContribution.toString())
         binding.currentAmountInput.setText(goal.savedAmount.toString())
@@ -38,6 +39,7 @@ class EditGoalDialogFragment(
 
             val updatedGoal = FinancialGoal(
                 binding.goalTitleInput.text.toString(),
+                binding.goalDescriptionInput.text.toString(),
                 newSavedAmount,
                 newTargetAmount,
                 newProgress,

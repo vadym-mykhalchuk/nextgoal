@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:text="Progress: 38%"
         android:textSize="16sp"
-        android:textColor="@color/yellow"
+        android:textColor="@color/accent_yellow"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="16dp"/>
