@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0B0D"
+    tools:context=".AddGoalActivity">
+
+    <!-- Заголовок -->
+    <TextView
+        android:id="@+id/goalDetailTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ціль"
+        android:textColor="#FFD100"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
+
+    <!-- Поле для введення назви мети -->
+    <EditText
+        android:id="@+id/goalTitleInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Назва мети"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#FFD100"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/goalDetailTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"
+        android:padding="12dp"/>
+
+    <!-- Поле для введення поточної суми -->
+    <EditText
+        android:id="@+id/currentAmountInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Поточна сума"
+        android:inputType="number"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#FFD100"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/goalTitleInput"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"
+        android:padding="12dp"/>
+
+    <!-- Поле для введення кінцевої суми -->
+    <EditText
+        android:id="@+id/targetAmountInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Кінцева сума"
+        android:inputType="number"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#FFD100"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/currentAmountInput"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"
+        android:padding="12dp"/>
+
+    <!-- Поле для введення щоденного внеску -->
+    <EditText
+        android:id="@+id/dailyContributionInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Щоденний внесок"
+        android:inputType="number"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#FFD100"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/targetAmountInput"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"
+        android:padding="12dp"/>
+
+    <!-- Кнопка для збереження цілі -->
+    <Button
+        android:id="@+id/saveGoalButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Зберегти"
+        android:textColor="#000000"
+        android:background="#FFD100"
+        app:layout_constraintTop_toBottomOf="@id/dailyContributionInput"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="32dp"
+        android:padding="16dp"/>
+
+    <!-- Кнопка для скасування -->
+    <Button
+        android:id="@+id/cancelButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Скасувати"
+        android:textColor="#000000"
+        android:background="#FF0000"
+        app:layout_constraintTop_toBottomOf="@id/saveGoalButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"
+        android:padding="16dp"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,114 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0B0D"
+    tools:context=".GoalDetailActivity">
+
+    <!-- Заголовок -->
+    <TextView
+        android:id="@+id/goalDetailTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Деталі мети"
+        android:textColor="#FFD100"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
+
+    <!-- Прогрес бар -->
+    <ProgressBar
+        android:id="@+id/goalProgressBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:max="100"
+        android:progress="0"
+        style="?android:attr/progressBarStyleHorizontal"
+        app:layout_constraintTop_toBottomOf="@id/goalDetailTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp" />
+
+    <!-- Прогрес по меті -->
+    <TextView
+        android:id="@+id/goalProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0 / 0 грн"
+        android:textColor="#FFD100"
+        android:textSize="18sp"
+        app:layout_constraintTop_toBottomOf="@id/goalProgressBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Залишок до мети -->
+    <TextView
+        android:id="@+id/goalRemaining"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Залишилось: 0 грн"
+        android:textColor="#FFD100"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/goalProgress"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Щоденний внесок -->
+    <TextView
+        android:id="@+id/dailyContribution"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Щоденний внесок: 0 грн"
+        android:textColor="#FFD100"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/goalRemaining"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Очікувана дата досягнення -->
+    <TextView
+        android:id="@+id/goalDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Очікувана дата досягнення: "
+        android:textColor="#FFD100"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/dailyContribution"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Кнопка редагування -->
+    <Button
+        android:id="@+id/editGoal"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Редагувати"
+        android:textColor="#000000"
+        android:background="#FFD100"
+        app:layout_constraintTop_toBottomOf="@id/goalDate"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
+
+    <!-- Кнопка поповнення -->
+    <Button
+        android:id="@+id/addContribution"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Поповнити"
+        android:textColor="#000000"
+        android:background="#FFD100"
+        app:layout_constraintTop_toBottomOf="@id/editGoal"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
