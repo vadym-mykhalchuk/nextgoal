@@ -106,7 +106,7 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.goalDays.text = if (it.dailyContribution > 0) daysRemaining.toString() else "—"
             binding.dailyContribution.text = "${formatNumber(it.dailyContribution)} грн"
             binding.goalDate.text = it.expectedDate
-            binding.goalSavedValue.setTextColor(
+            binding.goalProgress.setTextColor(
                 ContextCompat.getColor(
                     this,
                     if (isCompleted) R.color.accent_green else R.color.accent_yellow
