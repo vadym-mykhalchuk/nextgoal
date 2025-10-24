@@ -53,4 +53,19 @@
     <string name="settings_theme_value">Темна</string>
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
+
+    <string name="insights_title">Insights</string>
+    <string name="insights_subtitle">Аналітика ваших заощаджень</string>
+    <string name="insights_total_label">Всього</string>
+    <string name="insights_daily_label">Щодня</string>
+    <string name="insights_average_label">Середнє відкладення</string>
+    <string name="insights_chart_title">Динаміка накопичень</string>
+    <string name="insights_chart_range">Останні 30 днів</string>
+    <string name="insights_chart_empty">Додайте декілька цілей, щоб побачити динаміку накопичень</string>
+    <string name="insights_recent_title">Останні відкладення</string>
+    <string name="insights_recent_subtitle">Контролюйте прогрес за вашими активними цілями</string>
+    <string name="insights_recent_empty">Ще немає операцій відкладення</string>
+    <string name="insights_recent_date_unknown">Дата не вказана</string>
+    <string name="insights_amount_with_currency">%1$s грн</string>
+    <string name="insights_amount_positive_with_currency">+%1$s грн</string>
 </resources>

@@ -26,6 +26,9 @@
         <activity android:name=".AddGoalActivity" />
         <activity android:name=".GoalDetailActivity" />
         <activity
+            android:name=".InsightsActivity"
+            android:theme="@style/Theme.Appmobile" />
+        <activity
             android:name=".SettingsActivity"
             android:theme="@style/Theme.Appmobile" />
 
