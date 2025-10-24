@@ -28,10 +28,7 @@ class MainActivity : AppCompatActivity() {
             if (result.resultCode == RESULT_OK) {
                 val newGoal = result.data?.getSerializableExtra("newGoal") as? FinancialGoal
                 newGoal?.let {
-                    goals.add(it)
-                    goalAdapter.notifyItemInserted(goals.size - 1)
-                    saveGoals()
-                    updateSummaryData()
+                    loadGoals()
                 }
             }
         }
@@ -51,20 +48,17 @@ class MainActivity : AppCompatActivity() {
         }
         binding.goalsList.adapter = goalAdapter
 
-        loadGoals()
-
         binding.fab.setOnClickListener {
             addGoalLauncher.launch(Intent(this, AddGoalActivity::class.java))
         }
 
         setupBottomNavigation()
-
-        updateSummaryData()
     }
 
     override fun onResume() {
         super.onResume()
         binding.bottomNavigation.selectedItemId = R.id.nav_planner
+        loadGoals()
     }
 
     private fun setupBottomNavigation() {
@@ -97,11 +91,11 @@ class MainActivity : AppCompatActivity() {
         val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
         val goalsSet = sharedPreferences.getStringSet("goals", mutableSetOf())
 
-        goalsSet?.forEach { goalString ->
-            val goal = FinancialGoal.fromString(goalString)
-            goals.add(goal)
-        }
+        goals.clear()
+        goalsSet?.map { FinancialGoal.fromString(it) }?.let { goals.addAll(it) }
+        reorderGoals()
         goalAdapter.notifyDataSetChanged()
+        updateSummaryData()
     }
 
     private fun saveGoals() {
@@ -110,6 +104,17 @@ class MainActivity : AppCompatActivity() {
         val goalsSet = goals.map { it.toString() }.toSet()
         editor.putStringSet("goals", goalsSet)
         editor.apply()
+    }
+
+    private fun reorderGoals() {
+        if (goals.isEmpty()) return
+
+        val activeGoals = goals.filterNot { it.isCompleted() }
+        val completedGoals = goals.filter { it.isCompleted() }
+
+        goals.clear()
+        goals.addAll(activeGoals)
+        goals.addAll(completedGoals)
     }
 
     private fun updateSummaryData() {
@@ -140,6 +145,8 @@ class MainActivity : AppCompatActivity() {
         binding.averageProgress.text = "$averageProgress%"
         binding.totalSavings.text = "${formatNumber(totalSavings)} грн"
         binding.dailySavings.text = "${formatNumber(dailySavings)} грн"
+
+        saveGoals()
     }
 
     private fun formatNumber(value: Int): String = numberFormatter.format(value)
