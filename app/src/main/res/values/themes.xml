@@ -14,7 +14,7 @@
         <item name="colorSurface">@color/bg_surface</item>
         <item name="colorSurfaceVariant">@color/bg_surface_alt</item>
         <item name="colorOnSurface">@color/text_primary</item>
-        <item name="colorBackground">@color/bg_dark</item>
+        <item name="android:colorBackground">@color/bg_dark</item>
         <item name="colorOnBackground">@color/text_primary</item>
         <item name="colorOutline">@color/divider_dark</item>
     </style>
