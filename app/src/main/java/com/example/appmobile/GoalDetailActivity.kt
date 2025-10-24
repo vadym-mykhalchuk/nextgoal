@@ -6,6 +6,11 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.appmobile.databinding.GoalDetailActivityBinding
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
+import kotlin.math.ceil
+import kotlin.math.max
+import kotlin.math.roundToInt
 
 class GoalDetailActivity : AppCompatActivity() {
 
@@ -13,58 +18,92 @@ class GoalDetailActivity : AppCompatActivity() {
     private var goal: FinancialGoal? = null
     private var previousGoalState: String? = null
 
+    private val numberFormatter = DecimalFormat("#,###").apply {
+        decimalFormatSymbols = DecimalFormatSymbols().apply {
+            groupingSeparator = ' '
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Ініціалізація ViewBinding
         binding = GoalDetailActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Отримуємо переданий об'єкт
         goal = intent.getSerializableExtra("goal") as FinancialGoal
         previousGoalState = goal?.toString()
 
-        // Відображаємо деталі мети
-        goal?.let {
-            binding.goalDetailTitle.text = it.title
-            binding.goalProgressBar.progress = it.progress
-            binding.goalProgress.text = "${it.savedAmount} / ${it.targetAmount} грн"
-            binding.goalRemaining.text = "Залишилось: ${it.targetAmount - it.savedAmount} грн"
-            binding.dailyContribution.text = "Щоденний внесок: ${it.dailyContribution} грн"
-            binding.goalDate.text = "Очікувана дата досягнення: ${it.expectedDate}"
+        renderGoalDetails()
 
-        }
+        binding.closeButton.setOnClickListener { finish() }
 
-        // Кнопка для редагування мети
         binding.editGoal.setOnClickListener {
             showEditGoalDialog()
         }
 
-        // Кнопка для поповнення
         binding.addContribution.setOnClickListener {
             showContributionDialog()
         }
     }
 
-    // Вікно для поповнення
+    private fun renderGoalDetails() {
+        goal?.let {
+            val progress = if (it.targetAmount > 0) {
+                ((it.savedAmount.toDouble() / it.targetAmount.toDouble()) * 100).roundToInt().coerceIn(0, 100)
+            } else {
+                0
+            }
+            it.progress = progress
+            val remainingAmount = max(it.targetAmount - it.savedAmount, 0)
+            val daysRemaining = if (it.dailyContribution > 0) {
+                ceil(remainingAmount.toDouble() / it.dailyContribution.toDouble()).toInt()
+            } else {
+                0
+            }
+
+            binding.goalName.text = it.title
+            val description = it.description.trim()
+            binding.goalSubtitle.text = if (description.isNotEmpty()) {
+                description
+            } else {
+                getString(R.string.goal_target_label) + " ${it.expectedDate}"
+            }
+            binding.goalProgressPercent.text = "$progress%"
+            binding.goalProgressBar.setProgressCompat(progress, true)
+            binding.goalProgress.text = getString(
+                R.string.detail_saved_target,
+                formatNumber(it.savedAmount),
+                formatNumber(it.targetAmount)
+            )
+            binding.goalRemaining.text = "${formatNumber(remainingAmount)} грн"
+            binding.goalDays.text = if (it.dailyContribution > 0) daysRemaining.toString() else "—"
+            binding.dailyContribution.text = "${formatNumber(it.dailyContribution)} грн"
+            binding.goalDate.text = it.expectedDate
+
+            binding.recentEntryOneAmount.text = "+${formatNumber(it.dailyContribution)} грн"
+            binding.recentEntryTwoAmount.text = "+${formatNumber(it.dailyContribution)} грн"
+            binding.recentEntryThreeAmount.text = "+${formatNumber(it.dailyContribution * 2)} грн"
+        }
+    }
+
     private fun showContributionDialog() {
-        val options = arrayOf("Щоденний внесок: ${goal?.dailyContribution} грн", "Ввести суму вручну")
+        val defaultContribution = formatNumber(goal?.dailyContribution ?: 0)
+        val options = arrayOf("Щоденний внесок: $defaultContribution грн", "Ввести суму вручну")
         val builder = AlertDialog.Builder(this)
             .setTitle("Вибір внеску")
             .setItems(options) { _, which ->
                 when (which) {
                     0 -> {
-                        addContribution(goal?.dailyContribution ?: 0)  // Вибір стандартного щоденного внеску
+                        addContribution(goal?.dailyContribution ?: 0)
                     }
                     1 -> {
-                        showCustomContributionDialog()  // Вибір власної суми
+                        showCustomContributionDialog()
                     }
                 }
             }
         builder.show()
     }
 
-    // Вікно для введення власної суми внеску
     private fun showCustomContributionDialog() {
         val input = EditText(this)
         input.hint = "Введіть суму"
@@ -85,31 +124,20 @@ class GoalDetailActivity : AppCompatActivity() {
         builder.show()
     }
 
-    // Додавання внеску
     private fun addContribution(amount: Int) {
         goal?.let {
             it.savedAmount += amount
-            it.progress = ((it.savedAmount.toDouble() / it.targetAmount.toDouble()) * 100).toInt()
+            it.progress = if (it.targetAmount > 0) {
+                ((it.savedAmount.toDouble() / it.targetAmount.toDouble()) * 100).roundToInt().coerceIn(0, 100)
+            } else {
+                0
+            }
 
-            // Оновлюємо UI
-            updateUI()
-            saveGoalToPreferences()  // Зберігаємо оновлену ціль
+            renderGoalDetails()
+            saveGoalToPreferences()
         }
     }
 
-    // Оновлення UI після редагування мети
-    private fun updateUI() {
-        goal?.let {
-            binding.goalDetailTitle.text = it.title
-            binding.goalProgressBar.progress = it.progress
-            binding.goalProgress.text = "${it.savedAmount} / ${it.targetAmount} грн"
-            binding.goalRemaining.text = "Залишилось: ${it.targetAmount - it.savedAmount} грн"
-            binding.dailyContribution.text = "Щоденний внесок: ${it.dailyContribution} грн"
-            binding.goalDate.text = "Очікувана дата досягнення: ${it.expectedDate}"
-        }
-    }
-
-    // Зберігаємо оновлену мету в SharedPreferences
     private fun saveGoalToPreferences() {
         val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
         val goalsSet =
@@ -127,18 +155,16 @@ class GoalDetailActivity : AppCompatActivity() {
         previousGoalState = updatedGoalString
     }
 
-    // Вікно для редагування мети
     private fun showEditGoalDialog() {
         val editGoalDialog = EditGoalDialogFragment(goal!!) { updatedGoal ->
-            goal = updatedGoal // Оновлюємо ціль після редагування
-            updateUI()
-            saveGoalToPreferences()  // Зберігаємо оновлену ціль
+            goal = updatedGoal
+            renderGoalDetails()
+            saveGoalToPreferences()
             Toast.makeText(this, "Ціль оновлена", Toast.LENGTH_SHORT).show()
         }
         editGoalDialog.show(supportFragmentManager, "editGoalDialog")
     }
 
-    // Функція для виведення помилки
     private fun showError(message: String) {
         val builder = AlertDialog.Builder(this)
             .setTitle("Помилка")
@@ -146,4 +172,6 @@ class GoalDetailActivity : AppCompatActivity() {
             .setPositiveButton("OK", null)
         builder.show()
     }
+
+    private fun formatNumber(value: Int): String = numberFormatter.format(value)
 }

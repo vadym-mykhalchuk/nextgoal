@@ -6,12 +6,21 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.appmobile.databinding.ActivityMainBinding
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
+import kotlin.math.roundToInt
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var goalAdapter: GoalAdapter
     private val goals = mutableListOf<FinancialGoal>()
+
+    private val numberFormatter = DecimalFormat("#,###").apply {
+        decimalFormatSymbols = DecimalFormatSymbols().apply {
+            groupingSeparator = ' '
+        }
+    }
 
     private val addGoalLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -20,8 +29,8 @@ class MainActivity : AppCompatActivity() {
                 newGoal?.let {
                     goals.add(it)
                     goalAdapter.notifyItemInserted(goals.size - 1)
-                    saveGoals()  // Зберігаємо нову ціль в SharedPreferences
-                    updateSummaryData()  // Оновлюємо загальні дані
+                    saveGoals()
+                    updateSummaryData()
                 }
             }
         }
@@ -41,14 +50,12 @@ class MainActivity : AppCompatActivity() {
         }
         binding.goalsList.adapter = goalAdapter
 
-        // Зчитуємо збережені цілі при запуску
         loadGoals()
 
         binding.fab.setOnClickListener {
             addGoalLauncher.launch(Intent(this, AddGoalActivity::class.java))
         }
 
-        // Оновлюємо загальні дані (якщо цілі вже є)
         updateSummaryData()
     }
 
@@ -56,9 +63,8 @@ class MainActivity : AppCompatActivity() {
         val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
         val goalsSet = sharedPreferences.getStringSet("goals", mutableSetOf())
 
-        // Якщо є збережені цілі, додаємо їх в список
         goalsSet?.forEach { goalString ->
-            val goal = FinancialGoal.fromString(goalString)  // Створюємо об'єкт FinancialGoal з рядка
+            val goal = FinancialGoal.fromString(goalString)
             goals.add(goal)
         }
         goalAdapter.notifyDataSetChanged()
@@ -67,7 +73,7 @@ class MainActivity : AppCompatActivity() {
     private fun saveGoals() {
         val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
         val editor = sharedPreferences.edit()
-        val goalsSet = goals.map { it.toString() }.toSet()  // Перетворюємо цілі в рядки
+        val goalsSet = goals.map { it.toString() }.toSet()
         editor.putStringSet("goals", goalsSet)
         editor.apply()
     }
@@ -75,14 +81,32 @@ class MainActivity : AppCompatActivity() {
     private fun updateSummaryData() {
         var totalSavings = 0
         var dailySavings = 0
+        var progressSum = 0
 
         goals.forEach { goal ->
             totalSavings += goal.savedAmount
             dailySavings += goal.dailyContribution
+            val calculatedProgress = if (goal.targetAmount > 0) {
+                ((goal.savedAmount.toDouble() / goal.targetAmount.toDouble()) * 100).roundToInt().coerceIn(0, 100)
+            } else {
+                0
+            }
+            goal.progress = calculatedProgress
+            progressSum += calculatedProgress
         }
 
-        // Оновлюємо значення в UI
-        binding.totalSavings.text = "$totalSavings грн"
-        binding.dailySavings.text = "$dailySavings грн щодня"
+        val averageProgress = if (goals.isNotEmpty()) {
+            progressSum / goals.size
+        } else {
+            0
+        }
+
+        binding.activeGoals.text = getString(R.string.planner_active_goals, goals.size)
+        binding.activeGoalsCount.text = goals.size.toString()
+        binding.averageProgress.text = "$averageProgress%"
+        binding.totalSavings.text = "${formatNumber(totalSavings)} грн"
+        binding.dailySavings.text = "${formatNumber(dailySavings)} грн"
     }
+
+    private fun formatNumber(value: Int): String = numberFormatter.format(value)
 }

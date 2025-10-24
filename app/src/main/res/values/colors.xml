@@ -2,6 +2,20 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="yellow">#FFD100</color>
-    <color name="grey">#BDBDBD</color>
+
+    <color name="bg_dark">#08080B</color>
+    <color name="bg_surface">#121215</color>
+    <color name="bg_surface_alt">#18181C</color>
+    <color name="bg_surface_elevated">#1F1F24</color>
+
+    <color name="text_primary">#F5F5F7</color>
+    <color name="text_secondary">#A0A0A8</color>
+    <color name="text_muted">#6F7075</color>
+
+    <color name="accent_yellow">#FFD100</color>
+    <color name="accent_yellow_dark">#E5BC00</color>
+    <color name="accent_green">#4BD37B</color>
+
+    <color name="divider_dark">#26262C</color>
+    <color name="chip_surface">#262626</color>
 </resources>
