@@ -11,6 +11,7 @@ class GoalDetailActivity : AppCompatActivity() {
 
     private lateinit var binding: GoalDetailActivityBinding
     private var goal: FinancialGoal? = null
+    private var previousGoalState: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,6 +22,7 @@ class GoalDetailActivity : AppCompatActivity() {
 
         // Отримуємо переданий об'єкт
         goal = intent.getSerializableExtra("goal") as FinancialGoal
+        previousGoalState = goal?.toString()
 
         // Відображаємо деталі мети
         goal?.let {
@@ -31,9 +33,6 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.dailyContribution.text = "Щоденний внесок: ${it.dailyContribution} грн"
             binding.goalDate.text = "Очікувана дата досягнення: ${it.expectedDate}"
 
-            // Динамічно оновлюємо значення для SummaryCard
-            binding.totalSavings.text = "${it.savedAmount} грн"
-            binding.dailySavings.text = "${it.dailyContribution} грн щодня"
         }
 
         // Кнопка для редагування мети
@@ -107,24 +106,25 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.goalRemaining.text = "Залишилось: ${it.targetAmount - it.savedAmount} грн"
             binding.dailyContribution.text = "Щоденний внесок: ${it.dailyContribution} грн"
             binding.goalDate.text = "Очікувана дата досягнення: ${it.expectedDate}"
-            binding.totalSavings.text = "${it.savedAmount} грн"
-            binding.dailySavings.text = "${it.dailyContribution}"
         }
     }
 
     // Зберігаємо оновлену мету в SharedPreferences
     private fun saveGoalToPreferences() {
         val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
-        val editor = sharedPreferences.edit()
+        val goalsSet =
+            sharedPreferences.getStringSet("goals", mutableSetOf())?.toMutableSet() ?: mutableSetOf()
 
-        goal?.let {
-            editor.putString("goalTitle", it.title)
-            editor.putInt("currentAmount", it.savedAmount)
-            editor.putInt("targetAmount", it.targetAmount)
-            editor.putInt("dailyContribution", it.dailyContribution)
-            editor.putString("goalDate", it.expectedDate)
-            editor.apply()
-        }
+        val updatedGoalString = goal?.toString() ?: return
+
+        previousGoalState?.let { goalsSet.remove(it) }
+        goalsSet.add(updatedGoalString)
+
+        sharedPreferences.edit()
+            .putStringSet("goals", goalsSet)
+            .apply()
+
+        previousGoalState = updatedGoalString
     }
 
     // Вікно для редагування мети
