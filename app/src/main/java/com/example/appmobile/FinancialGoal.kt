@@ -13,6 +13,10 @@ data class FinancialGoal(
     var expectedDate: String       // Очікувана дата досягнення
 ) : Serializable {
 
+    fun isCompleted(): Boolean {
+        return targetAmount > 0 && savedAmount >= targetAmount
+    }
+
     companion object {
         fun fromString(goalString: String): FinancialGoal {
             val delimiter = if (goalString.contains("|")) "|" else ","

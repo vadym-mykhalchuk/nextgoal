@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import java.text.DecimalFormat
@@ -36,6 +37,7 @@ class GoalAdapter(
             0
         }
         goal.progress = progress
+        val isCompleted = goal.isCompleted()
 
         val remainingAmount = max(goal.targetAmount - goal.savedAmount, 0)
         val daysLeft = if (goal.dailyContribution > 0) {
@@ -52,7 +54,32 @@ class GoalAdapter(
             holder.itemView.context.getString(R.string.goal_target_label) + " ${goal.expectedDate}"
         }
         holder.goalSubtitle.text = subtitle
-        holder.goalProgressPercent.text = "$progress%"
+        val context = holder.itemView.context
+        holder.goalProgressPercent.text = if (isCompleted) {
+            context.getString(R.string.goal_completed_checkmark)
+        } else {
+            context.getString(R.string.goal_progress_percent, progress)
+        }
+        holder.goalProgressPercent.setBackgroundResource(
+            if (isCompleted) R.drawable.bg_progress_chip_completed else R.drawable.bg_progress_chip
+        )
+        holder.goalProgressPercent.setTextColor(
+            ContextCompat.getColor(
+                context,
+                if (isCompleted) R.color.accent_green else R.color.bg_dark
+            )
+        )
+        holder.goalProgressPercent.contentDescription = if (isCompleted) {
+            context.getString(R.string.detail_goal_completed)
+        } else {
+            context.getString(R.string.goal_progress_percent, progress)
+        }
+        holder.goalProgressBar.setIndicatorColor(
+            ContextCompat.getColor(
+                context,
+                if (isCompleted) R.color.accent_green else R.color.accent_yellow
+            )
+        )
         holder.goalProgressBar.setProgressCompat(progress, true)
         holder.goalAmount.text = "${formatCurrency(goal.savedAmount)} грн з ${formatCurrency(goal.targetAmount)} грн"
         holder.goalDailyContribution.text = "${formatCurrency(goal.dailyContribution)} грн"
@@ -62,6 +89,12 @@ class GoalAdapter(
             "—"
         }
         holder.goalSavedValue.text = "${formatCurrency(goal.savedAmount)} грн"
+        holder.goalSavedValue.setTextColor(
+            ContextCompat.getColor(
+                context,
+                if (isCompleted) R.color.accent_green else R.color.accent_yellow
+            )
+        )
         holder.goalTargetValue.text = "${formatCurrency(goal.targetAmount)} грн"
 
         holder.itemView.setOnClickListener { onGoalClick(goal) }
