@@ -1,10 +1,12 @@
 package com.example.appmobile
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.example.appmobile.databinding.GoalDetailActivityBinding
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
@@ -54,6 +56,7 @@ class GoalDetailActivity : AppCompatActivity() {
                 0
             }
             it.progress = progress
+            val isCompleted = it.isCompleted()
             val remainingAmount = max(it.targetAmount - it.savedAmount, 0)
             val daysRemaining = if (it.dailyContribution > 0) {
                 ceil(remainingAmount.toDouble() / it.dailyContribution.toDouble()).toInt()
@@ -68,7 +71,31 @@ class GoalDetailActivity : AppCompatActivity() {
             } else {
                 getString(R.string.goal_target_label) + " ${it.expectedDate}"
             }
-            binding.goalProgressPercent.text = "$progress%"
+            binding.goalProgressPercent.text = if (isCompleted) {
+                getString(R.string.goal_completed_checkmark)
+            } else {
+                getString(R.string.goal_progress_percent, progress)
+            }
+            binding.goalProgressPercent.setBackgroundResource(
+                if (isCompleted) R.drawable.bg_progress_chip_completed else R.drawable.bg_progress_chip
+            )
+            binding.goalProgressPercent.setTextColor(
+                ContextCompat.getColor(
+                    this,
+                    if (isCompleted) R.color.accent_green else R.color.bg_dark
+                )
+            )
+            binding.goalProgressPercent.contentDescription = if (isCompleted) {
+                getString(R.string.detail_goal_completed)
+            } else {
+                getString(R.string.goal_progress_percent, progress)
+            }
+            binding.goalProgressBar.setIndicatorColor(
+                ContextCompat.getColor(
+                    this,
+                    if (isCompleted) R.color.accent_green else R.color.accent_yellow
+                )
+            )
             binding.goalProgressBar.setProgressCompat(progress, true)
             binding.goalProgress.text = getString(
                 R.string.detail_saved_target,
@@ -79,6 +106,33 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.goalDays.text = if (it.dailyContribution > 0) daysRemaining.toString() else "—"
             binding.dailyContribution.text = "${formatNumber(it.dailyContribution)} грн"
             binding.goalDate.text = it.expectedDate
+            binding.goalProgress.setTextColor(
+                ContextCompat.getColor(
+                    this,
+                    if (isCompleted) R.color.accent_green else R.color.accent_yellow
+                )
+            )
+            binding.addContribution.apply {
+                val tintColor = if (isCompleted) {
+                    ContextCompat.getColor(this@GoalDetailActivity, R.color.chip_surface)
+                } else {
+                    ContextCompat.getColor(this@GoalDetailActivity, R.color.accent_yellow)
+                }
+                backgroundTintList = ColorStateList.valueOf(tintColor)
+                isEnabled = !isCompleted
+                alpha = if (isCompleted) 0.6f else 1f
+                text = if (isCompleted) {
+                    getString(R.string.detail_goal_completed)
+                } else {
+                    getString(R.string.detail_add_funds)
+                }
+                setTextColor(
+                    ContextCompat.getColor(
+                        this@GoalDetailActivity,
+                        if (isCompleted) R.color.text_secondary else R.color.bg_dark
+                    )
+                )
+            }
 
             binding.recentEntryOneAmount.text = "+${formatNumber(it.dailyContribution)} грн"
             binding.recentEntryTwoAmount.text = "+${formatNumber(it.dailyContribution)} грн"
@@ -87,6 +141,10 @@ class GoalDetailActivity : AppCompatActivity() {
     }
 
     private fun showContributionDialog() {
+        if (goal?.isCompleted() == true) {
+            Toast.makeText(this, getString(R.string.detail_goal_completed_message), Toast.LENGTH_SHORT).show()
+            return
+        }
         val defaultContribution = formatNumber(goal?.dailyContribution ?: 0)
         val options = arrayOf("Щоденний внесок: $defaultContribution грн", "Ввести суму вручну")
         val builder = AlertDialog.Builder(this)
@@ -126,6 +184,10 @@ class GoalDetailActivity : AppCompatActivity() {
 
     private fun addContribution(amount: Int) {
         goal?.let {
+            if (it.isCompleted()) {
+                Toast.makeText(this, getString(R.string.detail_goal_completed_message), Toast.LENGTH_SHORT).show()
+                return
+            }
             it.savedAmount += amount
             it.progress = if (it.targetAmount > 0) {
                 ((it.savedAmount.toDouble() / it.targetAmount.toDouble()) * 100).roundToInt().coerceIn(0, 100)
