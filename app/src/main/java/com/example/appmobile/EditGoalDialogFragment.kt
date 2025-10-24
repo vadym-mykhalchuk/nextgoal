@@ -28,11 +28,19 @@ class EditGoalDialogFragment(
 
         binding.saveButton.setOnClickListener {
             // Оновлюємо ціль
+            val newSavedAmount = binding.currentAmountInput.text.toString().toInt()
+            val newTargetAmount = binding.goalAmountInput.text.toString().toInt()
+            val newProgress = if (newTargetAmount != 0) {
+                (newSavedAmount.toDouble() / newTargetAmount.toDouble() * 100).toInt().coerceIn(0, 100)
+            } else {
+                0
+            }
+
             val updatedGoal = FinancialGoal(
                 binding.goalTitleInput.text.toString(),
-                binding.currentAmountInput.text.toString().toInt(),
-                binding.goalAmountInput.text.toString().toInt(),
-                goal.progress,  // Прогрес не змінюється при редагуванні
+                newSavedAmount,
+                newTargetAmount,
+                newProgress,
                 binding.dailyContributionInput.text.toString().toInt(),
                 goal.expectedDate  // Очікувана дата не змінюється
             )
