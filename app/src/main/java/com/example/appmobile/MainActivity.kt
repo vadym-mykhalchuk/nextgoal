@@ -6,6 +6,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.appmobile.databinding.ActivityMainBinding
+import android.widget.Toast
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import kotlin.math.roundToInt
@@ -56,7 +57,35 @@ class MainActivity : AppCompatActivity() {
             addGoalLauncher.launch(Intent(this, AddGoalActivity::class.java))
         }
 
+        setupBottomNavigation()
+
         updateSummaryData()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        binding.bottomNavigation.selectedItemId = R.id.nav_planner
+    }
+
+    private fun setupBottomNavigation() {
+        binding.bottomNavigation.selectedItemId = R.id.nav_planner
+
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_planner -> true
+                R.id.nav_settings -> {
+                    startActivity(Intent(this, SettingsActivity::class.java))
+                    overridePendingTransition(0, 0)
+                    true
+                }
+
+                else -> {
+                    Toast.makeText(this, R.string.nav_coming_soon, Toast.LENGTH_SHORT).show()
+                    binding.bottomNavigation.selectedItemId = R.id.nav_planner
+                    false
+                }
+            }
+        }
     }
 
     private fun loadGoals() {
