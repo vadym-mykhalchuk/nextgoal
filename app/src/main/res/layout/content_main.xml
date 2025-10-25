@@ -12,10 +12,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Progress: 38%"
-        android:textSize="16sp"
+        android:textAppearance="@style/TextAppearance.App.AmountMedium"
         android:textColor="@color/accent_yellow"
+        android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="16dp"/>
+        android:layout_marginTop="@dimen/spacing_md"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

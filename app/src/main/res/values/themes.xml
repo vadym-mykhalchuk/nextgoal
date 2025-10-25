@@ -17,6 +17,22 @@
         <item name="android:colorBackground">@color/bg_dark</item>
         <item name="colorOnBackground">@color/text_primary</item>
         <item name="colorOutline">@color/divider_dark</item>
+
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.App.Rounded12</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.App.Rounded12</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.App.Rounded12</item>
+
+        <item name="motionDurationShort2">180</item>
+        <item name="motionDurationMedium1">200</item>
+        <item name="motionDurationMedium2">220</item>
+        <item name="motionDurationLong2">260</item>
+        <item name="motionEasingStandard">cubic-bezier(0.25,0.8,0.25,1)</item>
+        <item name="motionEasingEmphasized">cubic-bezier(0.25,0.8,0.25,1)</item>
     </style>
 
     <style name="Theme.Appmobile" parent="Base.Theme.Appmobile" />
