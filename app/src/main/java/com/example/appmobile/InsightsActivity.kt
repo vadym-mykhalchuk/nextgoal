@@ -179,8 +179,6 @@ class InsightsActivity : AppCompatActivity() {
             ChartRange.LAST_30_DAYS -> getString(R.string.insights_range_30_days)
         }
         binding.chartTitle.text = getString(R.string.insights_chart_title) + " • " + rangeLabel
-        binding.dailyContributionLabel.text =
-            getString(R.string.insights_daily_contribution_chart_title) + " • " + rangeLabel
 
         if (depositsWithDate.isEmpty()) {
             binding.savingsTrendChart.apply {
@@ -188,13 +186,7 @@ class InsightsActivity : AppCompatActivity() {
                 xAxisLabels = emptyList()
                 yAxisLabels = emptyList()
             }
-            binding.dailyContributionChart.apply {
-                dataPoints = emptyList()
-                xAxisLabels = emptyList()
-                yAxisLabels = emptyList()
-            }
             binding.chartEmptyState.visibility = View.VISIBLE
-            binding.dailyContributionEmptyState.visibility = View.VISIBLE
             return
         }
 
@@ -210,20 +202,13 @@ class InsightsActivity : AppCompatActivity() {
             ChartRange.LAST_30_DAYS -> buildWindowLabels(rangeDays, WINDOW_SIZE_DAYS)
         }
 
-        val contributionDrawable = ensureDrawable(contributionPoints)
         val cumulativeDrawable = ensureDrawable(cumulativePoints)
-
-        binding.dailyContributionChart.apply {
-            dataPoints = contributionDrawable
-            xAxisLabels = xLabels
-        }
 
         binding.savingsTrendChart.apply {
             dataPoints = cumulativeDrawable
             xAxisLabels = xLabels
         }
         binding.chartEmptyState.visibility = View.GONE
-        binding.dailyContributionEmptyState.visibility = View.GONE
     }
 
     private fun calculateDaysAgo(timeInMillis: Long): Int {
@@ -302,11 +287,20 @@ class InsightsActivity : AppCompatActivity() {
             add(Calendar.DAY_OF_YEAR, -(rangeDays - 1))
         }
 
-        val formatter = SimpleDateFormat("EE", Locale.getDefault())
+        val dayNames = mapOf(
+            Calendar.MONDAY to "пон",
+            Calendar.TUESDAY to "вт",
+            Calendar.WEDNESDAY to "ср",
+            Calendar.THURSDAY to "чт",
+            Calendar.FRIDAY to "пт",
+            Calendar.SATURDAY to "сб",
+            Calendar.SUNDAY to "нд"
+        )
 
         return buildList(rangeDays) {
             repeat(rangeDays) {
-                add(formatter.format(calendar.time).uppercase(Locale.getDefault()))
+                val dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK)
+                add(dayNames[dayOfWeek] ?: "")
                 calendar.add(Calendar.DAY_OF_YEAR, 1)
             }
         }

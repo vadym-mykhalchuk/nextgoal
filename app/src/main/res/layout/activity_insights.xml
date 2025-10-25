@@ -222,32 +222,6 @@
                         android:layout_marginTop="@dimen/spacing_lg"
                         android:layout_marginBottom="@dimen/spacing_md"
                         app:dividerColor="@color/divider_dark" />
-
-                    <TextView
-                        android:id="@+id/dailyContributionLabel"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/insights_daily_contribution_chart_title"
-                        android:textAppearance="@style/TextAppearance.App.TitleSmall" />
-
-                    <com.example.appmobile.ui.DailyContributionChartView
-                        android:id="@+id/dailyContributionChart"
-                        android:layout_width="match_parent"
-                        android:layout_height="160dp"
-                        android:layout_marginTop="@dimen/spacing_sm"
-                        android:paddingStart="8dp"
-                        android:paddingEnd="8dp"
-                        android:paddingBottom="@dimen/spacing_base" />
-
-                    <TextView
-                        android:id="@+id/dailyContributionEmptyState"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_base"
-                        android:gravity="center"
-                        android:text="@string/insights_daily_contribution_empty"
-                        android:textAppearance="@style/TextAppearance.App.BodySecondary"
-                        android:visibility="gone" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
