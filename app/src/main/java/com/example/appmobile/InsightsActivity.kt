@@ -10,6 +10,12 @@ import com.example.appmobile.databinding.ActivityInsightsBinding
 import com.example.appmobile.storage.GoalStorage
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
+import java.util.concurrent.TimeUnit
+
+private enum class ChartRange { LAST_7_DAYS, LAST_30_DAYS }
 
 class InsightsActivity : AppCompatActivity() {
 
@@ -17,11 +23,16 @@ class InsightsActivity : AppCompatActivity() {
     private val goals = mutableListOf<FinancialGoal>()
     private val recentDeposits = mutableListOf<RecentDeposit>()
     private lateinit var recentDepositsAdapter: RecentDepositAdapter
+    private var selectedChartRange = ChartRange.LAST_30_DAYS
 
     private val numberFormatter = DecimalFormat("#,###").apply {
         decimalFormatSymbols = DecimalFormatSymbols().apply {
             groupingSeparator = ' '
         }
+    }
+
+    private val depositDateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).apply {
+        isLenient = false
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,6 +41,7 @@ class InsightsActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setupRecentDepositsList()
+        setupRangeToggle()
         setupBottomNavigation()
 
         loadGoals()
@@ -48,6 +60,23 @@ class InsightsActivity : AppCompatActivity() {
         binding.recentDepositsList.apply {
             layoutManager = LinearLayoutManager(this@InsightsActivity)
             adapter = recentDepositsAdapter
+        }
+    }
+
+    private fun setupRangeToggle() {
+        binding.chartRangeToggle.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+
+            val newRange = when (checkedId) {
+                R.id.rangeSevenDays -> ChartRange.LAST_7_DAYS
+                else -> ChartRange.LAST_30_DAYS
+            }
+
+            if (selectedChartRange != newRange) {
+                selectedChartRange = newRange
+            }
+
+            updateChart()
         }
     }
 
@@ -124,27 +153,118 @@ class InsightsActivity : AppCompatActivity() {
     }
 
     private fun updateChart() {
-        val cumulativeData = mutableListOf<Float>()
-        var runningTotal = 0
-        goals
-            .sortedBy { it.savedAmount }
-            .forEach { goal ->
-                runningTotal += goal.savedAmount
-                cumulativeData.add(runningTotal.toFloat())
-            }
-
-        val chartData = when {
-            cumulativeData.size >= 2 -> cumulativeData
-            cumulativeData.size == 1 -> listOf(0f, cumulativeData.first())
-            else -> emptyList()
+        val rangeDays = when (selectedChartRange) {
+            ChartRange.LAST_7_DAYS -> 7
+            ChartRange.LAST_30_DAYS -> 30
         }
 
-        if (chartData.isNotEmpty()) {
-            binding.savingsTrendChart.dataPoints = chartData
-            binding.chartEmptyState.visibility = View.GONE
-        } else {
+        val depositsWithDate = goals
+            .flatMap { it.recentDeposits }
+            .filter { it.amount > 0 }
+            .mapNotNull { deposit ->
+                val parsedDate = runCatching { depositDateFormat.parse(deposit.date) }.getOrNull()
+                    ?: return@mapNotNull null
+                val daysAgo = calculateDaysAgo(parsedDate.time)
+                if (daysAgo in 0 until rangeDays) {
+                    deposit.amount to daysAgo
+                } else {
+                    null
+                }
+            }
+
+        val rangeLabel = when (selectedChartRange) {
+            ChartRange.LAST_7_DAYS -> getString(R.string.insights_range_7_days)
+            ChartRange.LAST_30_DAYS -> getString(R.string.insights_range_30_days)
+        }
+        binding.chartTitle.text = getString(R.string.insights_chart_title) + " • " + rangeLabel
+        binding.dailyContributionLabel.text =
+            getString(R.string.insights_daily_contribution_chart_title) + " • " + rangeLabel
+
+        if (depositsWithDate.isEmpty()) {
             binding.savingsTrendChart.dataPoints = emptyList()
+            binding.dailyContributionChart.dataPoints = emptyList()
             binding.chartEmptyState.visibility = View.VISIBLE
+            binding.dailyContributionEmptyState.visibility = View.VISIBLE
+            return
+        }
+
+        val contributionPoints = when (selectedChartRange) {
+            ChartRange.LAST_7_DAYS -> buildDailySeries(rangeDays, depositsWithDate)
+            ChartRange.LAST_30_DAYS -> buildWindowSeries(rangeDays, 5, depositsWithDate)
+        }
+
+        val cumulativePoints = buildCumulativeSeries(contributionPoints)
+
+        binding.dailyContributionChart.dataPoints = ensureDrawable(contributionPoints)
+        binding.savingsTrendChart.dataPoints = ensureDrawable(cumulativePoints)
+        binding.chartEmptyState.visibility = View.GONE
+        binding.dailyContributionEmptyState.visibility = View.GONE
+    }
+
+    private fun calculateDaysAgo(timeInMillis: Long): Int {
+        val today = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        val target = Calendar.getInstance().apply {
+            this.timeInMillis = timeInMillis
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        val difference = today.timeInMillis - target.timeInMillis
+        return TimeUnit.MILLISECONDS.toDays(difference).toInt()
+    }
+
+    private fun buildDailySeries(
+        rangeDays: Int,
+        depositsWithDate: List<Pair<Int, Int>>
+    ): List<Float> {
+        val values = MutableList(rangeDays) { 0f }
+        depositsWithDate.forEach { (amount, daysAgo) ->
+            val index = rangeDays - daysAgo - 1
+            if (index in values.indices) {
+                values[index] += amount
+            }
+        }
+        return values
+    }
+
+    private fun buildWindowSeries(
+        rangeDays: Int,
+        windowSize: Int,
+        depositsWithDate: List<Pair<Int, Int>>
+    ): List<Float> {
+        val bucketCount = (rangeDays + windowSize - 1) / windowSize
+        val buckets = MutableList(bucketCount) { 0f }
+        depositsWithDate.forEach { (amount, daysAgo) ->
+            val position = rangeDays - daysAgo - 1
+            val bucketIndex = position / windowSize
+            if (bucketIndex in buckets.indices) {
+                buckets[bucketIndex] += amount
+            }
+        }
+        return buckets
+    }
+
+    private fun buildCumulativeSeries(values: List<Float>): List<Float> {
+        var runningTotal = 0f
+        return values.map { value ->
+            runningTotal += value
+            runningTotal
+        }
+    }
+
+    private fun ensureDrawable(values: List<Float>): List<Float> {
+        return if (values.size >= 2) {
+            values
+        } else if (values.size == 1) {
+            listOf(0f, values.first())
+        } else {
+            emptyList()
         }
     }
 
