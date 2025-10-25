@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.appmobile.databinding.ActivityInsightsBinding
+import com.example.appmobile.storage.GoalStorage
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 
@@ -82,10 +83,19 @@ class InsightsActivity : AppCompatActivity() {
     private fun loadGoals() {
         goals.clear()
         val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
-        val goalsSet = sharedPreferences.getStringSet("goals", emptySet())
-        goalsSet?.forEach { goalString ->
-            goals.add(FinancialGoal.fromString(goalString))
+        val storedGoals = GoalStorage.loadGoals(sharedPreferences)
+
+        if (storedGoals.isEmpty()) {
+            val legacyGoals = sharedPreferences.getStringSet(GoalStorage.LEGACY_GOALS_KEY, emptySet())
+            if (!legacyGoals.isNullOrEmpty()) {
+                val migratedGoals = legacyGoals.map { FinancialGoal.fromString(it) }
+                goals.addAll(migratedGoals)
+                GoalStorage.saveGoals(sharedPreferences, goals)
+                return
+            }
         }
+
+        goals.addAll(storedGoals)
     }
 
     private fun updateInsights() {
