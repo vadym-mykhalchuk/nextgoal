@@ -2,7 +2,7 @@ package com.example.appmobile
 
 import android.app.Dialog
 import android.os.Bundle
-import android.view.Window
+import android.view.ViewGroup
 import androidx.fragment.app.DialogFragment
 import androidx.core.widget.doAfterTextChanged
 import com.example.appmobile.databinding.DialogEditGoalBinding
@@ -23,8 +23,8 @@ class EditGoalDialogFragment(
         val dialog = Dialog(requireContext())
         dialog.setContentView(binding.root)
         dialog.window?.setLayout(
-            Window.LayoutParams.MATCH_PARENT,
-            Window.LayoutParams.WRAP_CONTENT
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
         )
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
