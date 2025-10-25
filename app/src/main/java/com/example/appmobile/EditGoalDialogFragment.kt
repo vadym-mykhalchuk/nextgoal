@@ -52,7 +52,8 @@ class EditGoalDialogFragment(
                 newTargetAmount,
                 newProgress,
                 binding.dailyContributionInput.text.toString().toIntOrNull() ?: 0,
-                goal.expectedDate  // Очікувана дата не змінюється
+                goal.expectedDate,  // Очікувана дата не змінюється
+                goal.recentDeposits.map { it.copy() }.toMutableList()
             )
 
             // Передаємо оновлену ціль назад

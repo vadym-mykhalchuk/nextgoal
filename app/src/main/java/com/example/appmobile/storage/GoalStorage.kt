@@ -2,6 +2,7 @@ package com.example.appmobile.storage
 
 import android.content.SharedPreferences
 import com.example.appmobile.FinancialGoal
+import com.example.appmobile.RecentDeposit
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -12,6 +13,16 @@ object GoalStorage {
     fun serialize(goals: List<FinancialGoal>): String {
         val jsonArray = JSONArray()
         goals.forEach { goal ->
+            val recentDepositsArray = JSONArray()
+            goal.recentDeposits.forEach { deposit ->
+                recentDepositsArray.put(
+                    JSONObject()
+                        .put("title", deposit.title)
+                        .put("amount", deposit.amount)
+                        .put("date", deposit.date)
+                )
+            }
+
             val jsonObject = JSONObject()
                 .put("title", goal.title)
                 .put("description", goal.description)
@@ -20,6 +31,7 @@ object GoalStorage {
                 .put("progress", goal.progress)
                 .put("dailyContribution", goal.dailyContribution)
                 .put("expectedDate", goal.expectedDate)
+                .put("recentDeposits", recentDepositsArray)
             jsonArray.put(jsonObject)
         }
         return jsonArray.toString()
@@ -34,6 +46,21 @@ object GoalStorage {
         val jsonArray = JSONArray(json)
         for (index in 0 until jsonArray.length()) {
             val jsonObject = jsonArray.optJSONObject(index) ?: continue
+            val deposits = mutableListOf<RecentDeposit>()
+            val depositsArray = jsonObject.optJSONArray("recentDeposits")
+            if (depositsArray != null) {
+                for (depositIndex in 0 until depositsArray.length()) {
+                    val depositObject = depositsArray.optJSONObject(depositIndex) ?: continue
+                    deposits.add(
+                        RecentDeposit(
+                            title = depositObject.optString("title"),
+                            amount = depositObject.optInt("amount"),
+                            date = depositObject.optString("date")
+                        )
+                    )
+                }
+            }
+
             goals.add(
                 FinancialGoal(
                     title = jsonObject.optString("title"),
@@ -42,7 +69,8 @@ object GoalStorage {
                     targetAmount = jsonObject.optInt("targetAmount"),
                     progress = jsonObject.optInt("progress"),
                     dailyContribution = jsonObject.optInt("dailyContribution"),
-                    expectedDate = jsonObject.optString("expectedDate")
+                    expectedDate = jsonObject.optString("expectedDate"),
+                    recentDeposits = deposits
                 )
             )
         }

@@ -25,6 +25,8 @@
     <string name="detail_recent_savings">Останні відкладення</string>
     <string name="detail_edit">Редагувати</string>
     <string name="detail_add_funds">Поповнити</string>
+    <string name="detail_recent_empty">Ще немає внесків для цієї цілі</string>
+    <string name="detail_recent_deposit_title">Поповнення цілі</string>
 
     <string name="add_goal_title">Нова мета</string>
     <string name="add_goal_name_hint">Наприклад: Квартира у Львові</string>

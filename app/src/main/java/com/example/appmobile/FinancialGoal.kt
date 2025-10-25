@@ -10,7 +10,8 @@ data class FinancialGoal(
     var targetAmount: Int,          // Цільова сума
     var progress: Int,              // Прогрес від 0 до 100
     var dailyContribution: Int,     // Щоденний внесок
-    var expectedDate: String       // Очікувана дата досягнення
+    var expectedDate: String,       // Очікувана дата досягнення
+    var recentDeposits: MutableList<RecentDeposit> = mutableListOf()
 ) : Serializable {
 
     fun isCompleted(): Boolean {
@@ -43,6 +44,12 @@ data class FinancialGoal(
                 )
             }
         }
+    }
+
+    fun deepCopy(): FinancialGoal {
+        return copy(
+            recentDeposits = recentDeposits.map { it.copy() }.toMutableList()
+        )
     }
 
     override fun toString(): String {
