@@ -7,8 +7,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.appmobile.databinding.ActivityMainBinding
 import android.widget.Toast
-import java.text.DecimalFormat
-import java.text.DecimalFormatSymbols
 import kotlin.math.roundToInt
 
 class MainActivity : AppCompatActivity() {
@@ -16,12 +14,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var goalAdapter: GoalAdapter
     private val goals = mutableListOf<FinancialGoal>()
-
-    private val numberFormatter = DecimalFormat("#,###").apply {
-        decimalFormatSymbols = DecimalFormatSymbols().apply {
-            groupingSeparator = ' '
-        }
-    }
 
     private val addGoalLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -118,13 +110,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateSummaryData() {
-        var totalSavings = 0
-        var dailySavings = 0
         var progressSum = 0
 
         goals.forEach { goal ->
-            totalSavings += goal.savedAmount
-            dailySavings += goal.dailyContribution
             val calculatedProgress = if (goal.targetAmount > 0) {
                 ((goal.savedAmount.toDouble() / goal.targetAmount.toDouble()) * 100).roundToInt().coerceIn(0, 100)
             } else {
@@ -142,12 +130,9 @@ class MainActivity : AppCompatActivity() {
 
         binding.activeGoals.text = getString(R.string.planner_active_goals, goals.size)
         binding.activeGoalsCount.text = goals.size.toString()
-        binding.averageProgress.text = "$averageProgress%"
-        binding.totalSavings.text = "${formatNumber(totalSavings)} грн"
-        binding.dailySavings.text = "${formatNumber(dailySavings)} грн"
+        binding.averageProgress.text = getString(R.string.goal_progress_percent, averageProgress)
+        binding.averageProgressIndicator.setProgressCompat(averageProgress, true)
 
         saveGoals()
     }
-
-    private fun formatNumber(value: Int): String = numberFormatter.format(value)
 }
