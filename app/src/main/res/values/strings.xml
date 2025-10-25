@@ -37,6 +37,17 @@
     <string name="add_goal_create">Створити мету</string>
     <string name="action_close">Закрити</string>
 
+    <string name="edit_goal_title">Редагування мети</string>
+    <string name="edit_goal_subtitle">Оновіть параметри вашої заощаджувальної цілі</string>
+    <string name="edit_goal_section_primary">Основні деталі</string>
+    <string name="edit_goal_section_primary_hint">Уточніть назву та опишіть, чому ви накопичуєте</string>
+    <string name="edit_goal_section_progress">Прогрес заощаджень</string>
+    <string name="edit_goal_progress_label">Поточний прогрес</string>
+    <string name="edit_goal_progress_summary">Залишилось %1$s грн до мети</string>
+    <string name="edit_goal_progress_empty">Вкажіть цільову суму, щоб побачити прогрес</string>
+    <string name="edit_goal_daily_suffix">грн/день</string>
+    <string name="edit_goal_save">Оновити ціль</string>
+
     <string name="nav_planner">Planner</string>
     <string name="nav_map">Map</string>
     <string name="nav_insights">Insights</string>
