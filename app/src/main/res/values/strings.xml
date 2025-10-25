@@ -2,12 +2,9 @@
     <string name="app_name">PlaniFy</string>
 
     <string name="planner_title">Планер</string>
-    <string name="planner_active_goals">%1$d активних цілей заощаджень</string>
-    <string name="summary_total_label">Загалом заощаджено</string>
-    <string name="summary_daily_label">Щодня</string>
-    <string name="summary_goals_label">Активні цілі</string>
-    <string name="summary_progress_label">Середній прогрес</string>
-
+    <string name="planner_subtitle">Керуйте вашими фінансовими цілями</string>
+    <string name="planner_active_goals">%1$d Активних цілей заощаджень</string>
+    <string name="planner_active_goals_placeholder">0 Активних цілей заощаджень</string>
     <string name="goal_target_label">Ціль:</string>
     <string name="goal_daily_label">Щодня</string>
     <string name="goal_days_left_label">Залишилось</string>
@@ -39,6 +36,17 @@
     <string name="add_goal_auto_calc_body">Дата досягнення мети буде розрахована автоматично на основі цільової суми та щоденних відкладень</string>
     <string name="add_goal_create">Створити мету</string>
     <string name="action_close">Закрити</string>
+
+    <string name="edit_goal_title">Редагування мети</string>
+    <string name="edit_goal_subtitle">Оновіть параметри вашої заощаджувальної цілі</string>
+    <string name="edit_goal_section_primary">Основні деталі</string>
+    <string name="edit_goal_section_primary_hint">Уточніть назву та опишіть, чому ви накопичуєте</string>
+    <string name="edit_goal_section_progress">Прогрес заощаджень</string>
+    <string name="edit_goal_progress_label">Поточний прогрес</string>
+    <string name="edit_goal_progress_summary">Залишилось %1$s грн до мети</string>
+    <string name="edit_goal_progress_empty">Вкажіть цільову суму, щоб побачити прогрес</string>
+    <string name="edit_goal_daily_suffix">грн/день</string>
+    <string name="edit_goal_save">Оновити ціль</string>
 
     <string name="nav_planner">Planner</string>
     <string name="nav_map">Map</string>

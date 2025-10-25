@@ -4,10 +4,11 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="16dp"
     android:layout_marginBottom="8dp"
-    android:background="@drawable/bg_goal_card"
     android:padding="20dp"
-    app:cardCornerRadius="26dp"
-    app:cardElevation="0dp">
+    app:cardBackgroundColor="@color/bg_surface_alt"
+    app:cardCornerRadius="22dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -28,8 +29,10 @@
 
                 <TextView
                     android:id="@+id/goalTitle"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="2"
                     android:text="Квартира у Львові"
                     android:textColor="@color/text_primary"
                     android:textSize="18sp"
@@ -37,9 +40,11 @@
 
                 <TextView
                     android:id="@+id/goalSubtitle"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
                     android:text="Ціль: 23 лист. 2029 р."
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
@@ -50,6 +55,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_progress_chip"
+                android:includeFontPadding="false"
                 android:text="80%"
                 android:textColor="@color/bg_dark"
                 android:textSize="13sp"
@@ -65,8 +71,11 @@
 
             <TextView
                 android:id="@+id/goalAmount"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:lineSpacingExtra="2dp"
                 android:text="450 000 грн з 1 200 000 грн"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
@@ -108,6 +117,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:text="500 грн"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
@@ -133,6 +144,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:text="1500 днів"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
@@ -164,6 +177,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:text="450 000 грн"
                     android:textColor="@color/accent_yellow"
                     android:textSize="16sp"
@@ -189,6 +204,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:text="1 200 000 грн"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"

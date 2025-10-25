@@ -2,10 +2,12 @@ package com.example.appmobile
 
 import android.app.Dialog
 import android.os.Bundle
-import android.widget.EditText
-import android.widget.Button
+import android.view.Window
 import androidx.fragment.app.DialogFragment
+import androidx.core.widget.doAfterTextChanged
 import com.example.appmobile.databinding.DialogEditGoalBinding
+import java.text.NumberFormat
+import kotlin.math.roundToInt
 
 class EditGoalDialogFragment(
     private val goal: FinancialGoal,
@@ -13,12 +15,18 @@ class EditGoalDialogFragment(
 ) : DialogFragment() {
 
     private lateinit var binding: DialogEditGoalBinding
+    private val currencyFormatter: NumberFormat = NumberFormat.getInstance()
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         binding = DialogEditGoalBinding.inflate(layoutInflater)
 
         val dialog = Dialog(requireContext())
         dialog.setContentView(binding.root)
+        dialog.window?.setLayout(
+            Window.LayoutParams.MATCH_PARENT,
+            Window.LayoutParams.WRAP_CONTENT
+        )
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
         // Встановлюємо початкові значення в поля вводу
         binding.goalTitleInput.setText(goal.title)
@@ -27,15 +35,15 @@ class EditGoalDialogFragment(
         binding.dailyContributionInput.setText(goal.dailyContribution.toString())
         binding.currentAmountInput.setText(goal.savedAmount.toString())
 
+        setupHeader()
+        setupProgressPreview()
+        setupInputListeners()
+
         binding.saveButton.setOnClickListener {
             // Оновлюємо ціль
-            val newSavedAmount = binding.currentAmountInput.text.toString().toInt()
-            val newTargetAmount = binding.goalAmountInput.text.toString().toInt()
-            val newProgress = if (newTargetAmount != 0) {
-                (newSavedAmount.toDouble() / newTargetAmount.toDouble() * 100).toInt().coerceIn(0, 100)
-            } else {
-                0
-            }
+            val newSavedAmount = binding.currentAmountInput.text.toString().toIntOrNull() ?: 0
+            val newTargetAmount = binding.goalAmountInput.text.toString().toIntOrNull() ?: 0
+            val newProgress = calculateProgress(newSavedAmount, newTargetAmount)
 
             val updatedGoal = FinancialGoal(
                 binding.goalTitleInput.text.toString(),
@@ -43,7 +51,7 @@ class EditGoalDialogFragment(
                 newSavedAmount,
                 newTargetAmount,
                 newProgress,
-                binding.dailyContributionInput.text.toString().toInt(),
+                binding.dailyContributionInput.text.toString().toIntOrNull() ?: 0,
                 goal.expectedDate  // Очікувана дата не змінюється
             )
 
@@ -53,5 +61,46 @@ class EditGoalDialogFragment(
         }
 
         return dialog
+    }
+
+    private fun setupHeader() {
+        binding.closeButton.setOnClickListener { dismiss() }
+    }
+
+    private fun setupProgressPreview() {
+        val initialProgress = calculateProgress(goal.savedAmount, goal.targetAmount)
+        updateProgressUi(initialProgress, goal.targetAmount, goal.savedAmount)
+    }
+
+    private fun setupInputListeners() {
+        binding.goalAmountInput.doAfterTextChanged { updateProgressPreview() }
+        binding.currentAmountInput.doAfterTextChanged { updateProgressPreview() }
+    }
+
+    private fun updateProgressPreview() {
+        val targetAmount = binding.goalAmountInput.text.toString().toIntOrNull() ?: 0
+        val savedAmount = binding.currentAmountInput.text.toString().toIntOrNull() ?: 0
+        val progress = calculateProgress(savedAmount, targetAmount)
+        updateProgressUi(progress, targetAmount, savedAmount)
+    }
+
+    private fun calculateProgress(savedAmount: Int, targetAmount: Int): Int {
+        if (targetAmount <= 0) return 0
+        return ((savedAmount.toDouble() / targetAmount.toDouble()) * 100).roundToInt().coerceIn(0, 100)
+    }
+
+    private fun updateProgressUi(progress: Int, targetAmount: Int, savedAmount: Int) {
+        binding.goalProgressIndicator.setProgressCompat(progress, false)
+        binding.goalProgressValue.text = getString(R.string.goal_progress_percent, progress)
+
+        val summaryText = if (targetAmount > 0) {
+            val remaining = (targetAmount - savedAmount).coerceAtLeast(0)
+            val formatted = currencyFormatter.format(remaining)
+            getString(R.string.edit_goal_progress_summary, formatted)
+        } else {
+            getString(R.string.edit_goal_progress_empty)
+        }
+
+        binding.goalProgressSummary.text = summaryText
     }
 }
