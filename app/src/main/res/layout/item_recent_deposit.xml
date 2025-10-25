@@ -3,11 +3,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="16dp"
-    android:padding="16dp"
+    android:layout_marginBottom="@dimen/spacing_md"
+    android:padding="@dimen/spacing_md"
     app:cardBackgroundColor="@color/bg_surface_elevated"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="0dp">
+    app:cardCornerRadius="@dimen/corner_card"
+    app:cardElevation="@dimen/elevation_card">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -25,18 +25,15 @@
                 android:id="@+id/depositTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold"
+                android:textAppearance="@style/TextAppearance.App.TitleSmall"
                 tools:text="Квартира у Львові" />
 
             <TextView
                 android:id="@+id/depositDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:textAppearance="@style/TextAppearance.App.Caption"
                 tools:text="12.10.2025" />
         </LinearLayout>
 
@@ -44,8 +41,8 @@
             android:id="@+id/depositAmount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.App.AmountMedium"
             android:textColor="@color/accent_green"
-            android:textSize="16sp"
             android:textStyle="bold"
             tools:text="+500 грн" />
     </LinearLayout>

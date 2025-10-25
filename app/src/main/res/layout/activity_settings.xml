@@ -10,9 +10,9 @@
         android:id="@+id/headerContainer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="48dp"
-        android:layout_marginEnd="24dp"
+        android:layout_marginStart="@dimen/spacing_md"
+        android:layout_marginTop="@dimen/spacing_xl"
+        android:layout_marginEnd="@dimen/spacing_md"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -23,30 +23,26 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/settings_title"
-            android:textColor="@color/text_primary"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.App.Heading" />
 
         <TextView
             android:id="@+id/settingsSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/spacing_xs"
             android:text="@string/settings_subtitle"
-            android:textColor="@color/text_secondary"
-            android:textSize="14sp" />
+            android:textAppearance="@style/TextAppearance.App.BodySecondary" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/generalLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="32dp"
+        android:layout_marginStart="@dimen/spacing_md"
+        android:layout_marginTop="@dimen/spacing_lg"
         android:text="@string/settings_general_section"
         android:textAllCaps="true"
-        android:textColor="@color/text_secondary"
-        android:textSize="12sp"
+        android:textAppearance="@style/TextAppearance.App.Label"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerContainer" />
@@ -55,14 +51,14 @@
         android:id="@+id/generalCard"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="16dp"
-        android:padding="4dp"
+        android:layout_marginStart="@dimen/spacing_md"
+        android:layout_marginTop="@dimen/spacing_base"
+        android:layout_marginEnd="@dimen/spacing_md"
+        android:layout_marginBottom="@dimen/spacing_base"
+        android:padding="@dimen/spacing_xs"
         app:cardBackgroundColor="@color/bg_surface_alt"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="0dp"
+        app:cardCornerRadius="@dimen/corner_card"
+        app:cardElevation="@dimen/elevation_card"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/generalLabel"
@@ -79,8 +75,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="64dp"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
+                android:paddingStart="@dimen/spacing_md"
+                android:paddingEnd="@dimen/spacing_md"
                 android:gravity="center_vertical">
 
                 <TextView
@@ -88,8 +84,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_currency_label"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
+                    android:textAppearance="@style/TextAppearance.App.TitleSmall"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
@@ -99,8 +94,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_currency_value"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="14sp"
+                    android:textAppearance="@style/TextAppearance.App.BodySecondary"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/currencyChevron"
                     app:layout_constraintTop_toTopOf="parent"
@@ -111,7 +105,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:contentDescription="@null"
-                    android:paddingStart="12dp"
+                    android:paddingStart="@dimen/spacing_base"
                     android:src="@drawable/ic_chevron_right"
                     android:tint="@color/text_secondary"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -122,16 +116,16 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
+                android:layout_marginStart="@dimen/spacing_md"
+                android:layout_marginEnd="@dimen/spacing_md"
                 android:background="@color/divider_dark" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="64dp"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
+                android:paddingStart="@dimen/spacing_md"
+                android:paddingEnd="@dimen/spacing_md"
                 android:gravity="center_vertical">
 
                 <TextView
@@ -139,8 +133,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_language_label"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
+                    android:textAppearance="@style/TextAppearance.App.TitleSmall"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
@@ -150,8 +143,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_language_value"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="14sp"
+                    android:textAppearance="@style/TextAppearance.App.BodySecondary"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/languageChevron"
                     app:layout_constraintTop_toTopOf="parent"
@@ -162,7 +154,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:contentDescription="@null"
-                    android:paddingStart="12dp"
+                    android:paddingStart="@dimen/spacing_base"
                     android:src="@drawable/ic_chevron_right"
                     android:tint="@color/text_secondary"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -173,16 +165,16 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
+                android:layout_marginStart="@dimen/spacing_md"
+                android:layout_marginEnd="@dimen/spacing_md"
                 android:background="@color/divider_dark" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="64dp"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
+                android:paddingStart="@dimen/spacing_md"
+                android:paddingEnd="@dimen/spacing_md"
                 android:gravity="center_vertical">
 
                 <TextView
@@ -190,8 +182,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_theme_label"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
+                    android:textAppearance="@style/TextAppearance.App.TitleSmall"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
@@ -201,8 +192,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_theme_value"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="14sp"
+                    android:textAppearance="@style/TextAppearance.App.BodySecondary"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/themeChevron"
                     app:layout_constraintTop_toTopOf="parent"
@@ -213,7 +203,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:contentDescription="@null"
-                    android:paddingStart="12dp"
+                    android:paddingStart="@dimen/spacing_base"
                     android:src="@drawable/ic_chevron_right"
                     android:tint="@color/text_secondary"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -228,8 +218,8 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="@color/bg_surface_alt"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp"
+        android:paddingTop="@dimen/spacing_base"
+        android:paddingBottom="@dimen/spacing_base"
         app:itemIconSize="22dp"
         app:itemIconTint="@color/nav_item_selector"
         app:itemRippleColor="@color/divider_dark"

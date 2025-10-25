@@ -2,10 +2,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="16dp"
+    android:layout_margin="@dimen/spacing_md"
     app:cardBackgroundColor="@color/bg_surface_elevated"
-    app:cardCornerRadius="28dp"
-    app:cardElevation="0dp"
+    app:cardCornerRadius="@dimen/corner_card"
+    app:cardElevation="@dimen/elevation_card"
     app:strokeColor="@color/divider_dark"
     app:strokeWidth="1dp">
 
@@ -20,10 +20,10 @@
             android:background="@drawable/bg_edit_goal_header"
             android:gravity="center_vertical"
             android:minHeight="96dp"
-            android:paddingStart="24dp"
-            android:paddingTop="24dp"
-            android:paddingEnd="24dp"
-            android:paddingBottom="24dp">
+            android:paddingStart="@dimen/spacing_md"
+            android:paddingTop="@dimen/spacing_md"
+            android:paddingEnd="@dimen/spacing_md"
+            android:paddingBottom="@dimen/spacing_md">
 
             <ImageView
                 android:id="@+id/editGoalIllustration"
@@ -31,7 +31,7 @@
                 android:layout_height="56dp"
                 android:background="@drawable/bg_goal_card"
                 android:backgroundTint="@color/bg_surface"
-                android:padding="16dp"
+                android:padding="@dimen/spacing_base"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_goal_edit"
                 android:tint="@color/text_primary" />
@@ -39,25 +39,22 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="@dimen/spacing_md"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
                     android:text="@string/edit_goal_title"
-                    android:textColor="@color/text_primary"
-                    android:textSize="20sp" />
+                    android:textAppearance="@style/TextAppearance.App.TitleMedium" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="@dimen/spacing_xs"
                     android:text="@string/edit_goal_subtitle"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="14sp" />
+                    android:textAppearance="@style/TextAppearance.App.BodySecondary" />
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
@@ -68,7 +65,7 @@
                 android:contentDescription="@string/action_close"
                 android:padding="0dp"
                 app:backgroundTint="@color/bg_surface_elevated"
-                app:cornerRadius="12dp"
+                app:cornerRadius="@dimen/corner_card"
                 app:icon="@drawable/ic_close"
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
@@ -89,36 +86,33 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="24dp">
+                android:padding="@dimen/spacing_md">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/edit_goal_section_primary"
                     android:textAllCaps="true"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp"
-                    android:letterSpacing="0.08" />
+                    android:textAppearance="@style/TextAppearance.App.Label" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="@dimen/spacing_xs"
                     android:text="@string/edit_goal_section_primary_hint"
-                    android:textColor="@color/text_muted"
-                    android:textSize="13sp" />
+                    android:textAppearance="@style/TextAppearance.App.BodySecondary" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="@dimen/spacing_md"
                     android:hint="@string/add_goal_name_hint"
                     app:boxBackgroundColor="@color/bg_surface"
-                    app:boxCornerRadiusBottomEnd="18dp"
-                    app:boxCornerRadiusBottomStart="18dp"
-                    app:boxCornerRadiusTopEnd="18dp"
-                    app:boxCornerRadiusTopStart="18dp"
+                    app:boxCornerRadiusBottomEnd="@dimen/corner_card"
+                    app:boxCornerRadiusBottomStart="@dimen/corner_card"
+                    app:boxCornerRadiusTopEnd="@dimen/corner_card"
+                    app:boxCornerRadiusTopStart="@dimen/corner_card"
                     app:boxStrokeColor="@color/divider_dark"
                     app:boxStrokeWidthFocused="2dp"
                     app:hintTextColor="@color/text_secondary">
@@ -136,13 +130,13 @@
                     style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="@dimen/spacing_base"
                     android:hint="@string/add_goal_description_hint"
                     app:boxBackgroundColor="@color/bg_surface"
-                    app:boxCornerRadiusBottomEnd="18dp"
-                    app:boxCornerRadiusBottomStart="18dp"
-                    app:boxCornerRadiusTopEnd="18dp"
-                    app:boxCornerRadiusTopStart="18dp"
+                    app:boxCornerRadiusBottomEnd="@dimen/corner_card"
+                    app:boxCornerRadiusBottomStart="@dimen/corner_card"
+                    app:boxCornerRadiusTopEnd="@dimen/corner_card"
+                    app:boxCornerRadiusTopStart="@dimen/corner_card"
                     app:boxStrokeColor="@color/divider_dark"
                     app:boxStrokeWidthFocused="2dp"
                     app:hintTextColor="@color/text_secondary">
@@ -160,34 +154,31 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="@dimen/spacing_md"
                     android:background="@color/divider_dark" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="@dimen/spacing_md"
                     android:text="@string/edit_goal_section_progress"
                     android:textAllCaps="true"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp"
-                    android:letterSpacing="0.08" />
+                    android:textAppearance="@style/TextAppearance.App.Label" />
 
                 <TextView
                     android:id="@+id/goalProgressSummary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textColor="@color/text_muted"
-                    android:textSize="13sp" />
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:textAppearance="@style/TextAppearance.App.BodySecondary" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="@dimen/spacing_base"
                     app:cardBackgroundColor="@color/bg_surface"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="0dp"
+                    app:cardCornerRadius="@dimen/corner_card"
+                    app:cardElevation="@dimen/elevation_card"
                     app:strokeColor="@color/divider_dark"
                     app:strokeWidth="1dp">
 
@@ -195,21 +186,20 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="20dp">
+                        android:padding="@dimen/spacing_md">
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/edit_goal_progress_label"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="13sp" />
+                            android:textAppearance="@style/TextAppearance.App.Caption" />
 
                         <com.google.android.material.progressindicator.LinearProgressIndicator
                             android:id="@+id/goalProgressIndicator"
                             style="@style/Widget.Material3.LinearProgressIndicator"
                             android:layout_width="match_parent"
                             android:layout_height="8dp"
-                            android:layout_marginTop="12dp"
+                            android:layout_marginTop="@dimen/spacing_base"
                             android:indeterminate="false"
                             android:max="100"
                             app:indicatorColor="@color/accent_yellow"
@@ -219,10 +209,8 @@
                             android:id="@+id/goalProgressValue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:fontFamily="sans-serif-medium"
-                            android:textColor="@color/text_primary"
-                            android:textSize="18sp" />
+                            android:layout_marginTop="@dimen/spacing_base"
+                            android:textAppearance="@style/TextAppearance.App.AmountMedium" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -230,13 +218,13 @@
                     style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="@dimen/spacing_md"
                     android:hint="@string/add_goal_target_hint"
                     app:boxBackgroundColor="@color/bg_surface"
-                    app:boxCornerRadiusBottomEnd="18dp"
-                    app:boxCornerRadiusBottomStart="18dp"
-                    app:boxCornerRadiusTopEnd="18dp"
-                    app:boxCornerRadiusTopStart="18dp"
+                    app:boxCornerRadiusBottomEnd="@dimen/corner_card"
+                    app:boxCornerRadiusBottomStart="@dimen/corner_card"
+                    app:boxCornerRadiusTopEnd="@dimen/corner_card"
+                    app:boxCornerRadiusTopStart="@dimen/corner_card"
                     app:boxStrokeColor="@color/divider_dark"
                     app:boxStrokeWidthFocused="2dp"
                     app:hintTextColor="@color/text_secondary"
@@ -255,13 +243,13 @@
                     style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="@dimen/spacing_base"
                     android:hint="@string/add_goal_saved_hint"
                     app:boxBackgroundColor="@color/bg_surface"
-                    app:boxCornerRadiusBottomEnd="18dp"
-                    app:boxCornerRadiusBottomStart="18dp"
-                    app:boxCornerRadiusTopEnd="18dp"
-                    app:boxCornerRadiusTopStart="18dp"
+                    app:boxCornerRadiusBottomEnd="@dimen/corner_card"
+                    app:boxCornerRadiusBottomStart="@dimen/corner_card"
+                    app:boxCornerRadiusTopEnd="@dimen/corner_card"
+                    app:boxCornerRadiusTopStart="@dimen/corner_card"
                     app:boxStrokeColor="@color/divider_dark"
                     app:boxStrokeWidthFocused="2dp"
                     app:hintTextColor="@color/text_secondary"
@@ -280,13 +268,13 @@
                     style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="@dimen/spacing_base"
                     android:hint="@string/add_goal_daily_hint"
                     app:boxBackgroundColor="@color/bg_surface"
-                    app:boxCornerRadiusBottomEnd="18dp"
-                    app:boxCornerRadiusBottomStart="18dp"
-                    app:boxCornerRadiusTopEnd="18dp"
-                    app:boxCornerRadiusTopStart="18dp"
+                    app:boxCornerRadiusBottomEnd="@dimen/corner_card"
+                    app:boxCornerRadiusBottomStart="@dimen/corner_card"
+                    app:boxCornerRadiusTopEnd="@dimen/corner_card"
+                    app:boxCornerRadiusTopStart="@dimen/corner_card"
                     app:boxStrokeColor="@color/divider_dark"
                     app:boxStrokeWidthFocused="2dp"
                     app:hintTextColor="@color/text_secondary"
@@ -305,14 +293,15 @@
                     android:id="@+id/saveButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="28dp"
+                    android:layout_marginTop="@dimen/spacing_md"
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:text="@string/edit_goal_save"
                     android:textAllCaps="false"
                     android:textColor="@color/bg_dark"
+                    android:fontFamily="sans-serif"
                     app:backgroundTint="@color/accent_yellow"
-                    app:cornerRadius="18dp"
+                    app:cornerRadius="@dimen/corner_card"
                     app:icon="@drawable/ic_checkmark"
                     app:iconGravity="textStart"
                     app:iconPadding="12dp"
