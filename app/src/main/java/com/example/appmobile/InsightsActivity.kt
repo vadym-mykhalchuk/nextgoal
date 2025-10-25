@@ -17,6 +17,8 @@ import java.util.concurrent.TimeUnit
 
 private enum class ChartRange { LAST_7_DAYS, LAST_30_DAYS }
 
+private const val WINDOW_SIZE_DAYS = 5
+
 class InsightsActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityInsightsBinding
@@ -181,8 +183,16 @@ class InsightsActivity : AppCompatActivity() {
             getString(R.string.insights_daily_contribution_chart_title) + " • " + rangeLabel
 
         if (depositsWithDate.isEmpty()) {
-            binding.savingsTrendChart.dataPoints = emptyList()
-            binding.dailyContributionChart.dataPoints = emptyList()
+            binding.savingsTrendChart.apply {
+                dataPoints = emptyList()
+                xAxisLabels = emptyList()
+                yAxisLabels = emptyList()
+            }
+            binding.dailyContributionChart.apply {
+                dataPoints = emptyList()
+                xAxisLabels = emptyList()
+                yAxisLabels = emptyList()
+            }
             binding.chartEmptyState.visibility = View.VISIBLE
             binding.dailyContributionEmptyState.visibility = View.VISIBLE
             return
@@ -190,13 +200,28 @@ class InsightsActivity : AppCompatActivity() {
 
         val contributionPoints = when (selectedChartRange) {
             ChartRange.LAST_7_DAYS -> buildDailySeries(rangeDays, depositsWithDate)
-            ChartRange.LAST_30_DAYS -> buildWindowSeries(rangeDays, 5, depositsWithDate)
+            ChartRange.LAST_30_DAYS -> buildWindowSeries(rangeDays, WINDOW_SIZE_DAYS, depositsWithDate)
         }
 
         val cumulativePoints = buildCumulativeSeries(contributionPoints)
 
-        binding.dailyContributionChart.dataPoints = ensureDrawable(contributionPoints)
-        binding.savingsTrendChart.dataPoints = ensureDrawable(cumulativePoints)
+        val xLabels = when (selectedChartRange) {
+            ChartRange.LAST_7_DAYS -> buildDayLabels(rangeDays)
+            ChartRange.LAST_30_DAYS -> buildWindowLabels(rangeDays, WINDOW_SIZE_DAYS)
+        }
+
+        val contributionDrawable = ensureDrawable(contributionPoints)
+        val cumulativeDrawable = ensureDrawable(cumulativePoints)
+
+        binding.dailyContributionChart.apply {
+            dataPoints = contributionDrawable
+            xAxisLabels = xLabels
+        }
+
+        binding.savingsTrendChart.apply {
+            dataPoints = cumulativeDrawable
+            xAxisLabels = xLabels
+        }
         binding.chartEmptyState.visibility = View.GONE
         binding.dailyContributionEmptyState.visibility = View.GONE
     }
@@ -266,6 +291,36 @@ class InsightsActivity : AppCompatActivity() {
         } else {
             emptyList()
         }
+    }
+
+    private fun buildDayLabels(rangeDays: Int): List<String> {
+        val calendar = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+            add(Calendar.DAY_OF_YEAR, -(rangeDays - 1))
+        }
+
+        val formatter = SimpleDateFormat("EE", Locale.getDefault())
+
+        return buildList(rangeDays) {
+            repeat(rangeDays) {
+                add(formatter.format(calendar.time).uppercase(Locale.getDefault()))
+                calendar.add(Calendar.DAY_OF_YEAR, 1)
+            }
+        }
+    }
+
+    private fun buildWindowLabels(rangeDays: Int, windowSize: Int): List<String> {
+        val labels = mutableListOf<String>()
+        var start = 1
+        while (start <= rangeDays) {
+            val end = minOf(start + windowSize - 1, rangeDays)
+            labels.add(if (start == end) start.toString() else "$start–$end")
+            start += windowSize
+        }
+        return labels
     }
 
     private fun updateRecentDeposits() {
