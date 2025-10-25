@@ -18,6 +18,7 @@ import java.util.concurrent.TimeUnit
 private enum class ChartRange { LAST_7_DAYS, LAST_30_DAYS }
 
 private const val WINDOW_SIZE_DAYS = 5
+private const val MAX_RECENT_DEPOSITS = 5
 
 class InsightsActivity : AppCompatActivity() {
 
@@ -319,27 +320,42 @@ class InsightsActivity : AppCompatActivity() {
 
     private fun updateRecentDeposits() {
         recentDeposits.clear()
-        if (goals.isNotEmpty()) {
-            goals.sortedByDescending { it.dailyContribution }
-                .take(5)
-                .forEach { goal ->
-                    val amount = if (goal.dailyContribution > 0) {
-                        goal.dailyContribution
-                    } else {
-                        (goal.savedAmount * 0.1).toInt()
-                    }
-                    if (amount <= 0) return@forEach
-                    val date = goal.expectedDate.takeIf { it.isNotBlank() }
-                        ?: getString(R.string.insights_recent_date_unknown)
-                    recentDeposits.add(
-                        RecentDeposit(
-                            title = goal.title,
-                            amount = amount,
-                            date = date
-                        )
-                    )
+
+        val mergedDeposits = goals.flatMap { goal ->
+            goal.recentDeposits.map { deposit ->
+                val parsedDate = runCatching {
+                    depositDateFormat.parse(deposit.date)?.time
+                }.getOrNull()
+
+                val displayTitle = when {
+                    deposit.title.isBlank() -> goal.title
+                    deposit.title.equals(goal.title, ignoreCase = true) -> goal.title
+                    else -> "${goal.title} • ${deposit.title}"
                 }
-        }
+
+                val displayDate = deposit.date.takeIf { it.isNotBlank() }
+                    ?: getString(R.string.insights_recent_date_unknown)
+
+                Pair(
+                    RecentDeposit(
+                        title = displayTitle,
+                        amount = deposit.amount,
+                        date = displayDate
+                    ),
+                    parsedDate
+                )
+            }
+        }.filter { it.first.amount > 0 }
+
+        val sortedDeposits = mergedDeposits.sortedWith(
+            compareByDescending<Pair<RecentDeposit, Long?>> { it.second ?: Long.MIN_VALUE }
+        )
+
+        recentDeposits.addAll(
+            sortedDeposits
+                .map { it.first }
+                .take(MAX_RECENT_DEPOSITS)
+        )
 
         recentDepositsAdapter.notifyDataSetChanged()
         binding.recentDepositsEmptyState.visibility =
