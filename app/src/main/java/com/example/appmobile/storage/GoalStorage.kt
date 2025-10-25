@@ -5,6 +5,8 @@ import com.example.appmobile.FinancialGoal
 import com.example.appmobile.RecentDeposit
 import org.json.JSONArray
 import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 object GoalStorage {
     const val GOALS_JSON_KEY = "goals_json"
@@ -20,6 +22,7 @@ object GoalStorage {
                         .put("title", deposit.title)
                         .put("amount", deposit.amount)
                         .put("date", deposit.date)
+                        .put("createdAt", deposit.createdAt)
                 )
             }
 
@@ -43,6 +46,9 @@ object GoalStorage {
         }
 
         val goals = mutableListOf<FinancialGoal>()
+        val legacyDateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).apply {
+            isLenient = false
+        }
         val jsonArray = JSONArray(json)
         for (index in 0 until jsonArray.length()) {
             val jsonObject = jsonArray.optJSONObject(index) ?: continue
@@ -51,11 +57,26 @@ object GoalStorage {
             if (depositsArray != null) {
                 for (depositIndex in 0 until depositsArray.length()) {
                     val depositObject = depositsArray.optJSONObject(depositIndex) ?: continue
+                    val createdAtFromJson = depositObject.optLong("createdAt", -1L)
+                    val fallbackCreatedAt = runCatching {
+                        val legacyDate = depositObject.optString("date")
+                        if (legacyDate.isNullOrBlank()) {
+                            null
+                        } else {
+                            legacyDateFormat.parse(legacyDate)?.time
+                        }
+                    }.getOrNull()
+                    val createdAt = when {
+                        createdAtFromJson > 0 -> createdAtFromJson
+                        fallbackCreatedAt != null -> fallbackCreatedAt
+                        else -> System.currentTimeMillis()
+                    }
                     deposits.add(
                         RecentDeposit(
                             title = depositObject.optString("title"),
                             amount = depositObject.optInt("amount"),
-                            date = depositObject.optString("date")
+                            date = depositObject.optString("date"),
+                            createdAt = createdAt
                         )
                     )
                 }

@@ -322,10 +322,8 @@ class InsightsActivity : AppCompatActivity() {
         recentDeposits.clear()
 
         val mergedDeposits = goals.flatMap { goal ->
-            goal.recentDeposits.map { deposit ->
-                val parsedDate = runCatching {
-                    depositDateFormat.parse(deposit.date)?.time
-                }.getOrNull()
+            goal.recentDeposits.mapNotNull { deposit ->
+                if (deposit.amount <= 0) return@mapNotNull null
 
                 val displayTitle = when {
                     deposit.title.isBlank() -> goal.title
@@ -336,26 +334,18 @@ class InsightsActivity : AppCompatActivity() {
                 val displayDate = deposit.date.takeIf { it.isNotBlank() }
                     ?: getString(R.string.insights_recent_date_unknown)
 
-                Pair(
-                    RecentDeposit(
-                        title = displayTitle,
-                        amount = deposit.amount,
-                        date = displayDate
-                    ),
-                    parsedDate
+                RecentDeposit(
+                    title = displayTitle,
+                    amount = deposit.amount,
+                    date = displayDate,
+                    createdAt = deposit.createdAt
                 )
             }
-        }.filter { it.first.amount > 0 }
+        }
 
-        val sortedDeposits = mergedDeposits.sortedWith(
-            compareByDescending<Pair<RecentDeposit, Long?>> { it.second ?: Long.MIN_VALUE }
-        )
+        val sortedDeposits = mergedDeposits.sortedByDescending { it.createdAt }
 
-        recentDeposits.addAll(
-            sortedDeposits
-                .map { it.first }
-                .take(MAX_RECENT_DEPOSITS)
-        )
+        recentDeposits.addAll(sortedDeposits.take(MAX_RECENT_DEPOSITS))
 
         recentDepositsAdapter.notifyDataSetChanged()
         binding.recentDepositsEmptyState.visibility =
