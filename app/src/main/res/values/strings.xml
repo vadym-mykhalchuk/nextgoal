@@ -76,6 +76,10 @@
     <string name="insights_chart_title">Динаміка накопичень</string>
     <string name="insights_chart_range">Останні 30 днів</string>
     <string name="insights_chart_empty">Додайте декілька цілей, щоб побачити динаміку накопичень</string>
+    <string name="insights_range_30_days">30 днів</string>
+    <string name="insights_range_7_days">7 днів</string>
+    <string name="insights_daily_contribution_chart_title">Щоденні відкладення</string>
+    <string name="insights_daily_contribution_empty">Ще немає даних для відображення щоденних відкладень</string>
     <string name="insights_recent_title">Останні відкладення</string>
     <string name="insights_recent_subtitle">Контролюйте прогрес за вашими активними цілями</string>
     <string name="insights_recent_empty">Ще немає операцій відкладення</string>
