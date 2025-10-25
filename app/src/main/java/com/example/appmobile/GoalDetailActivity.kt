@@ -8,6 +8,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.example.appmobile.databinding.GoalDetailActivityBinding
+import com.example.appmobile.storage.GoalStorage
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import kotlin.math.ceil
@@ -18,7 +19,7 @@ class GoalDetailActivity : AppCompatActivity() {
 
     private lateinit var binding: GoalDetailActivityBinding
     private var goal: FinancialGoal? = null
-    private var previousGoalState: String? = null
+    private var previousGoalState: FinancialGoal? = null
 
     private val numberFormatter = DecimalFormat("#,###").apply {
         decimalFormatSymbols = DecimalFormatSymbols().apply {
@@ -33,7 +34,7 @@ class GoalDetailActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         goal = intent.getSerializableExtra("goal") as FinancialGoal
-        previousGoalState = goal?.toString()
+        previousGoalState = goal?.copy()
 
         renderGoalDetails()
 
@@ -201,20 +202,23 @@ class GoalDetailActivity : AppCompatActivity() {
     }
 
     private fun saveGoalToPreferences() {
+        val currentGoal = goal ?: return
         val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
-        val goalsSet =
-            sharedPreferences.getStringSet("goals", mutableSetOf())?.toMutableSet() ?: mutableSetOf()
+        val goalsList = GoalStorage.loadGoals(sharedPreferences)
 
-        val updatedGoalString = goal?.toString() ?: return
+        val indexToUpdate = previousGoalState?.let { previous ->
+            goalsList.indexOfFirst { it == previous }
+        } ?: -1
 
-        previousGoalState?.let { goalsSet.remove(it) }
-        goalsSet.add(updatedGoalString)
+        if (indexToUpdate >= 0) {
+            goalsList[indexToUpdate] = currentGoal
+        } else {
+            goalsList.add(currentGoal)
+        }
 
-        sharedPreferences.edit()
-            .putStringSet("goals", goalsSet)
-            .apply()
+        GoalStorage.saveGoals(sharedPreferences, goalsList)
 
-        previousGoalState = updatedGoalString
+        previousGoalState = currentGoal.copy()
     }
 
     private fun showEditGoalDialog() {

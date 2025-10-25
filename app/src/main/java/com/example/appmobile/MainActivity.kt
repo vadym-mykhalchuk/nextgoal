@@ -7,6 +7,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.appmobile.databinding.ActivityMainBinding
+import com.example.appmobile.storage.GoalStorage
 import kotlin.math.roundToInt
 
 class MainActivity : AppCompatActivity() {
@@ -81,10 +82,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadGoals() {
         val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
-        val goalsSet = sharedPreferences.getStringSet("goals", mutableSetOf())
+        val storedGoals = GoalStorage.loadGoals(sharedPreferences)
 
         goals.clear()
-        goalsSet?.map { FinancialGoal.fromString(it) }?.let { goals.addAll(it) }
+        goals.addAll(storedGoals)
         reorderGoals()
         goals.forEach { goal ->
             val calculatedProgress = if (goal.targetAmount > 0) {
@@ -102,10 +103,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun saveGoals() {
         val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
-        val editor = sharedPreferences.edit()
-        val goalsSet = goals.map { it.toString() }.toSet()
-        editor.putStringSet("goals", goalsSet)
-        editor.apply()
+        GoalStorage.saveGoals(sharedPreferences, goals)
     }
 
     private fun reorderGoals() {

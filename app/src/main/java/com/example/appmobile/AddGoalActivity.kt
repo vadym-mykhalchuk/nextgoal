@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.appmobile.databinding.ActivityAddGoalBinding
+import com.example.appmobile.storage.GoalStorage
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.ceil
@@ -55,17 +56,11 @@ class AddGoalActivity : AppCompatActivity() {
             // Створюємо нову ціль
             val newGoal = FinancialGoal(goalTitle, goalDescription, currentAmount, targetAmount, 0, dailyContribution, expectedDate)
 
-            // Отримуємо SharedPreferences і додаємо нову ціль
+            // Отримуємо SharedPreferences та додаємо нову ціль у кінець списку
             val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
-            val goalsSet = sharedPreferences.getStringSet("goals", mutableSetOf())?.toMutableSet() ?: mutableSetOf()
-
-            // Додаємо нову ціль у список
-            goalsSet.add(newGoal.toString())  // Зберігаємо об'єкт як рядок
-
-            // Зберігаємо оновлений список у SharedPreferences
-            val editor = sharedPreferences.edit()
-            editor.putStringSet("goals", goalsSet)
-            editor.apply()
+            val goalsList = GoalStorage.loadGoals(sharedPreferences)
+            goalsList.add(newGoal)
+            GoalStorage.saveGoals(sharedPreferences, goalsList)
 
             // Переходимо на головну активність після збереження цілі
             val intent = Intent()
