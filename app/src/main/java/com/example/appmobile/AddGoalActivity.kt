@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.appmobile.databinding.ActivityAddGoalBinding
 import java.text.SimpleDateFormat
 import java.util.*
+import kotlin.math.ceil
 
 class AddGoalActivity : AppCompatActivity() {
 
@@ -36,12 +37,12 @@ class AddGoalActivity : AppCompatActivity() {
         val dailyContribution = binding.dailyContributionInput.text.toString().toIntOrNull()
 
         if (goalTitle.isNotBlank() && currentAmount != null && targetAmount != null && dailyContribution != null) {
-            // Обчислюємо залишок до досягнення цілі
-            val remainingAmount = targetAmount - currentAmount
+            // Обчислюємо залишок до досягнення цілі та обмежуємо його нулем
+            val remainingAmount = (targetAmount - currentAmount).coerceAtLeast(0)
 
             // Розрахунок очікуваної дати досягнення
             val daysRemaining = if (dailyContribution > 0) {
-                remainingAmount / dailyContribution
+                ceil(remainingAmount.toDouble() / dailyContribution).toInt()
             } else {
                 0
             }
