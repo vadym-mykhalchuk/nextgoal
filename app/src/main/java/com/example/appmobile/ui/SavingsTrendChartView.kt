@@ -13,7 +13,7 @@ import com.example.appmobile.R
 import kotlin.math.max
 import kotlin.math.min
 
-class SavingsTrendChartView @JvmOverloads constructor(
+open class SavingsTrendChartView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0
