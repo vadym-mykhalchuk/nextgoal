@@ -221,7 +221,8 @@ class GoalDetailActivity : AppCompatActivity() {
             val newDeposit = RecentDeposit(
                 title = getString(R.string.detail_recent_deposit_title),
                 amount = amount,
-                date = dateFormat.format(Date())
+                date = dateFormat.format(Date()),
+                createdAt = System.currentTimeMillis()
             )
             it.recentDeposits.add(0, newDeposit)
 
