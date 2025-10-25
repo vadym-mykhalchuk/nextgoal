@@ -123,7 +123,6 @@ open class SavingsTrendChartView @JvmOverloads constructor(
             setInternalYAxisLabels(emptyList())
         }
         drawYAxisLabels(canvas, segments)
-        drawXAxisLabels(canvas)
 
         if (hasEnoughPoints) {
             drawLine(canvas, minValue, maxValue)
@@ -131,6 +130,8 @@ open class SavingsTrendChartView @JvmOverloads constructor(
             path.reset()
             fillPath.reset()
         }
+
+        drawXAxisLabels(canvas)
     }
 
     private fun drawGrid(canvas: Canvas, segments: Int) {
