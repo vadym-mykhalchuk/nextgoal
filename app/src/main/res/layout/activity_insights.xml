@@ -165,12 +165,29 @@
                             android:text="@string/insights_chart_title"
                             android:textAppearance="@style/TextAppearance.App.TitleSmall" />
 
-                        <TextView
-                            android:id="@+id/chartRangeLabel"
+                        <com.google.android.material.button.MaterialButtonToggleGroup
+                            android:id="@+id/chartRangeToggle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/insights_chart_range"
-                            android:textAppearance="@style/TextAppearance.App.Caption" />
+                            android:layout_marginStart="@dimen/spacing_sm"
+                            app:selectionRequired="true"
+                            app:singleSelection="true">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/rangeThirtyDays"
+                                style="@style/Widget.MaterialComponents.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/insights_range_30_days"
+                                android:checked="true" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/rangeSevenDays"
+                                style="@style/Widget.MaterialComponents.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/insights_range_7_days" />
+                        </com.google.android.material.button.MaterialButtonToggleGroup>
                     </LinearLayout>
 
                     <com.google.android.material.divider.MaterialDivider
@@ -196,6 +213,39 @@
                         android:layout_marginTop="@dimen/spacing_base"
                         android:gravity="center"
                         android:text="@string/insights_chart_empty"
+                        android:textAppearance="@style/TextAppearance.App.BodySecondary"
+                        android:visibility="gone" />
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="@dimen/spacing_lg"
+                        android:layout_marginBottom="@dimen/spacing_md"
+                        app:dividerColor="@color/divider_dark" />
+
+                    <TextView
+                        android:id="@+id/dailyContributionLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/insights_daily_contribution_chart_title"
+                        android:textAppearance="@style/TextAppearance.App.TitleSmall" />
+
+                    <com.example.appmobile.ui.DailyContributionChartView
+                        android:id="@+id/dailyContributionChart"
+                        android:layout_width="match_parent"
+                        android:layout_height="160dp"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="@dimen/spacing_base" />
+
+                    <TextView
+                        android:id="@+id/dailyContributionEmptyState"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_base"
+                        android:gravity="center"
+                        android:text="@string/insights_daily_contribution_empty"
                         android:textAppearance="@style/TextAppearance.App.BodySecondary"
                         android:visibility="gone" />
                 </LinearLayout>
