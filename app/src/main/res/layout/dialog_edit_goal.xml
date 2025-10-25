@@ -303,7 +303,6 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/saveButton"
-                    style="@style/Widget.Material3.Button.Filled"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="28dp"
@@ -318,8 +317,7 @@
                     app:iconGravity="textStart"
                     app:iconPadding="12dp"
                     app:iconTint="@color/bg_dark"
-                    app:rippleColor="@color/accent_yellow"
-                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Material3.Corner.None" />
+                    app:rippleColor="@color/accent_yellow" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </LinearLayout>
