@@ -2,9 +2,9 @@
     <string name="app_name">PlaniFy</string>
 
     <string name="planner_title">Планер</string>
+    <string name="planner_subtitle">Керуйте вашими фінансовими цілями</string>
     <string name="planner_active_goals">%1$d активних цілей заощаджень</string>
-    <string name="summary_total_label">Загалом заощаджено</string>
-    <string name="summary_daily_label">Щодня</string>
+    <string name="summary_headline">Ваш прогрес</string>
     <string name="summary_goals_label">Активні цілі</string>
     <string name="summary_progress_label">Середній прогрес</string>
 
