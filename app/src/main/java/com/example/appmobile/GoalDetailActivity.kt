@@ -2,15 +2,20 @@ package com.example.appmobile
 
 import android.content.res.ColorStateList
 import android.os.Bundle
+import android.view.View
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.appmobile.databinding.GoalDetailActivityBinding
 import com.example.appmobile.storage.GoalStorage
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -20,6 +25,8 @@ class GoalDetailActivity : AppCompatActivity() {
     private lateinit var binding: GoalDetailActivityBinding
     private var goal: FinancialGoal? = null
     private var previousGoalState: FinancialGoal? = null
+    private val recentDeposits = mutableListOf<RecentDeposit>()
+    private lateinit var recentDepositsAdapter: RecentDepositAdapter
 
     private val numberFormatter = DecimalFormat("#,###").apply {
         decimalFormatSymbols = DecimalFormatSymbols().apply {
@@ -34,7 +41,9 @@ class GoalDetailActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         goal = intent.getSerializableExtra("goal") as FinancialGoal
-        previousGoalState = goal?.copy()
+        previousGoalState = goal?.deepCopy()
+
+        setupRecentDepositsList()
 
         renderGoalDetails()
 
@@ -46,6 +55,15 @@ class GoalDetailActivity : AppCompatActivity() {
 
         binding.addContribution.setOnClickListener {
             showContributionDialog()
+        }
+    }
+
+    private fun setupRecentDepositsList() {
+        recentDepositsAdapter = RecentDepositAdapter(recentDeposits)
+        binding.recentTransactionsList.apply {
+            layoutManager = LinearLayoutManager(this@GoalDetailActivity)
+            adapter = recentDepositsAdapter
+            isNestedScrollingEnabled = false
         }
     }
 
@@ -135,9 +153,12 @@ class GoalDetailActivity : AppCompatActivity() {
                 )
             }
 
-            binding.recentEntryOneAmount.text = "+${formatNumber(it.dailyContribution)} грн"
-            binding.recentEntryTwoAmount.text = "+${formatNumber(it.dailyContribution)} грн"
-            binding.recentEntryThreeAmount.text = "+${formatNumber(it.dailyContribution * 2)} грн"
+            recentDeposits.clear()
+            recentDeposits.addAll(it.recentDeposits)
+            recentDepositsAdapter.notifyDataSetChanged()
+            val hasDeposits = recentDeposits.isNotEmpty()
+            binding.recentTransactionsList.visibility = if (hasDeposits) View.VISIBLE else View.GONE
+            binding.recentTransactionsEmptyState.visibility = if (hasDeposits) View.GONE else View.VISIBLE
         }
     }
 
@@ -196,8 +217,17 @@ class GoalDetailActivity : AppCompatActivity() {
                 0
             }
 
+            val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
+            val newDeposit = RecentDeposit(
+                title = getString(R.string.detail_recent_deposit_title),
+                amount = amount,
+                date = dateFormat.format(Date())
+            )
+            it.recentDeposits.add(0, newDeposit)
+
             renderGoalDetails()
             saveGoalToPreferences()
+            recentDepositsAdapter.notifyDataSetChanged()
         }
     }
 
@@ -218,7 +248,7 @@ class GoalDetailActivity : AppCompatActivity() {
 
         GoalStorage.saveGoals(sharedPreferences, goalsList)
 
-        previousGoalState = currentGoal.copy()
+        previousGoalState = currentGoal.deepCopy()
     }
 
     private fun showEditGoalDialog() {
