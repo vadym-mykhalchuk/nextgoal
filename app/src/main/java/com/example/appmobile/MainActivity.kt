@@ -2,13 +2,11 @@ package com.example.appmobile
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.appmobile.databinding.ActivityMainBinding
-import android.widget.Toast
-import java.text.DecimalFormat
-import java.text.DecimalFormatSymbols
 import kotlin.math.roundToInt
 
 class MainActivity : AppCompatActivity() {
@@ -16,12 +14,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var goalAdapter: GoalAdapter
     private val goals = mutableListOf<FinancialGoal>()
-
-    private val numberFormatter = DecimalFormat("#,###").apply {
-        decimalFormatSymbols = DecimalFormatSymbols().apply {
-            groupingSeparator = ' '
-        }
-    }
 
     private val addGoalLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -94,8 +86,16 @@ class MainActivity : AppCompatActivity() {
         goals.clear()
         goalsSet?.map { FinancialGoal.fromString(it) }?.let { goals.addAll(it) }
         reorderGoals()
+        goals.forEach { goal ->
+            val calculatedProgress = if (goal.targetAmount > 0) {
+                ((goal.savedAmount.toDouble() / goal.targetAmount.toDouble()) * 100).roundToInt().coerceIn(0, 100)
+            } else {
+                0
+            }
+            goal.progress = calculatedProgress
+        }
         goalAdapter.notifyDataSetChanged()
-        updateSummaryData()
+        saveGoals()
     }
 
     private fun saveGoals() {
@@ -117,37 +117,4 @@ class MainActivity : AppCompatActivity() {
         goals.addAll(completedGoals)
     }
 
-    private fun updateSummaryData() {
-        var totalSavings = 0
-        var dailySavings = 0
-        var progressSum = 0
-
-        goals.forEach { goal ->
-            totalSavings += goal.savedAmount
-            dailySavings += goal.dailyContribution
-            val calculatedProgress = if (goal.targetAmount > 0) {
-                ((goal.savedAmount.toDouble() / goal.targetAmount.toDouble()) * 100).roundToInt().coerceIn(0, 100)
-            } else {
-                0
-            }
-            goal.progress = calculatedProgress
-            progressSum += calculatedProgress
-        }
-
-        val averageProgress = if (goals.isNotEmpty()) {
-            progressSum / goals.size
-        } else {
-            0
-        }
-
-        binding.activeGoals.text = getString(R.string.planner_active_goals, goals.size)
-        binding.activeGoalsCount.text = goals.size.toString()
-        binding.averageProgress.text = "$averageProgress%"
-        binding.totalSavings.text = "${formatNumber(totalSavings)} грн"
-        binding.dailySavings.text = "${formatNumber(dailySavings)} грн"
-
-        saveGoals()
-    }
-
-    private fun formatNumber(value: Int): String = numberFormatter.format(value)
 }
