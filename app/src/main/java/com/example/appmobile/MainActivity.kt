@@ -94,6 +94,8 @@ class MainActivity : AppCompatActivity() {
             }
             goal.progress = calculatedProgress
         }
+        val activeGoalsCount = goals.count { !it.isCompleted() }
+        binding.plannerSubtitle.text = getString(R.string.planner_active_goals, activeGoalsCount)
         goalAdapter.notifyDataSetChanged()
         saveGoals()
     }

@@ -47,9 +47,10 @@
             android:layout_marginTop="6dp"
             android:ellipsize="end"
             android:maxLines="2"
-            android:text="@string/planner_subtitle"
+            android:text="@string/planner_active_goals_placeholder"
             android:textColor="@color/text_secondary"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            tools:text="12 Активних цілей заощаджень" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -70,10 +71,10 @@
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab"
-        android:layout_width="64dp"
-        android:layout_height="64dp"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
         android:layout_marginEnd="24dp"
-        android:layout_marginBottom="96dp"
+        android:layout_marginBottom="24dp"
         android:backgroundTint="@color/accent_yellow"
         android:contentDescription="Add Goal"
         android:src="@drawable/ic_add_goal"
