@@ -61,7 +61,9 @@
     <string name="map_subtitle">Оберіть область, щоб переглянути деталі</string>
     <string name="map_placeholder">Оберіть область на карті, щоб побачити інформацію</string>
     <string name="map_region_selected_toast">Ви обрали регіон %1$s</string>
-    <string name="region_details_placeholder">Інформація з’явиться незабаром</string>
+    <string name="region_details_placeholder">Функціонал для цієї області буде додано в майбутніх оновленнях</string>
+    <string name="region_details_acknowledge">Зрозуміло</string>
+    <string name="region_details_unknown_region">Обрана область</string>
     <string name="region_kyiv">Київська область</string>
     <string name="region_lviv">Львівська область</string>
     <string name="region_odesa">Одеська область</string>
