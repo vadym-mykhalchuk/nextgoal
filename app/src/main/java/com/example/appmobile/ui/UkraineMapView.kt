@@ -105,12 +105,8 @@ class UkraineMapView @JvmOverloads constructor(
             val ringArray = coordinates.optJSONArray(i) ?: continue
             val ringPoints = mutableListOf<GeoPoint>()
             for (j in 0 until ringArray.length()) {
-                val pointArray = ringArray.optJSONArray(j) ?: continue
-                if (pointArray.length() < 2) continue
-                val longitude = pointArray.optDouble(0)
-                val latitude = pointArray.optDouble(1)
-                ringPoints.add(GeoPoint(longitude, latitude))
-                updateBounds(longitude, latitude)
+                val element = ringArray.opt(j)
+                addPointsFromElement(element, ringPoints)
             }
             if (ringPoints.isNotEmpty()) {
                 rings.add(ringPoints)
@@ -119,6 +115,30 @@ class UkraineMapView @JvmOverloads constructor(
         if (rings.isNotEmpty()) {
             polygons.add(GeoPolygon(rings))
         }
+    }
+
+    private fun addPointsFromElement(element: Any?, ringPoints: MutableList<GeoPoint>) {
+        if (element !is JSONArray || element.length() == 0) return
+
+        val firstEntry = element.opt(0)
+        if (firstEntry is JSONArray) {
+            for (k in 0 until element.length()) {
+                val nestedArray = element.optJSONArray(k) ?: continue
+                addPointIfValid(nestedArray, ringPoints)
+            }
+        } else {
+            addPointIfValid(element, ringPoints)
+        }
+    }
+
+    private fun addPointIfValid(pointArray: JSONArray, ringPoints: MutableList<GeoPoint>) {
+        if (pointArray.length() < 2) return
+        val longitude = pointArray.optDouble(0, Double.NaN)
+        val latitude = pointArray.optDouble(1, Double.NaN)
+        if (!longitude.isFinite() || !latitude.isFinite()) return
+
+        ringPoints.add(GeoPoint(longitude, latitude))
+        updateBounds(longitude, latitude)
     }
 
     private fun updateBounds(longitude: Double, latitude: Double) {
