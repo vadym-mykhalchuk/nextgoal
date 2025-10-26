@@ -3,7 +3,6 @@ package com.example.appmobile
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.appmobile.databinding.ActivityInsightsBinding
@@ -96,9 +95,9 @@ class InsightsActivity : AppCompatActivity() {
                 R.id.nav_insights -> true
 
                 R.id.nav_map -> {
-                    Toast.makeText(this, R.string.nav_coming_soon, Toast.LENGTH_SHORT).show()
-                    binding.bottomNavigation.selectedItemId = R.id.nav_insights
-                    false
+                    startActivity(Intent(this, MapActivity::class.java))
+                    overridePendingTransition(0, 0)
+                    true
                 }
 
                 R.id.nav_settings -> {

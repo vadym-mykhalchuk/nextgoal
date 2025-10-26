@@ -2,7 +2,6 @@ package com.example.appmobile
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.appmobile.databinding.ActivitySettingsBinding
 
@@ -40,13 +39,15 @@ class SettingsActivity : AppCompatActivity() {
                     true
                 }
 
+                R.id.nav_map -> {
+                    startActivity(Intent(this, MapActivity::class.java))
+                    overridePendingTransition(0, 0)
+                    true
+                }
+
                 R.id.nav_settings -> true
 
-                else -> {
-                    Toast.makeText(this, R.string.nav_coming_soon, Toast.LENGTH_SHORT).show()
-                    binding.bottomNavigation.selectedItemId = R.id.nav_settings
-                    false
-                }
+                else -> false
             }
         }
     }
