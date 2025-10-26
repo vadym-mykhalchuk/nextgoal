@@ -4,8 +4,12 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.Rect
+import android.graphics.RectF
+import android.graphics.Region
 import android.util.AttributeSet
 import android.util.TypedValue
+import android.view.MotionEvent
 import android.view.View
 import androidx.annotation.ColorInt
 import androidx.core.content.ContextCompat
@@ -20,10 +24,12 @@ class UkraineMapView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
-    private val polygons = mutableListOf<GeoPolygon>()
-    private val paths = mutableListOf<Path>()
+    private val regions = mutableListOf<GeoRegion>()
+    private val regionShapes = mutableListOf<RegionShape>()
 
     private var mapReadyListener: (() -> Unit)? = null
+    private var regionClickListener: ((UkraineMapRegion) -> Unit)? = null
+    private var pressedRegion: RegionShape? = null
 
     private var minLongitude = Double.POSITIVE_INFINITY
     private var maxLongitude = Double.NEGATIVE_INFINITY
@@ -51,6 +57,7 @@ class UkraineMapView @JvmOverloads constructor(
 
     init {
         setLayerType(LAYER_TYPE_SOFTWARE, null)
+        isClickable = true
         strokePaint.color = strokeColor
         loadGeoJson()
     }
@@ -64,16 +71,66 @@ class UkraineMapView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        if (paths.isEmpty()) return
+        if (regionShapes.isEmpty()) return
 
         fillPaint.color = fillColor
-        paths.forEach { path ->
-            canvas.drawPath(path, fillPaint)
-            canvas.drawPath(path, strokePaint)
+        regionShapes.forEach { shape ->
+            canvas.drawPath(shape.path, fillPaint)
+            canvas.drawPath(shape.path, strokePaint)
         }
     }
 
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (regionShapes.isEmpty()) return super.onTouchEvent(event)
+
+        val x = event.x.toInt()
+        val y = event.y.toInt()
+
+        when (event.action) {
+            MotionEvent.ACTION_DOWN -> {
+                val region = findRegionAt(x, y)
+                pressedRegion = region
+                return region != null
+            }
+
+            MotionEvent.ACTION_UP -> {
+                val region = findRegionAt(x, y)
+                val consumed = region != null && region == pressedRegion
+                pressedRegion = null
+                if (consumed) {
+                    performClick()
+                    regionClickListener?.invoke(region!!.region)
+                    return true
+                }
+            }
+
+            MotionEvent.ACTION_CANCEL -> pressedRegion = null
+        }
+        return super.onTouchEvent(event)
+    }
+
+    override fun performClick(): Boolean {
+        super.performClick()
+        return true
+    }
+
+    fun setOnMapReadyListener(listener: (() -> Unit)?) {
+        mapReadyListener = listener
+        if (regionShapes.isNotEmpty() && listener != null) {
+            listener.invoke()
+        }
+    }
+
+    fun setOnRegionClickListener(listener: ((UkraineMapRegion) -> Unit)?) {
+        regionClickListener = listener
+    }
+
     private fun loadGeoJson() {
+        regions.clear()
+        minLongitude = Double.POSITIVE_INFINITY
+        maxLongitude = Double.NEGATIVE_INFINITY
+        minLatitude = Double.POSITIVE_INFINITY
+        maxLatitude = Double.NEGATIVE_INFINITY
         val inputStream = resources.openRawResource(R.raw.ukraine_outline)
         val json = inputStream.bufferedReader().use { it.readText() }
         val root = JSONObject(json)
@@ -81,29 +138,36 @@ class UkraineMapView @JvmOverloads constructor(
 
         for (i in 0 until features.length()) {
             val feature = features.optJSONObject(i) ?: continue
+            val properties = feature.optJSONObject("properties")
+            val id = properties?.optString("id")?.takeIf { it.isNotBlank() } ?: "region_$i"
+            val name = properties?.optString("name")?.takeIf { it.isNotBlank() } ?: id
             val geometry = feature.optJSONObject("geometry") ?: continue
             val type = geometry.optString("type")
             val coordinates = geometry.optJSONArray("coordinates") ?: continue
 
+            val region = GeoRegion(id, name)
             when (type) {
-                "Polygon" -> parsePolygon(coordinates)
-                "MultiPolygon" -> parseMultiPolygon(coordinates)
+                "Polygon" -> parsePolygon(region, coordinates)
+                "MultiPolygon" -> parseMultiPolygon(region, coordinates)
+            }
+            if (region.polygons.isNotEmpty()) {
+                regions.add(region)
             }
         }
     }
 
-    private fun parseMultiPolygon(coordinates: JSONArray) {
+    private fun parseMultiPolygon(region: GeoRegion, coordinates: JSONArray) {
         for (i in 0 until coordinates.length()) {
             val polygonArray = coordinates.optJSONArray(i) ?: continue
-            parsePolygon(polygonArray)
+            parsePolygon(region, polygonArray)
         }
     }
 
-    private fun parsePolygon(coordinates: JSONArray) {
+    private fun parsePolygon(region: GeoRegion, coordinates: JSONArray) {
         val rings = mutableListOf<List<GeoPoint>>()
         collectRings(coordinates, rings)
         if (rings.isNotEmpty()) {
-            polygons.add(GeoPolygon(rings))
+            region.polygons.add(GeoPolygon(rings))
         }
     }
 
@@ -147,7 +211,7 @@ class UkraineMapView @JvmOverloads constructor(
     }
 
     private fun buildPaths(viewWidth: Int, viewHeight: Int) {
-        if (polygons.isEmpty()) return
+        if (regions.isEmpty()) return
         if (!boundsAreValid()) return
 
         val longitudeRange = maxLongitude - minLongitude
@@ -161,30 +225,48 @@ class UkraineMapView @JvmOverloads constructor(
         val offsetX = (width - longitudeRange * scale) / 2.0
         val offsetY = (height - latitudeRange * scale) / 2.0
 
-        paths.clear()
+        regionShapes.clear()
         var hasPaths = false
-        polygons.forEach { polygon ->
+        regions.forEach { region ->
             val path = Path().apply {
                 fillType = Path.FillType.EVEN_ODD
             }
-            polygon.rings.forEachIndexed { ringIndex, ring ->
-                ring.forEachIndexed { pointIndex, point ->
-                    val x = ((point.longitude - minLongitude) * scale + offsetX).toFloat()
-                    val y = ((maxLatitude - point.latitude) * scale + offsetY).toFloat()
-                    if (pointIndex == 0) {
-                        if (ringIndex == 0) {
+            region.polygons.forEach { polygon ->
+                polygon.rings.forEach { ring ->
+                    ring.forEachIndexed { index, point ->
+                        val x = ((point.longitude - minLongitude) * scale + offsetX).toFloat()
+                        val y = ((maxLatitude - point.latitude) * scale + offsetY).toFloat()
+                        if (index == 0) {
                             path.moveTo(x, y)
                         } else {
-                            path.moveTo(x, y)
+                            path.lineTo(x, y)
                         }
-                    } else {
-                        path.lineTo(x, y)
+                    }
+                    path.close()
+                }
+            }
+
+            if (!path.isEmpty) {
+                val bounds = RectF()
+                path.computeBounds(bounds, true)
+                if (!bounds.isEmpty) {
+                    val clipRect = Rect()
+                    bounds.roundOut(clipRect)
+                    if (clipRect.width() == 0) {
+                        clipRect.right = clipRect.left + 1
+                    }
+                    if (clipRect.height() == 0) {
+                        clipRect.bottom = clipRect.top + 1
+                    }
+                    if (!clipRect.isEmpty) {
+                        val clipRegion = Region(clipRect)
+                        val touchRegion = Region()
+                        touchRegion.setPath(path, clipRegion)
+                        regionShapes.add(RegionShape(region.toMapRegion(), path, touchRegion))
+                        hasPaths = true
                     }
                 }
-                path.close()
             }
-            paths.add(path)
-            hasPaths = true
         }
         invalidate()
         if (hasPaths) {
@@ -192,11 +274,8 @@ class UkraineMapView @JvmOverloads constructor(
         }
     }
 
-    fun setOnMapReadyListener(listener: (() -> Unit)?) {
-        mapReadyListener = listener
-        if (paths.isNotEmpty() && listener != null) {
-            listener.invoke()
-        }
+    private fun findRegionAt(x: Int, y: Int): RegionShape? {
+        return regionShapes.firstOrNull { shape -> shape.touchRegion.contains(x, y) }
     }
 
     private fun boundsAreValid(): Boolean {
@@ -209,4 +288,12 @@ class UkraineMapView @JvmOverloads constructor(
     private data class GeoPoint(val longitude: Double, val latitude: Double)
 
     private data class GeoPolygon(val rings: List<List<GeoPoint>>)
+
+    private data class GeoRegion(val id: String, val name: String, val polygons: MutableList<GeoPolygon> = mutableListOf())
+
+    private data class RegionShape(val region: UkraineMapRegion, val path: Path, val touchRegion: Region)
+
+    private fun GeoRegion.toMapRegion() = UkraineMapRegion(id, name)
 }
+
+data class UkraineMapRegion(val id: String, val name: String)

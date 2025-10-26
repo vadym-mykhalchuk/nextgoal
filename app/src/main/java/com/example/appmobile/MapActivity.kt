@@ -2,6 +2,7 @@ package com.example.appmobile
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import com.example.appmobile.databinding.ActivityMapBinding
@@ -19,6 +20,13 @@ class MapActivity : AppCompatActivity() {
         binding.mapPlaceholder.isVisible = true
         binding.mapView.setOnMapReadyListener {
             binding.mapPlaceholder.isVisible = false
+        }
+        binding.mapView.setOnRegionClickListener { region ->
+            Toast.makeText(
+                this,
+                getString(R.string.map_region_selected_toast, region.name),
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
