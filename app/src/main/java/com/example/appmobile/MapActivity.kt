@@ -3,6 +3,7 @@ package com.example.appmobile
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import com.example.appmobile.databinding.ActivityMapBinding
 class MapActivity : AppCompatActivity() {
 
@@ -15,6 +16,10 @@ class MapActivity : AppCompatActivity() {
 
         setupHeader()
         setupBottomNavigation()
+        binding.mapPlaceholder.isVisible = true
+        binding.mapView.setOnMapReadyListener {
+            binding.mapPlaceholder.isVisible = false
+        }
     }
 
     override fun onResume() {

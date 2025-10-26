@@ -23,6 +23,8 @@ class UkraineMapView @JvmOverloads constructor(
     private val polygons = mutableListOf<GeoPolygon>()
     private val paths = mutableListOf<Path>()
 
+    private var mapReadyListener: (() -> Unit)? = null
+
     private var minLongitude = Double.POSITIVE_INFINITY
     private var maxLongitude = Double.NEGATIVE_INFINITY
     private var minLatitude = Double.POSITIVE_INFINITY
@@ -48,6 +50,7 @@ class UkraineMapView @JvmOverloads constructor(
     private val strokeColor = ContextCompat.getColor(context, R.color.map_region_stroke)
 
     init {
+        setLayerType(LAYER_TYPE_SOFTWARE, null)
         strokePaint.color = strokeColor
         loadGeoJson()
     }
@@ -141,8 +144,11 @@ class UkraineMapView @JvmOverloads constructor(
         val offsetY = (height - latitudeRange * scale) / 2.0
 
         paths.clear()
+        var hasPaths = false
         polygons.forEach { polygon ->
-            val path = Path()
+            val path = Path().apply {
+                fillType = Path.FillType.EVEN_ODD
+            }
             polygon.rings.forEachIndexed { ringIndex, ring ->
                 ring.forEachIndexed { pointIndex, point ->
                     val x = ((point.longitude - minLongitude) * scale + offsetX).toFloat()
@@ -160,8 +166,19 @@ class UkraineMapView @JvmOverloads constructor(
                 path.close()
             }
             paths.add(path)
+            hasPaths = true
         }
         invalidate()
+        if (hasPaths) {
+            mapReadyListener?.invoke()
+        }
+    }
+
+    fun setOnMapReadyListener(listener: (() -> Unit)?) {
+        mapReadyListener = listener
+        if (paths.isNotEmpty() && listener != null) {
+            listener.invoke()
+        }
     }
 
     private fun boundsAreValid(): Boolean {
