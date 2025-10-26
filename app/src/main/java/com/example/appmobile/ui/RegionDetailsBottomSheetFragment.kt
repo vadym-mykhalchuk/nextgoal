@@ -24,11 +24,22 @@ class RegionDetailsBottomSheetFragment : BottomSheetDialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val regionId = arguments?.getString(ARG_REGION_ID) ?: return
-        val region = UkraineRegion.fromId(regionId) ?: return
+        val regionId = arguments?.getString(ARG_REGION_ID)
+        val region = regionId?.let { UkraineRegion.fromId(it) }
+        val fallbackName = arguments?.getString(ARG_REGION_NAME)
 
-        binding.regionTitle.setText(region.nameRes)
+        if (region != null) {
+            binding.regionTitle.setText(region.nameRes)
+        } else if (!fallbackName.isNullOrBlank()) {
+            binding.regionTitle.text = fallbackName
+        } else {
+            binding.regionTitle.setText(R.string.region_details_unknown_region)
+        }
+
         binding.regionPlaceholder.setText(R.string.region_details_placeholder)
+
+        binding.closeButton.setOnClickListener { dismiss() }
+        binding.acknowledgeButton.setOnClickListener { dismiss() }
     }
 
     override fun onDestroyView() {
@@ -39,11 +50,21 @@ class RegionDetailsBottomSheetFragment : BottomSheetDialogFragment() {
     companion object {
         const val TAG = "RegionDetailsBottomSheet"
         private const val ARG_REGION_ID = "region_id"
+        private const val ARG_REGION_NAME = "region_name"
 
         fun newInstance(region: UkraineRegion): RegionDetailsBottomSheetFragment {
             return RegionDetailsBottomSheetFragment().apply {
                 arguments = Bundle().apply {
                     putString(ARG_REGION_ID, region.id)
+                }
+            }
+        }
+
+        fun newInstance(region: UkraineMapRegion): RegionDetailsBottomSheetFragment {
+            return RegionDetailsBottomSheetFragment().apply {
+                arguments = Bundle().apply {
+                    putString(ARG_REGION_ID, region.id)
+                    putString(ARG_REGION_NAME, region.name)
                 }
             }
         }
