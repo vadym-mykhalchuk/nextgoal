@@ -1,6 +1,7 @@
 package com.example.appmobile
 
 import android.content.res.ColorStateList
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -40,7 +41,19 @@ class GoalDetailActivity : AppCompatActivity() {
         binding = GoalDetailActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        goal = intent.getSerializableExtra("goal") as FinancialGoal
+        goal = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            intent.getSerializableExtra("goal", FinancialGoal::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            intent.getSerializableExtra("goal") as? FinancialGoal
+        }
+
+        if (goal == null) {
+            Toast.makeText(this, R.string.detail_goal_missing, Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
+
         previousGoalState = goal?.deepCopy()
 
         setupRecentDepositsList()
