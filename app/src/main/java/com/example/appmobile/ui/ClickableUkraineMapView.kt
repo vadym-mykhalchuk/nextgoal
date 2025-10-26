@@ -128,13 +128,33 @@ class ClickableUkraineMapView @JvmOverloads constructor(
         for (index in 0 until regionsArray.length()) {
             val regionObject = regionsArray.getJSONObject(index)
             val id = regionObject.getString("id")
-            val pathData = regionObject.getString("pathData")
             val region = UkraineRegion.fromId(id) ?: continue
-            val path = PathParser.createPathFromPathData(pathData)
-            originalPaths.add(RegionPath(region, path))
+
+            val pathStrings = buildList {
+                val pathsArray = regionObject.optJSONArray("paths")
+                if (pathsArray != null) {
+                    for (i in 0 until pathsArray.length()) {
+                        val value = pathsArray.optString(i)
+                        if (!value.isNullOrBlank()) add(value)
+                    }
+                } else {
+                    val singlePath = regionObject.optString("pathData")
+                    if (!singlePath.isNullOrBlank()) add(singlePath)
+                }
+            }
+
+            if (pathStrings.isEmpty()) continue
+
+            val regionPath = Path()
+            pathStrings.forEach { data ->
+                val parsed = PathParser.createPathFromPathData(data)
+                regionPath.addPath(parsed)
+            }
+
+            originalPaths.add(RegionPath(region, regionPath))
 
             val bounds = RectF()
-            path.computeBounds(bounds, true)
+            regionPath.computeBounds(bounds, true)
             if (mapBounds.isEmpty) {
                 mapBounds.set(bounds)
             } else {
