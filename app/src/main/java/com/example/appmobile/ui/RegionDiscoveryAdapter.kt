@@ -32,7 +32,7 @@ class RegionDiscoveryAdapter : RecyclerView.Adapter<RegionDiscoveryAdapter.Regio
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: RegionDiscovery) {
-            binding.locationTitle.text = item.location
+            binding.oblastTitle.setText(item.oblastNameRes)
             binding.highlightLabel.text = item.highlight
             binding.eraValue.text = item.era
             binding.descriptionText.text = item.description

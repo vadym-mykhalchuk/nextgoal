@@ -19,12 +19,12 @@
         android:paddingBottom="@dimen/spacing_sm">
 
         <TextView
-            android:id="@+id/locationTitle"
+            android:id="@+id/oblastTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAppearance="@style/TextAppearance.App.TitleSmall"
             android:textColor="@color/text_primary"
-            tools:text="Кам'янець-Подільський" />
+            tools:text="Полтавська область" />
 
         <TextView
             android:id="@+id/highlightLabel"
