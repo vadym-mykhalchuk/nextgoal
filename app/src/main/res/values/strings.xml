@@ -67,6 +67,15 @@
     <string name="region_details_placeholder">Функціонал для цієї області буде додано в майбутніх оновленнях</string>
     <string name="region_details_acknowledge">Зрозуміло</string>
     <string name="region_details_unknown_region">Обрана область</string>
+    <string name="region_details_discoveries_title">Скарби регіону</string>
+    <plurals name="region_details_discoveries_count">
+        <item quantity="one">%1$d історичний скарб регіону</item>
+        <item quantity="few">%1$d історичні скарби регіону</item>
+        <item quantity="many">%1$d історичних скарбів регіону</item>
+        <item quantity="other">%1$d історичних скарбів регіону</item>
+    </plurals>
+    <string name="region_details_placeholder_named">Поки немає історій для області %1$s — слідкуйте за оновленнями.</string>
+    <string name="region_details_era_label">Епоха</string>
     <string name="region_kyiv">Київська область</string>
     <string name="region_lviv">Львівська область</string>
     <string name="region_odesa">Одеська область</string>
