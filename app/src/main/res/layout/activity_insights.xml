@@ -42,6 +42,23 @@
                 android:text="@string/insights_subtitle"
                 android:textAppearance="@style/TextAppearance.App.BodySecondary" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/currencyFilterContainer"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:hint="@string/insights_currency_filter_label"
+                app:endIconMode="dropdown">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/currencyDropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionDone"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/overviewCard"
                 android:layout_width="match_parent"
