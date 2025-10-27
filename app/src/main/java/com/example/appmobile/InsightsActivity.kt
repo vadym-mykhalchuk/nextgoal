@@ -25,6 +25,7 @@ class InsightsActivity : AppCompatActivity() {
     private lateinit var binding: ActivityInsightsBinding
     private val goals = mutableListOf<FinancialGoal>()
     private val recentDeposits = mutableListOf<RecentDeposit>()
+    private val recentDepositGoals = mutableListOf<FinancialGoal>()
     private lateinit var recentDepositsAdapter: RecentDepositAdapter
     private lateinit var currencyAdapter: ArrayAdapter<String>
     private var availableCurrencies: List<GoalCurrency> = emptyList()
@@ -79,7 +80,16 @@ class InsightsActivity : AppCompatActivity() {
     }
 
     private fun setupRecentDepositsList() {
-        recentDepositsAdapter = RecentDepositAdapter(recentDeposits)
+        recentDepositsAdapter = RecentDepositAdapter(
+            recentDeposits,
+            onItemClick = depositClick@ { _, position ->
+                val goal = recentDepositGoals.getOrNull(position) ?: return@depositClick
+                startActivity(
+                    Intent(this, GoalDetailActivity::class.java)
+                        .putExtra("goal", goal)
+                )
+            }
+        )
         binding.recentDepositsList.apply {
             layoutManager = LinearLayoutManager(this@InsightsActivity)
             adapter = recentDepositsAdapter
@@ -398,6 +408,7 @@ class InsightsActivity : AppCompatActivity() {
 
     private fun updateRecentDeposits() {
         recentDeposits.clear()
+        recentDepositGoals.clear()
 
         val currency = selectedCurrency ?: GoalCurrency.UAH
         val relevantGoals = goals.filter { it.currency == currency }
@@ -418,13 +429,15 @@ class InsightsActivity : AppCompatActivity() {
                 deposit.copy(
                     title = displayTitle,
                     date = displayDate
-                )
+                ) to goal
             }
         }
 
-        val sortedDeposits = mergedDeposits.sortedByDescending { it.createdAt }
+        val sortedDeposits = mergedDeposits.sortedByDescending { it.first.createdAt }
+        val limitedDeposits = sortedDeposits.take(MAX_RECENT_DEPOSITS)
 
-        recentDeposits.addAll(sortedDeposits.take(MAX_RECENT_DEPOSITS))
+        recentDeposits.addAll(limitedDeposits.map { it.first })
+        recentDepositGoals.addAll(limitedDeposits.map { it.second })
 
         recentDepositsAdapter.notifyDataSetChanged()
         val emptyMessage = if (availableCurrencies.size > 1) {
