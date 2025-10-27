@@ -15,7 +15,8 @@
 
     <string name="detail_title">Деталі мети</string>
     <string name="detail_progress">Прогрес</string>
-    <string name="detail_saved_target">%1$s грн з %2$s грн</string>
+    <string name="detail_saved_target">%1$s %3$s з %2$s %3$s</string>
+    <string name="detail_amount_with_currency">%1$s %2$s</string>
     <string name="detail_goal_completed">Ціль виконана</string>
     <string name="detail_goal_completed_message">Ціль вже виконана. Відредагуйте її, щоб змінити параметри.</string>
     <string name="detail_remaining_label">Залишок</string>
@@ -28,6 +29,7 @@
     <string name="detail_recent_empty">Ще немає внесків для цієї цілі</string>
     <string name="detail_recent_deposit_title">Поповнення цілі</string>
     <string name="detail_goal_missing">Не вдалося знайти обрану ціль</string>
+    <string name="detail_contribution_custom_option">Ввести суму вручну</string>
 
     <string name="add_goal_title">Нова мета</string>
     <string name="add_goal_name_hint">Наприклад: Квартира у Львові</string>
@@ -39,6 +41,7 @@
     <string name="add_goal_auto_calc_body">Дата досягнення мети буде розрахована автоматично на основі цільової суми та щоденних відкладень</string>
     <string name="add_goal_create">Створити мету</string>
     <string name="action_close">Закрити</string>
+    <string name="add_goal_currency_hint">Валюта</string>
 
     <string name="edit_goal_title">Редагування мети</string>
     <string name="edit_goal_subtitle">Оновіть параметри вашої заощаджувальної цілі</string>
@@ -46,9 +49,9 @@
     <string name="edit_goal_section_primary_hint">Уточніть назву та опишіть, чому ви накопичуєте</string>
     <string name="edit_goal_section_progress">Прогрес заощаджень</string>
     <string name="edit_goal_progress_label">Поточний прогрес</string>
-    <string name="edit_goal_progress_summary">Залишилось %1$s грн до мети</string>
+    <string name="edit_goal_progress_summary">Залишилось %1$s %2$s до мети</string>
     <string name="edit_goal_progress_empty">Вкажіть цільову суму, щоб побачити прогрес</string>
-    <string name="edit_goal_daily_suffix">грн/день</string>
+    <string name="edit_goal_daily_suffix">%1$s/день</string>
     <string name="edit_goal_save">Оновити ціль</string>
 
     <string name="nav_planner">Planner</string>
@@ -111,6 +114,7 @@
     <string name="insights_chart_title">Динаміка накопичень</string>
     <string name="insights_chart_range">Останні 30 днів</string>
     <string name="insights_chart_empty">Додайте декілька цілей, щоб побачити динаміку накопичень</string>
+    <string name="insights_chart_mixed_currency">Графік недоступний для різних валют</string>
     <string name="insights_range_30_days">30 днів</string>
     <string name="insights_range_7_days">7 днів</string>
     <string name="insights_daily_contribution_chart_title">Щоденні відкладення</string>
@@ -119,6 +123,11 @@
     <string name="insights_recent_subtitle">Контролюйте прогрес за вашими активними цілями</string>
     <string name="insights_recent_empty">Ще немає операцій відкладення</string>
     <string name="insights_recent_date_unknown">Дата не вказана</string>
-    <string name="insights_amount_with_currency">%1$s грн</string>
-    <string name="insights_amount_positive_with_currency">+%1$s грн</string>
+    <string name="insights_amount_with_currency">%1$s %2$s</string>
+    <string name="insights_amount_positive_with_currency">+%1$s %2$s</string>
+    <string name="insights_mixed_currency">Різні валюти</string>
+    <string name="currency_uah_label">Гривня (₴)</string>
+    <string name="currency_usd_label">Долар США ($)</string>
+    <string name="currency_eur_label">Євро (€)</string>
+    <string name="detail_contribution_option">Щоденний внесок: %1$s %2$s</string>
 </resources>

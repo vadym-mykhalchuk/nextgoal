@@ -139,28 +139,51 @@ class InsightsActivity : AppCompatActivity() {
         val totalSavings = goals.sumOf { it.savedAmount }
         val dailySavings = goals.sumOf { it.dailyContribution }
         val averageDeposit = if (goals.isNotEmpty()) totalSavings / goals.size else 0
-
-        binding.totalSavings.text = getString(
-            R.string.insights_amount_with_currency,
-            formatNumber(totalSavings)
-        )
-        binding.dailySavings.text = getString(
-            R.string.insights_amount_with_currency,
-            formatNumber(dailySavings)
-        )
-        binding.averageDeposit.text = getString(
-            R.string.insights_amount_with_currency,
-            formatNumber(averageDeposit)
-        )
+        val summaryCurrency = determineSummaryCurrency()
+        if (summaryCurrency != null) {
+            binding.totalSavings.text = getString(
+                R.string.insights_amount_with_currency,
+                formatNumber(totalSavings),
+                summaryCurrency.shortLabel
+            )
+            binding.dailySavings.text = getString(
+                R.string.insights_amount_with_currency,
+                formatNumber(dailySavings),
+                summaryCurrency.shortLabel
+            )
+            binding.averageDeposit.text = getString(
+                R.string.insights_amount_with_currency,
+                formatNumber(averageDeposit),
+                summaryCurrency.shortLabel
+            )
+        } else {
+            val mixedCurrencyLabel = getString(R.string.insights_mixed_currency)
+            binding.totalSavings.text = mixedCurrencyLabel
+            binding.dailySavings.text = mixedCurrencyLabel
+            binding.averageDeposit.text = mixedCurrencyLabel
+        }
     }
 
     private fun updateChart() {
+        val summaryCurrency = determineSummaryCurrency()
+        if (summaryCurrency == null) {
+            binding.savingsTrendChart.apply {
+                dataPoints = emptyList()
+                xAxisLabels = emptyList()
+                yAxisLabels = emptyList()
+            }
+            binding.chartEmptyState.text = getString(R.string.insights_chart_mixed_currency)
+            binding.chartEmptyState.visibility = View.VISIBLE
+            return
+        }
+
         val rangeDays = when (selectedChartRange) {
             ChartRange.LAST_7_DAYS -> 7
             ChartRange.LAST_30_DAYS -> 30
         }
 
         val depositsWithDate = goals
+            .filter { it.currency == summaryCurrency }
             .flatMap { it.recentDeposits }
             .filter { it.amount > 0 }
             .mapNotNull { deposit ->
@@ -180,6 +203,7 @@ class InsightsActivity : AppCompatActivity() {
         }
         binding.chartTitle.text = getString(R.string.insights_chart_title) + " • " + rangeLabel
 
+        binding.chartEmptyState.text = getString(R.string.insights_chart_empty)
         if (depositsWithDate.isEmpty()) {
             binding.savingsTrendChart.apply {
                 dataPoints = emptyList()
@@ -333,11 +357,9 @@ class InsightsActivity : AppCompatActivity() {
                 val displayDate = deposit.date.takeIf { it.isNotBlank() }
                     ?: getString(R.string.insights_recent_date_unknown)
 
-                RecentDeposit(
+                deposit.copy(
                     title = displayTitle,
-                    amount = deposit.amount,
-                    date = displayDate,
-                    createdAt = deposit.createdAt
+                    date = displayDate
                 )
             }
         }
@@ -352,4 +374,16 @@ class InsightsActivity : AppCompatActivity() {
     }
 
     private fun formatNumber(value: Int): String = numberFormatter.format(value)
+
+    private fun determineSummaryCurrency(): GoalCurrency? {
+        val distinctCurrencies = goals.mapNotNull { it.currencyCode.ifBlank { null } }.distinct()
+        if (distinctCurrencies.isEmpty()) {
+            return GoalCurrency.UAH
+        }
+        return if (distinctCurrencies.size == 1) {
+            GoalCurrency.fromCode(distinctCurrencies.first())
+        } else {
+            null
+        }
+    }
 }

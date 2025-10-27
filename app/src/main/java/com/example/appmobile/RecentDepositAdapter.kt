@@ -39,9 +39,11 @@ class RecentDepositAdapter(
         fun bind(item: RecentDeposit) {
             binding.depositTitle.text = item.title
             binding.depositDate.text = item.date
+            val currency = GoalCurrency.fromCode(item.currencyCode)
             val formattedAmount = binding.root.context.getString(
                 R.string.insights_amount_positive_with_currency,
-                formatNumber(item.amount)
+                formatNumber(item.amount),
+                currency.shortLabel
             )
             binding.depositAmount.text = formattedAmount
         }
