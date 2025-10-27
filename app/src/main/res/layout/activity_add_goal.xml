@@ -142,16 +142,19 @@
                     app:boxStrokeColor="@color/accent_yellow"
                     app:boxStrokeWidthFocused="2dp"
                     app:endIconMode="dropdown_menu"
-                    app:hintTextColor="@color/text_secondary">
+                    app:hintTextColor="@color/text_secondary"
+                    app:prefixText="@string/add_goal_currency_hint">
 
                     <com.google.android.material.textfield.MaterialAutoCompleteTextView
                         android:id="@+id/currencyDropdown"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:gravity="end"
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:inputType="none"
-                        android:textSize="14sp"
+                        android:textAlignment="viewEnd"
+                        android:textSize="9.33sp"
                         android:textColor="@color/text_primary"
                         android:textColorHint="@color/text_secondary" />
                 </com.google.android.material.textfield.TextInputLayout>

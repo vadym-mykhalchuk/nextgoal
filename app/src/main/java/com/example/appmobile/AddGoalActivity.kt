@@ -90,7 +90,8 @@ class AddGoalActivity : AppCompatActivity() {
         val currencyDropdown = binding.currencyDropdown
         val currencies = GoalCurrency.all().toList()
         val displayNames = currencies.map { it.displayName(this) }
-        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, displayNames)
+        val adapter = ArrayAdapter(this, R.layout.item_currency_dropdown, displayNames)
+        adapter.setDropDownViewResource(R.layout.item_currency_dropdown)
         currencyDropdown.setAdapter(adapter)
         val defaultIndex = currencies.indexOfFirst { it == GoalCurrency.UAH }.takeIf { it >= 0 } ?: 0
         currencyDropdown.setText(displayNames[defaultIndex], false)
