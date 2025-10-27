@@ -1,6 +1,8 @@
 package com.example.appmobile.ui
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import com.example.appmobile.R
 
 /**
  * Represents a highlighted archeological discovery that can be showcased for a region.
@@ -9,7 +11,8 @@ data class RegionDiscovery(
     @StringRes val oblastNameRes: Int,
     val highlight: String,
     val era: String,
-    val description: String
+    val description: String,
+    @DrawableRes val imageRes: Int? = null
 )
 
 /**
@@ -47,11 +50,12 @@ object RegionDiscoveryCatalog {
                 era = "XVII–XVIII ст.",
                 description = "У селі Лелюхівка Полтавщини відкрили велику колекцію монет кінця XVI – початку XVIII століття разом із побутовими речами, які передали до національних музеїв."
             ),
-            discovery(
-                region = UkraineRegion.POLTAVA,
-                highlight = "Перещепинський скарб",
-                era = "IV–VIII ст.",
-                description = "Поблизу села Мала Перещепина знайдено близько 75 кг золотих і срібних предметів — один із наймасштабніших комплексів скіфських знахідок."
+            RegionDiscovery(
+                oblastNameRes = UkraineRegion.POLTAVA.nameRes,
+                highlight = "Найбільший скарб України",
+                era = "1912 рік, село Мала Перещепина, Полтавщина",
+                description = "Перещепинський скарб\n800 золотих і срібних предметів\nзагальною вагою близько 75 кг",
+                imageRes = R.drawable.illustration_pereshchepynsky_treasure
             ),
             discovery(
                 region = UkraineRegion.POLTAVA,
@@ -150,6 +154,13 @@ object RegionDiscoveryCatalog {
                 highlight = "Куфічні монети та давні клада",
                 era = "IX–X ст. і пізніше",
                 description = "У Києві регулярно знаходять арабські дирхеми, княжі монети та інші клада, що нагадують про столичну роль міста у міжнародній торгівлі."
+            ),
+            RegionDiscovery(
+                oblastNameRes = UkraineRegion.KYIV_CITY.nameRes,
+                highlight = "Воррен Баффет",
+                era = "",
+                description = "інвестор, філантроп\nСША\nстатки 150 млрд $",
+                imageRes = R.drawable.illustration_warren_buffett
             )
         ),
         UkraineRegion.LVIV to listOf(
@@ -158,6 +169,13 @@ object RegionDiscoveryCatalog {
                 highlight = "Міські знахідки монет та прикрас",
                 era = "XVI–XVIII ст.",
                 description = "Під час реставраційних робіт у Львові на Галичині відкривають клада срібних монет і прикраси, що занурюють у купецьку історію міста."
+            ),
+            RegionDiscovery(
+                oblastNameRes = UkraineRegion.LVIV.nameRes,
+                highlight = "Монета Банку Естонії (Eesti Pank)",
+                era = "номінал 2 євро, 2022",
+                description = "«SLAVA UKRAINI» на знак підтримки України\nтираж 2000000",
+                imageRes = R.drawable.illustration_estonia_coin
             )
         ),
         UkraineRegion.IVANO_FRANKIVSK to listOf(

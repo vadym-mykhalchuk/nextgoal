@@ -76,6 +76,7 @@
     </plurals>
     <string name="region_details_placeholder_named">Поки немає історій для області %1$s — слідкуйте за оновленнями.</string>
     <string name="region_details_era_label">Епоха</string>
+    <string name="region_details_discovery_image_content_description">Ілюстрація знайденої історії регіону</string>
     <string name="region_kyiv">Київська область</string>
     <string name="region_lviv">Львівська область</string>
     <string name="region_odesa">Одеська область</string>
