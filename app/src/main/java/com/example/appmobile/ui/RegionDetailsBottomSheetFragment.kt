@@ -30,8 +30,8 @@ class RegionDetailsBottomSheetFragment : BottomSheetDialogFragment() {
         binding.discoveriesList.layoutManager = LinearLayoutManager(requireContext())
         binding.discoveriesList.adapter = discoveryAdapter
         val regionId = arguments?.getString(ARG_REGION_ID)
-        val region = regionId?.let { UkraineRegion.fromId(it) }
         val fallbackName = arguments?.getString(ARG_REGION_NAME)
+        val region = UkraineRegion.fromIdentifier(regionId, fallbackName)
 
         if (region != null) {
             binding.regionTitle.setText(region.nameRes)
