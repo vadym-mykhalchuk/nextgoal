@@ -3,10 +3,12 @@ package com.example.appmobile
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.ArrayAdapter
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.appmobile.databinding.ActivityInsightsBinding
 import com.example.appmobile.storage.GoalStorage
+import com.google.android.material.R as MaterialR
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.text.SimpleDateFormat
@@ -25,7 +27,10 @@ class InsightsActivity : AppCompatActivity() {
     private val goals = mutableListOf<FinancialGoal>()
     private val recentDeposits = mutableListOf<RecentDeposit>()
     private lateinit var recentDepositsAdapter: RecentDepositAdapter
+    private lateinit var currencyAdapter: ArrayAdapter<String>
+    private var availableCurrencies: List<GoalCurrency> = emptyList()
     private var selectedChartRange = ChartRange.LAST_30_DAYS
+    private var selectedCurrency: GoalCurrency? = null
 
     private val numberFormatter = DecimalFormat("#,###").apply {
         decimalFormatSymbols = DecimalFormatSymbols().apply {
@@ -42,6 +47,7 @@ class InsightsActivity : AppCompatActivity() {
         binding = ActivityInsightsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setupCurrencyFilter()
         setupRecentDepositsList()
         setupRangeToggle()
         setupBottomNavigation()
@@ -55,6 +61,22 @@ class InsightsActivity : AppCompatActivity() {
         binding.bottomNavigation.selectedItemId = R.id.nav_insights
         loadGoals()
         updateInsights()
+    }
+
+    private fun setupCurrencyFilter() {
+        currencyAdapter = ArrayAdapter(
+            this,
+            MaterialR.layout.support_simple_spinner_dropdown_item,
+            mutableListOf()
+        )
+        binding.currencyDropdown.setAdapter(currencyAdapter)
+        binding.currencyDropdown.setOnItemClickListener { _, _, position, _ ->
+            val newCurrency = availableCurrencies.getOrNull(position)
+            if (newCurrency != null && newCurrency != selectedCurrency) {
+                selectedCurrency = newCurrency
+                updateInsightsForSelectedCurrency()
+            }
+        }
     }
 
     private fun setupRecentDepositsList() {
@@ -130,52 +152,81 @@ class InsightsActivity : AppCompatActivity() {
     }
 
     private fun updateInsights() {
+        refreshCurrencyFilter()
+        updateInsightsForSelectedCurrency()
+    }
+
+    private fun updateInsightsForSelectedCurrency() {
         updateSummary()
         updateChart()
         updateRecentDeposits()
     }
 
-    private fun updateSummary() {
-        val totalSavings = goals.sumOf { it.savedAmount }
-        val dailySavings = goals.sumOf { it.dailyContribution }
-        val averageDeposit = if (goals.isNotEmpty()) totalSavings / goals.size else 0
-        val summaryCurrency = determineSummaryCurrency()
-        if (summaryCurrency != null) {
-            binding.totalSavings.text = getString(
-                R.string.insights_amount_with_currency,
-                formatNumber(totalSavings),
-                summaryCurrency.shortLabel
-            )
-            binding.dailySavings.text = getString(
-                R.string.insights_amount_with_currency,
-                formatNumber(dailySavings),
-                summaryCurrency.shortLabel
-            )
-            binding.averageDeposit.text = getString(
-                R.string.insights_amount_with_currency,
-                formatNumber(averageDeposit),
-                summaryCurrency.shortLabel
-            )
+    private fun refreshCurrencyFilter() {
+        val distinctCurrencies = goals
+            .mapNotNull { it.currencyCode.ifBlank { null } }
+            .distinct()
+
+        availableCurrencies = if (distinctCurrencies.isEmpty()) {
+            listOf(GoalCurrency.UAH)
         } else {
-            val mixedCurrencyLabel = getString(R.string.insights_mixed_currency)
-            binding.totalSavings.text = mixedCurrencyLabel
-            binding.dailySavings.text = mixedCurrencyLabel
-            binding.averageDeposit.text = mixedCurrencyLabel
+            distinctCurrencies.map { GoalCurrency.fromCode(it) }.distinct()
+        }
+
+        val labels = availableCurrencies.map { it.displayName(this) }
+        currencyAdapter.clear()
+        currencyAdapter.addAll(labels)
+        currencyAdapter.notifyDataSetChanged()
+
+        binding.currencyFilterContainer.visibility =
+            if (availableCurrencies.size <= 1) View.GONE else View.VISIBLE
+
+        if (availableCurrencies.isEmpty()) {
+            selectedCurrency = null
+            binding.currencyDropdown.setText("", false)
+            return
+        }
+
+        if (selectedCurrency == null || !availableCurrencies.contains(selectedCurrency)) {
+            selectedCurrency = availableCurrencies.first()
+        }
+
+        val selectedLabel = selectedCurrency?.displayName(this) ?: ""
+        if (binding.currencyDropdown.text.toString() != selectedLabel) {
+            binding.currencyDropdown.setText(selectedLabel, false)
         }
     }
 
-    private fun updateChart() {
-        val summaryCurrency = determineSummaryCurrency()
-        if (summaryCurrency == null) {
-            binding.savingsTrendChart.apply {
-                dataPoints = emptyList()
-                xAxisLabels = emptyList()
-                yAxisLabels = emptyList()
-            }
-            binding.chartEmptyState.text = getString(R.string.insights_chart_mixed_currency)
-            binding.chartEmptyState.visibility = View.VISIBLE
-            return
+    private fun updateSummary() {
+        val currency = selectedCurrency ?: GoalCurrency.UAH
+        val currencyGoals = goals.filter { it.currency == currency }
+        val totalSavings = currencyGoals.sumOf { it.savedAmount }
+        val dailySavings = currencyGoals.sumOf { it.dailyContribution }
+        val averageDeposit = if (currencyGoals.isNotEmpty()) {
+            totalSavings / currencyGoals.size
+        } else {
+            0
         }
+
+        binding.totalSavings.text = getString(
+            R.string.insights_amount_with_currency,
+            formatNumber(totalSavings),
+            currency.shortLabel
+        )
+        binding.dailySavings.text = getString(
+            R.string.insights_amount_with_currency,
+            formatNumber(dailySavings),
+            currency.shortLabel
+        )
+        binding.averageDeposit.text = getString(
+            R.string.insights_amount_with_currency,
+            formatNumber(averageDeposit),
+            currency.shortLabel
+        )
+    }
+
+    private fun updateChart() {
+        val currency = selectedCurrency ?: GoalCurrency.UAH
 
         val rangeDays = when (selectedChartRange) {
             ChartRange.LAST_7_DAYS -> 7
@@ -183,7 +234,7 @@ class InsightsActivity : AppCompatActivity() {
         }
 
         val depositsWithDate = goals
-            .filter { it.currency == summaryCurrency }
+            .filter { it.currency == currency }
             .flatMap { it.recentDeposits }
             .filter { it.amount > 0 }
             .mapNotNull { deposit ->
@@ -203,7 +254,12 @@ class InsightsActivity : AppCompatActivity() {
         }
         binding.chartTitle.text = getString(R.string.insights_chart_title) + " • " + rangeLabel
 
-        binding.chartEmptyState.text = getString(R.string.insights_chart_empty)
+        val emptyStateText = if (availableCurrencies.size > 1) {
+            getString(R.string.insights_chart_empty_for_currency, currency.shortLabel)
+        } else {
+            getString(R.string.insights_chart_empty)
+        }
+        binding.chartEmptyState.text = emptyStateText
         if (depositsWithDate.isEmpty()) {
             binding.savingsTrendChart.apply {
                 dataPoints = emptyList()
@@ -344,7 +400,10 @@ class InsightsActivity : AppCompatActivity() {
     private fun updateRecentDeposits() {
         recentDeposits.clear()
 
-        val mergedDeposits = goals.flatMap { goal ->
+        val currency = selectedCurrency ?: GoalCurrency.UAH
+        val relevantGoals = goals.filter { it.currency == currency }
+
+        val mergedDeposits = relevantGoals.flatMap { goal ->
             goal.recentDeposits.mapNotNull { deposit ->
                 if (deposit.amount <= 0) return@mapNotNull null
 
@@ -369,21 +428,15 @@ class InsightsActivity : AppCompatActivity() {
         recentDeposits.addAll(sortedDeposits.take(MAX_RECENT_DEPOSITS))
 
         recentDepositsAdapter.notifyDataSetChanged()
+        val emptyMessage = if (availableCurrencies.size > 1) {
+            getString(R.string.insights_recent_empty_for_currency, currency.shortLabel)
+        } else {
+            getString(R.string.insights_recent_empty)
+        }
+        binding.recentDepositsEmptyState.text = emptyMessage
         binding.recentDepositsEmptyState.visibility =
             if (recentDeposits.isEmpty()) View.VISIBLE else View.GONE
     }
 
     private fun formatNumber(value: Int): String = numberFormatter.format(value)
-
-    private fun determineSummaryCurrency(): GoalCurrency? {
-        val distinctCurrencies = goals.mapNotNull { it.currencyCode.ifBlank { null } }.distinct()
-        if (distinctCurrencies.isEmpty()) {
-            return GoalCurrency.UAH
-        }
-        return if (distinctCurrencies.size == 1) {
-            GoalCurrency.fromCode(distinctCurrencies.first())
-        } else {
-            null
-        }
-    }
 }
