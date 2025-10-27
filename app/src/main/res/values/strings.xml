@@ -126,6 +126,9 @@
     <string name="insights_amount_with_currency">%1$s %2$s</string>
     <string name="insights_amount_positive_with_currency">+%1$s %2$s</string>
     <string name="insights_mixed_currency">Різні валюти</string>
+    <string name="insights_currency_filter_label">Валюта аналітики</string>
+    <string name="insights_chart_empty_for_currency">Немає даних для валюти %1$s</string>
+    <string name="insights_recent_empty_for_currency">Немає відкладень для валюти %1$s</string>
     <string name="currency_uah_label">Гривня (₴)</string>
     <string name="currency_usd_label">Долар США ($)</string>
     <string name="currency_eur_label">Євро (€)</string>
