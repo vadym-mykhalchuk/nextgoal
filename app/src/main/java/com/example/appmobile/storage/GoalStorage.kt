@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import com.example.appmobile.FinancialGoal
 import com.example.appmobile.GoalCurrency
 import com.example.appmobile.RecentDeposit
+import com.example.appmobile.RecentDepositType
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
@@ -25,6 +26,7 @@ object GoalStorage {
                         .put("date", deposit.date)
                         .put("createdAt", deposit.createdAt)
                         .put("currencyCode", deposit.currencyCode)
+                        .put("type", deposit.type.name)
                 )
             }
 
@@ -58,6 +60,7 @@ object GoalStorage {
             val currencyCode = jsonObject.optString("currencyCode", GoalCurrency.UAH.code)
             val deposits = mutableListOf<RecentDeposit>()
             val depositsArray = jsonObject.optJSONArray("recentDeposits")
+            val goalDailyContribution = jsonObject.optInt("dailyContribution")
             if (depositsArray != null) {
                 for (depositIndex in 0 until depositsArray.length()) {
                     val depositObject = depositsArray.optJSONObject(depositIndex) ?: continue
@@ -75,13 +78,23 @@ object GoalStorage {
                         fallbackCreatedAt != null -> fallbackCreatedAt
                         else -> System.currentTimeMillis()
                     }
+                    val depositAmount = depositObject.optInt("amount")
+                    val storedType = if (depositObject.has("type")) {
+                        RecentDepositType.fromStorageValue(depositObject.optString("type"))
+                    } else if (goalDailyContribution > 0 && depositAmount == goalDailyContribution) {
+                        RecentDepositType.DAILY
+                    } else {
+                        RecentDepositType.EXTRA
+                    }
+
                     deposits.add(
                         RecentDeposit(
                             title = depositObject.optString("title"),
-                            amount = depositObject.optInt("amount"),
+                            amount = depositAmount,
                             date = depositObject.optString("date"),
                             createdAt = createdAt,
-                            currencyCode = depositObject.optString("currencyCode", currencyCode)
+                            currencyCode = depositObject.optString("currencyCode", currencyCode),
+                            type = storedType
                         )
                     )
                 }
