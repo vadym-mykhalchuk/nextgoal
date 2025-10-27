@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.App.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_sm"
+    android:clickable="false"
+    android:focusable="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/spacing_sm"
+        android:paddingTop="@dimen/spacing_sm"
+        android:paddingEnd="@dimen/spacing_sm"
+        android:paddingBottom="@dimen/spacing_sm">
+
+        <TextView
+            android:id="@+id/locationTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.App.TitleSmall"
+            android:textColor="@color/text_primary"
+            tools:text="Кам'янець-Подільський" />
+
+        <TextView
+            android:id="@+id/highlightLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:textAllCaps="true"
+            android:textAppearance="@style/TextAppearance.App.Label"
+            android:textColor="@color/accent_yellow"
+            tools:text="Пектораль зі скіфського кургану" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/eraLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/region_details_era_label"
+                android:textAppearance="@style/TextAppearance.App.Label"
+                android:textColor="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/eraValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textAppearance="@style/TextAppearance.App.BodySecondary"
+                android:textColor="@color/text_secondary"
+                tools:text="IV ст. до н.е." />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/descriptionText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:textAppearance="@style/TextAppearance.App.Body"
+            android:textColor="@color/text_primary"
+            tools:text="Розкішний золотий виріб, знайдений у скіфському кургані Товста Могила. Вважається вершиною скіфського ювелірного мистецтва." />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

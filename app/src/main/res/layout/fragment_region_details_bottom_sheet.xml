@@ -38,6 +38,39 @@
     </LinearLayout>
 
     <TextView
+        android:id="@+id/discoveriesTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:text="@string/region_details_discoveries_title"
+        android:textAppearance="@style/TextAppearance.App.BodyLarge"
+        android:textColor="@color/text_primary"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/regionSubtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:textAppearance="@style/TextAppearance.App.BodySecondary"
+        android:textColor="@color/text_secondary"
+        android:visibility="gone"
+        tools:text="3 історичні скарби регіону"
+        tools:visibility="visible" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/discoveriesList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:nestedScrollingEnabled="false"
+        android:overScrollMode="never"
+        android:visibility="gone"
+        tools:listitem="@layout/item_region_discovery"
+        tools:visibility="visible" />
+
+    <TextView
         android:id="@+id/regionPlaceholder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
