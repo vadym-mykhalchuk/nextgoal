@@ -133,6 +133,38 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_base"
+                    app:boxBackgroundColor="@color/bg_surface_alt"
+                    app:boxCornerRadiusBottomEnd="@dimen/corner_card"
+                    app:boxCornerRadiusBottomStart="@dimen/corner_card"
+                    app:boxCornerRadiusTopEnd="@dimen/corner_card"
+                    app:boxCornerRadiusTopStart="@dimen/corner_card"
+                    app:boxStrokeColor="@color/accent_yellow"
+                    app:boxStrokeWidthFocused="2dp"
+                    app:endIconMode="dropdown_menu"
+                    app:hintEnabled="false"
+                    app:hintTextColor="@color/text_secondary"
+                    app:prefixText="@string/add_goal_currency_hint">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/currencyDropdown"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical|end"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:inputType="none"
+                        android:contentDescription="@string/add_goal_currency_hint"
+                        android:textAlignment="viewEnd"
+                        android:textSize="9.33sp"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_secondary" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_base"
                     android:hint="@string/add_goal_target_hint"
                     app:boxBackgroundColor="@color/bg_surface_alt"
                     app:boxCornerRadiusBottomEnd="@dimen/corner_card"

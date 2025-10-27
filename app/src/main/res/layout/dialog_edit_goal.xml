@@ -240,6 +240,7 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/currentAmountInputLayout"
                     style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -252,8 +253,7 @@
                     app:boxCornerRadiusTopStart="@dimen/corner_card"
                     app:boxStrokeColor="@color/divider_dark"
                     app:boxStrokeWidthFocused="2dp"
-                    app:hintTextColor="@color/text_secondary"
-                    app:prefixText="₴">
+                    app:hintTextColor="@color/text_secondary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/currentAmountInput"
@@ -265,6 +265,7 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/dailyContributionInputLayout"
                     style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -277,8 +278,7 @@
                     app:boxCornerRadiusTopStart="@dimen/corner_card"
                     app:boxStrokeColor="@color/divider_dark"
                     app:boxStrokeWidthFocused="2dp"
-                    app:hintTextColor="@color/text_secondary"
-                    app:suffixText="@string/edit_goal_daily_suffix">
+                    app:hintTextColor="@color/text_secondary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/dailyContributionInput"

@@ -82,6 +82,7 @@ class GoalDetailActivity : AppCompatActivity() {
 
     private fun renderGoalDetails() {
         goal?.let {
+            val currency = it.currency
             val progress = if (it.targetAmount > 0) {
                 ((it.savedAmount.toDouble() / it.targetAmount.toDouble()) * 100).roundToInt().coerceIn(0, 100)
             } else {
@@ -132,11 +133,20 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.goalProgress.text = getString(
                 R.string.detail_saved_target,
                 formatNumber(it.savedAmount),
-                formatNumber(it.targetAmount)
+                formatNumber(it.targetAmount),
+                currency.shortLabel
             )
-            binding.goalRemaining.text = "${formatNumber(remainingAmount)} грн"
+            binding.goalRemaining.text = getString(
+                R.string.detail_amount_with_currency,
+                formatNumber(remainingAmount),
+                currency.shortLabel
+            )
             binding.goalDays.text = if (it.dailyContribution > 0) daysRemaining.toString() else "—"
-            binding.dailyContribution.text = "${formatNumber(it.dailyContribution)} грн"
+            binding.dailyContribution.text = getString(
+                R.string.detail_amount_with_currency,
+                formatNumber(it.dailyContribution),
+                currency.shortLabel
+            )
             binding.goalDate.text = it.expectedDate
             binding.goalProgress.setTextColor(
                 ContextCompat.getColor(
@@ -180,8 +190,12 @@ class GoalDetailActivity : AppCompatActivity() {
             Toast.makeText(this, getString(R.string.detail_goal_completed_message), Toast.LENGTH_SHORT).show()
             return
         }
+        val currency = goal?.currency ?: GoalCurrency.UAH
         val defaultContribution = formatNumber(goal?.dailyContribution ?: 0)
-        val options = arrayOf("Щоденний внесок: $defaultContribution грн", "Ввести суму вручну")
+        val options = arrayOf(
+            getString(R.string.detail_contribution_option, defaultContribution, currency.shortLabel),
+            getString(R.string.detail_contribution_custom_option)
+        )
         val builder = AlertDialog.Builder(this)
             .setTitle("Вибір внеску")
             .setItems(options) { _, which ->
@@ -235,7 +249,8 @@ class GoalDetailActivity : AppCompatActivity() {
                 title = getString(R.string.detail_recent_deposit_title),
                 amount = amount,
                 date = dateFormat.format(Date()),
-                createdAt = System.currentTimeMillis()
+                createdAt = System.currentTimeMillis(),
+                currencyCode = it.currencyCode
             )
             it.recentDeposits.add(0, newDeposit)
 

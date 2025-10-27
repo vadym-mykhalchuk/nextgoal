@@ -6,5 +6,6 @@ data class RecentDeposit(
     val title: String,
     val amount: Int,
     val date: String,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val currencyCode: String = GoalCurrency.UAH.code
 ) : Serializable

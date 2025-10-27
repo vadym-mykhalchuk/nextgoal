@@ -11,8 +11,12 @@ data class FinancialGoal(
     var progress: Int,              // Прогрес від 0 до 100
     var dailyContribution: Int,     // Щоденний внесок
     var expectedDate: String,       // Очікувана дата досягнення
+    var currencyCode: String = GoalCurrency.UAH.code,
     var recentDeposits: MutableList<RecentDeposit> = mutableListOf()
 ) : Serializable {
+
+    val currency: GoalCurrency
+        get() = GoalCurrency.fromCode(currencyCode)
 
     fun isCompleted(): Boolean {
         return targetAmount > 0 && savedAmount >= targetAmount
@@ -22,6 +26,7 @@ data class FinancialGoal(
         fun fromString(goalString: String): FinancialGoal {
             val delimiter = if (goalString.contains("|")) "|" else ","
             val parts = goalString.split(delimiter)
+            val currencyCode = parts.getOrNull(7) ?: GoalCurrency.UAH.code
             return if (parts.size >= 7) {
                 FinancialGoal(
                     parts[0],
@@ -30,7 +35,8 @@ data class FinancialGoal(
                     parts[3].toInt(),
                     parts[4].toInt(),
                     parts[5].toInt(),
-                    parts[6]
+                    parts[6],
+                    currencyCode
                 )
             } else {
                 FinancialGoal(
@@ -40,7 +46,8 @@ data class FinancialGoal(
                     parts.getOrNull(2)?.toIntOrNull() ?: 0,
                     parts.getOrNull(3)?.toIntOrNull() ?: 0,
                     parts.getOrNull(4)?.toIntOrNull() ?: 0,
-                    parts.getOrNull(5) ?: ""
+                    parts.getOrNull(5) ?: "",
+                    currencyCode
                 )
             }
         }
@@ -48,6 +55,7 @@ data class FinancialGoal(
 
     fun deepCopy(): FinancialGoal {
         return copy(
+            currencyCode = currencyCode,
             recentDeposits = recentDeposits.map { it.copy() }.toMutableList()
         )
     }
@@ -62,7 +70,8 @@ data class FinancialGoal(
             targetAmount.toString(),
             progress.toString(),
             dailyContribution.toString(),
-            expectedDate
+            expectedDate,
+            currencyCode
         ).joinToString("|")
     }
 }
