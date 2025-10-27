@@ -10,6 +10,7 @@ import android.graphics.Region
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.MotionEvent
+import android.view.ScaleGestureDetector
 import android.view.View
 import androidx.annotation.ColorInt
 import androidx.core.content.ContextCompat
@@ -30,6 +31,12 @@ class UkraineMapView @JvmOverloads constructor(
     private var mapReadyListener: (() -> Unit)? = null
     private var regionClickListener: ((UkraineMapRegion) -> Unit)? = null
     private var pressedRegion: RegionShape? = null
+
+    private val scaleGestureDetector = ScaleGestureDetector(context, ScaleListener())
+    private var scaleFactor = 1f
+    private var scalePivotX = 0f
+    private var scalePivotY = 0f
+    private var isScaling = false
 
     private var minLongitude = Double.POSITIVE_INFINITY
     private var maxLongitude = Double.NEGATIVE_INFINITY
@@ -65,6 +72,10 @@ class UkraineMapView @JvmOverloads constructor(
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         if (w > 0 && h > 0) {
+            scalePivotX = w / 2f
+            scalePivotY = h / 2f
+        }
+        if (w > 0 && h > 0) {
             buildPaths(w, h)
         }
     }
@@ -74,27 +85,36 @@ class UkraineMapView @JvmOverloads constructor(
         if (regionShapes.isEmpty()) return
 
         fillPaint.color = fillColor
+        canvas.save()
+        canvas.scale(scaleFactor, scaleFactor, scalePivotX, scalePivotY)
         regionShapes.forEach { shape ->
             canvas.drawPath(shape.path, fillPaint)
             canvas.drawPath(shape.path, strokePaint)
         }
+        canvas.restore()
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (regionShapes.isEmpty()) return super.onTouchEvent(event)
 
-        val x = event.x.toInt()
-        val y = event.y.toInt()
+        scaleGestureDetector.onTouchEvent(event)
+        if (isScaling || event.pointerCount > 1) {
+            return true
+        }
+
+        val (mappedX, mappedY) = mapToOriginalCoordinates(event.x, event.y)
+        val mappedXInt = mappedX.toInt()
+        val mappedYInt = mappedY.toInt()
 
         when (event.action) {
             MotionEvent.ACTION_DOWN -> {
-                val region = findRegionAt(x, y)
+                val region = findRegionAt(mappedXInt, mappedYInt)
                 pressedRegion = region
                 return region != null
             }
 
             MotionEvent.ACTION_UP -> {
-                val region = findRegionAt(x, y)
+                val region = findRegionAt(mappedXInt, mappedYInt)
                 val consumed = region != null && region == pressedRegion
                 pressedRegion = null
                 if (consumed) {
@@ -294,6 +314,46 @@ class UkraineMapView @JvmOverloads constructor(
     private data class RegionShape(val region: UkraineMapRegion, val path: Path, val touchRegion: Region)
 
     private fun GeoRegion.toMapRegion() = UkraineMapRegion(id, name)
+
+    private fun mapToOriginalCoordinates(x: Float, y: Float): Pair<Float, Float> {
+        if (scaleFactor == 1f) return Pair(x, y)
+        val originalX = (x - scalePivotX) / scaleFactor + scalePivotX
+        val originalY = (y - scalePivotY) / scaleFactor + scalePivotY
+        return Pair(originalX, originalY)
+    }
+
+    private inner class ScaleListener : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+        override fun onScaleBegin(detector: ScaleGestureDetector): Boolean {
+            isScaling = true
+            scalePivotX = detector.focusX
+            scalePivotY = detector.focusY
+            pressedRegion = null
+            return true
+        }
+
+        override fun onScale(detector: ScaleGestureDetector): Boolean {
+            val previousScale = scaleFactor
+            val previousPivotX = scalePivotX
+            val previousPivotY = scalePivotY
+            val newScale = (scaleFactor * detector.scaleFactor).coerceIn(MIN_SCALE, MAX_SCALE)
+            scaleFactor = newScale
+            scalePivotX = detector.focusX
+            scalePivotY = detector.focusY
+            if (newScale != previousScale || previousPivotX != scalePivotX || previousPivotY != scalePivotY) {
+                invalidate()
+            }
+            return true
+        }
+
+        override fun onScaleEnd(detector: ScaleGestureDetector) {
+            isScaling = false
+        }
+    }
+
+    companion object {
+        private const val MIN_SCALE = 0.8f
+        private const val MAX_SCALE = 1.2f
+    }
 }
 
 data class UkraineMapRegion(val id: String, val name: String)
