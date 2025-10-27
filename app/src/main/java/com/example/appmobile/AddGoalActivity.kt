@@ -2,6 +2,7 @@ package com.example.appmobile
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.appmobile.databinding.ActivityAddGoalBinding
@@ -13,6 +14,7 @@ import kotlin.math.ceil
 class AddGoalActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityAddGoalBinding
+    private var selectedCurrency: GoalCurrency = GoalCurrency.UAH
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,6 +23,7 @@ class AddGoalActivity : AppCompatActivity() {
         binding = ActivityAddGoalBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setupCurrencySelector()
         binding.saveGoalButton.setOnClickListener {
             saveGoal()
         }
@@ -54,7 +57,16 @@ class AddGoalActivity : AppCompatActivity() {
             val expectedDate = SimpleDateFormat("dd MMMM yyyy", Locale.getDefault()).format(calendar.time)
 
             // Створюємо нову ціль
-            val newGoal = FinancialGoal(goalTitle, goalDescription, currentAmount, targetAmount, 0, dailyContribution, expectedDate)
+            val newGoal = FinancialGoal(
+                goalTitle,
+                goalDescription,
+                currentAmount,
+                targetAmount,
+                0,
+                dailyContribution,
+                expectedDate,
+                selectedCurrency.code
+            )
 
             // Отримуємо SharedPreferences та додаємо нову ціль у кінець списку
             val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
@@ -71,6 +83,20 @@ class AddGoalActivity : AppCompatActivity() {
             Toast.makeText(this, "Ціль збережено!", Toast.LENGTH_SHORT).show()
         } else {
             Toast.makeText(this, "Будь ласка, заповніть усі поля!", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun setupCurrencySelector() {
+        val currencyDropdown = binding.currencyDropdown
+        val currencies = GoalCurrency.all().toList()
+        val displayNames = currencies.map { it.displayName(this) }
+        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, displayNames)
+        currencyDropdown.setAdapter(adapter)
+        val defaultIndex = currencies.indexOfFirst { it == GoalCurrency.UAH }.takeIf { it >= 0 } ?: 0
+        currencyDropdown.setText(displayNames[defaultIndex], false)
+        selectedCurrency = currencies[defaultIndex]
+        currencyDropdown.setOnItemClickListener { _, _, position, _ ->
+            selectedCurrency = currencies[position]
         }
     }
 }

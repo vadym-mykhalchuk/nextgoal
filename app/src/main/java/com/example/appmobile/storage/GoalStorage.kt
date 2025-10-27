@@ -2,6 +2,7 @@ package com.example.appmobile.storage
 
 import android.content.SharedPreferences
 import com.example.appmobile.FinancialGoal
+import com.example.appmobile.GoalCurrency
 import com.example.appmobile.RecentDeposit
 import org.json.JSONArray
 import org.json.JSONObject
@@ -23,6 +24,7 @@ object GoalStorage {
                         .put("amount", deposit.amount)
                         .put("date", deposit.date)
                         .put("createdAt", deposit.createdAt)
+                        .put("currencyCode", deposit.currencyCode)
                 )
             }
 
@@ -34,6 +36,7 @@ object GoalStorage {
                 .put("progress", goal.progress)
                 .put("dailyContribution", goal.dailyContribution)
                 .put("expectedDate", goal.expectedDate)
+                .put("currencyCode", goal.currencyCode)
                 .put("recentDeposits", recentDepositsArray)
             jsonArray.put(jsonObject)
         }
@@ -52,6 +55,7 @@ object GoalStorage {
         val jsonArray = JSONArray(json)
         for (index in 0 until jsonArray.length()) {
             val jsonObject = jsonArray.optJSONObject(index) ?: continue
+            val currencyCode = jsonObject.optString("currencyCode", GoalCurrency.UAH.code)
             val deposits = mutableListOf<RecentDeposit>()
             val depositsArray = jsonObject.optJSONArray("recentDeposits")
             if (depositsArray != null) {
@@ -76,7 +80,8 @@ object GoalStorage {
                             title = depositObject.optString("title"),
                             amount = depositObject.optInt("amount"),
                             date = depositObject.optString("date"),
-                            createdAt = createdAt
+                            createdAt = createdAt,
+                            currencyCode = depositObject.optString("currencyCode", currencyCode)
                         )
                     )
                 }
@@ -91,6 +96,7 @@ object GoalStorage {
                     progress = jsonObject.optInt("progress"),
                     dailyContribution = jsonObject.optInt("dailyContribution"),
                     expectedDate = jsonObject.optString("expectedDate"),
+                    currencyCode = currencyCode,
                     recentDeposits = deposits
                 )
             )

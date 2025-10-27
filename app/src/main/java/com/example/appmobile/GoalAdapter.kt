@@ -31,6 +31,7 @@ class GoalAdapter(
 
     override fun onBindViewHolder(holder: GoalViewHolder, position: Int) {
         val goal = goals[position]
+        val currency = goal.currency
         val progress = if (goal.targetAmount > 0) {
             ((goal.savedAmount.toDouble() / goal.targetAmount.toDouble()) * 100).roundToInt().coerceIn(0, 100)
         } else {
@@ -81,28 +82,33 @@ class GoalAdapter(
             )
         )
         holder.goalProgressBar.setProgressCompat(progress, true)
-        holder.goalAmount.text = "${formatCurrency(goal.savedAmount)} грн з ${formatCurrency(goal.targetAmount)} грн"
-        holder.goalDailyContribution.text = "${formatCurrency(goal.dailyContribution)} грн"
+        val savedFormatted = formatCurrency(goal.savedAmount, currency)
+        val targetFormatted = formatCurrency(goal.targetAmount, currency)
+        holder.goalAmount.text = "$savedFormatted з $targetFormatted"
+        holder.goalDailyContribution.text = formatCurrency(goal.dailyContribution, currency)
         holder.goalDaysRemaining.text = if (goal.dailyContribution > 0) {
             "$daysLeft днів"
         } else {
             "—"
         }
-        holder.goalSavedValue.text = "${formatCurrency(goal.savedAmount)} грн"
+        holder.goalSavedValue.text = savedFormatted
         holder.goalSavedValue.setTextColor(
             ContextCompat.getColor(
                 context,
                 if (isCompleted) R.color.accent_green else R.color.accent_yellow
             )
         )
-        holder.goalTargetValue.text = "${formatCurrency(goal.targetAmount)} грн"
+        holder.goalTargetValue.text = targetFormatted
 
         holder.itemView.setOnClickListener { onGoalClick(goal) }
     }
 
     override fun getItemCount(): Int = goals.size
 
-    private fun formatCurrency(value: Int): String = numberFormatter.format(value)
+    private fun formatCurrency(value: Int, currency: GoalCurrency): String {
+        val amount = numberFormatter.format(value)
+        return "$amount ${currency.shortLabel}"
+    }
 
     class GoalViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val goalTitle: TextView = itemView.findViewById(R.id.goalTitle)

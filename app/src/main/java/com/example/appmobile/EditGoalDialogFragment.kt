@@ -16,6 +16,7 @@ class EditGoalDialogFragment(
 
     private lateinit var binding: DialogEditGoalBinding
     private val currencyFormatter: NumberFormat = NumberFormat.getInstance()
+    private val currency: GoalCurrency = goal.currency
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         binding = DialogEditGoalBinding.inflate(layoutInflater)
@@ -34,6 +35,9 @@ class EditGoalDialogFragment(
         binding.goalAmountInput.setText(goal.targetAmount.toString())
         binding.dailyContributionInput.setText(goal.dailyContribution.toString())
         binding.currentAmountInput.setText(goal.savedAmount.toString())
+        binding.currentAmountInputLayout.suffixText = currency.shortLabel
+        binding.dailyContributionInputLayout.suffixText =
+            getString(R.string.edit_goal_daily_suffix, currency.shortLabel)
 
         setupHeader()
         setupProgressPreview()
@@ -53,6 +57,7 @@ class EditGoalDialogFragment(
                 newProgress,
                 binding.dailyContributionInput.text.toString().toIntOrNull() ?: 0,
                 goal.expectedDate,  // Очікувана дата не змінюється
+                goal.currencyCode,
                 goal.recentDeposits.map { it.copy() }.toMutableList()
             )
 
@@ -97,7 +102,7 @@ class EditGoalDialogFragment(
         val summaryText = if (targetAmount > 0) {
             val remaining = (targetAmount - savedAmount).coerceAtLeast(0)
             val formatted = currencyFormatter.format(remaining)
-            getString(R.string.edit_goal_progress_summary, formatted)
+            getString(R.string.edit_goal_progress_summary, formatted, currency.shortLabel)
         } else {
             getString(R.string.edit_goal_progress_empty)
         }
