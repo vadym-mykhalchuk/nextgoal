@@ -68,7 +68,7 @@ class MapActivity : AppCompatActivity() {
     }
 
     private fun showRegionDetails(region: UkraineMapRegion) {
-        val knownRegion = UkraineRegion.fromId(region.id)
+        val knownRegion = UkraineRegion.fromMapRegion(region)
         val bottomSheet = if (knownRegion != null) {
             RegionDetailsBottomSheetFragment.newInstance(knownRegion)
         } else {
