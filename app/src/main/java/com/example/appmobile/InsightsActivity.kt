@@ -8,7 +8,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.appmobile.databinding.ActivityInsightsBinding
 import com.example.appmobile.storage.GoalStorage
-import com.google.android.material.R as MaterialR
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.text.SimpleDateFormat
@@ -66,7 +65,7 @@ class InsightsActivity : AppCompatActivity() {
     private fun setupCurrencyFilter() {
         currencyAdapter = ArrayAdapter(
             this,
-            MaterialR.layout.support_simple_spinner_dropdown_item,
+            android.R.layout.simple_spinner_dropdown_item,
             mutableListOf()
         )
         binding.currencyDropdown.setAdapter(currencyAdapter)
