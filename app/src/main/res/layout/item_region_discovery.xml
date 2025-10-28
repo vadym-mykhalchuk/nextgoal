@@ -30,12 +30,12 @@
             tools:visibility="visible" />
 
         <TextView
-            android:id="@+id/oblastTitle"
+            android:id="@+id/regionTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAppearance="@style/TextAppearance.App.TitleSmall"
             android:textColor="@color/text_primary"
-            tools:text="Полтавська область" />
+            tools:text="Північна Америка" />
 
         <TextView
             android:id="@+id/highlightLabel"
@@ -45,7 +45,7 @@
             android:textAllCaps="true"
             android:textAppearance="@style/TextAppearance.App.Label"
             android:textColor="@color/accent_yellow"
-            tools:text="Пектораль зі скіфського кургану" />
+            tools:text="Історична подія" />
 
         <LinearLayout
             android:id="@+id/eraContainer"
@@ -80,7 +80,7 @@
             android:layout_marginTop="@dimen/spacing_xs"
             android:textAppearance="@style/TextAppearance.App.Body"
             android:textColor="@color/text_primary"
-            tools:text="Розкішний золотий виріб, знайдений у скіфському кургані Товста Могила. Вважається вершиною скіфського ювелірного мистецтва." />
+            tools:text="Опис цікавих відкриттів регіону." />
 
     </LinearLayout>
 

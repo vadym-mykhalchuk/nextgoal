@@ -31,17 +31,17 @@ class RegionDetailsBottomSheetFragment : BottomSheetDialogFragment() {
         binding.discoveriesList.adapter = discoveryAdapter
         val regionId = arguments?.getString(ARG_REGION_ID)
         val fallbackName = arguments?.getString(ARG_REGION_NAME)
-        val region = UkraineRegion.fromIdentifier(regionId, fallbackName)
 
-        if (region != null) {
-            binding.regionTitle.setText(region.nameRes)
-        } else if (!fallbackName.isNullOrBlank()) {
-            binding.regionTitle.text = fallbackName
+        val displayName = fallbackName?.takeIf { it.isNotBlank() }
+            ?: regionId?.let { RegionDiscoveryCatalog.getRegionDisplayName(it) }
+
+        if (!displayName.isNullOrBlank()) {
+            binding.regionTitle.text = displayName
         } else {
             binding.regionTitle.setText(R.string.region_details_unknown_region)
         }
 
-        val discoveries = region?.let { RegionDiscoveryCatalog.getDiscoveries(it) }.orEmpty()
+        val discoveries = RegionDiscoveryCatalog.getDiscoveries(regionId)
 
         if (discoveries.isNotEmpty()) {
             discoveryAdapter.submitList(discoveries)
@@ -61,11 +61,9 @@ class RegionDetailsBottomSheetFragment : BottomSheetDialogFragment() {
             binding.regionSubtitle.text = ""
             binding.discoveriesList.isVisible = false
             binding.regionPlaceholder.isVisible = true
-            binding.regionPlaceholder.text = if (!fallbackName.isNullOrBlank()) {
-                getString(R.string.region_details_placeholder_named, fallbackName)
-            } else {
-                getString(R.string.region_details_placeholder)
-            }
+            binding.regionPlaceholder.text = displayName?.let {
+                getString(R.string.region_details_placeholder_named, it)
+            } ?: getString(R.string.region_details_placeholder)
         }
 
         binding.closeButton.setOnClickListener { dismiss() }
@@ -83,15 +81,7 @@ class RegionDetailsBottomSheetFragment : BottomSheetDialogFragment() {
         private const val ARG_REGION_ID = "region_id"
         private const val ARG_REGION_NAME = "region_name"
 
-        fun newInstance(region: UkraineRegion): RegionDetailsBottomSheetFragment {
-            return RegionDetailsBottomSheetFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_REGION_ID, region.id)
-                }
-            }
-        }
-
-        fun newInstance(region: UkraineMapRegion): RegionDetailsBottomSheetFragment {
+        fun newInstance(region: MapRegion): RegionDetailsBottomSheetFragment {
             return RegionDetailsBottomSheetFragment().apply {
                 arguments = Bundle().apply {
                     putString(ARG_REGION_ID, region.id)
