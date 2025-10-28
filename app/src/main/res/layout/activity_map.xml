@@ -43,7 +43,7 @@
             android:textAppearance="@style/TextAppearance.App.BodySecondary"
             android:textColor="@color/text_secondary"
             android:text="@string/map_subtitle"
-            tools:text="Оберіть область, щоб побачити деталі" />
+            tools:text="Оберіть регіон на карті світу" />
     </LinearLayout>
 
     <FrameLayout
@@ -59,7 +59,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerContainer">
 
-        <com.example.appmobile.ui.UkraineMapView
+        <com.example.appmobile.ui.WorldMapView
             android:id="@+id/mapView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

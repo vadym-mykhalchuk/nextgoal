@@ -13,13 +13,18 @@ import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
 import androidx.annotation.ColorInt
+import androidx.annotation.RawRes
 import androidx.core.content.ContextCompat
 import com.example.appmobile.R
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.min
 
-class UkraineMapView @JvmOverloads constructor(
+/**
+ * A reusable map view capable of rendering arbitrary GeoJSON polygons.
+ * World map polygons can be loaded later via [loadGeoJsonData] or [loadGeoJsonResource].
+ */
+class WorldMapView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0
@@ -29,7 +34,7 @@ class UkraineMapView @JvmOverloads constructor(
     private val regionShapes = mutableListOf<RegionShape>()
 
     private var mapReadyListener: (() -> Unit)? = null
-    private var regionClickListener: ((UkraineMapRegion) -> Unit)? = null
+    private var regionClickListener: ((MapRegion) -> Unit)? = null
     private var pressedRegion: RegionShape? = null
 
     private val scaleGestureDetector = ScaleGestureDetector(context, ScaleListener())
@@ -66,7 +71,6 @@ class UkraineMapView @JvmOverloads constructor(
         setLayerType(LAYER_TYPE_SOFTWARE, null)
         isClickable = true
         strokePaint.color = strokeColor
-        loadGeoJson()
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -74,9 +78,7 @@ class UkraineMapView @JvmOverloads constructor(
         if (w > 0 && h > 0) {
             scalePivotX = w / 2f
             scalePivotY = h / 2f
-        }
-        if (w > 0 && h > 0) {
-            buildPaths(w, h)
+            rebuildPaths()
         }
     }
 
@@ -134,26 +136,30 @@ class UkraineMapView @JvmOverloads constructor(
         return true
     }
 
-    fun setOnMapReadyListener(listener: (() -> Unit)?) {
-        mapReadyListener = listener
-        if (regionShapes.isNotEmpty() && listener != null) {
-            listener.invoke()
-        }
-    }
-
-    fun setOnRegionClickListener(listener: ((UkraineMapRegion) -> Unit)?) {
-        regionClickListener = listener
-    }
-
-    private fun loadGeoJson() {
+    /**
+     * Clears all loaded polygons and resets the current state of the map.
+     */
+    fun clearMap() {
         regions.clear()
-        minLongitude = Double.POSITIVE_INFINITY
-        maxLongitude = Double.NEGATIVE_INFINITY
-        minLatitude = Double.POSITIVE_INFINITY
-        maxLatitude = Double.NEGATIVE_INFINITY
-        val inputStream = resources.openRawResource(R.raw.ukraine_outline)
-        val json = inputStream.bufferedReader().use { it.readText() }
-        val root = JSONObject(json)
+        regionShapes.clear()
+        resetBounds()
+        invalidate()
+    }
+
+    /**
+     * Loads map data from a raw resource containing GeoJSON polygons.
+     */
+    fun loadGeoJsonResource(@RawRes rawResId: Int) {
+        val geoJson = resources.openRawResource(rawResId).bufferedReader().use { it.readText() }
+        loadGeoJsonData(geoJson)
+    }
+
+    /**
+     * Loads map data from a GeoJSON string. Expected geometry types: Polygon and MultiPolygon.
+     */
+    fun loadGeoJsonData(geoJson: String) {
+        clearMap()
+        val root = JSONObject(geoJson)
         val features = root.optJSONArray("features") ?: return
 
         for (i in 0 until features.length()) {
@@ -174,6 +180,24 @@ class UkraineMapView @JvmOverloads constructor(
                 regions.add(region)
             }
         }
+
+        rebuildPaths()
+    }
+
+    fun setOnMapReadyListener(listener: (() -> Unit)?) {
+        mapReadyListener = listener
+        if (regionShapes.isNotEmpty() && listener != null) {
+            listener.invoke()
+        }
+    }
+
+    fun setOnRegionClickListener(listener: ((MapRegion) -> Unit)?) {
+        regionClickListener = listener
+    }
+
+    private fun rebuildPaths() {
+        if (width <= 0 || height <= 0) return
+        buildPaths(width, height)
     }
 
     private fun parseMultiPolygon(region: GeoRegion, coordinates: JSONArray) {
@@ -221,6 +245,13 @@ class UkraineMapView @JvmOverloads constructor(
         val longitude = array.optDouble(0)
         val latitude = array.optDouble(1)
         return !longitude.isNaN() && !latitude.isNaN()
+    }
+
+    private fun resetBounds() {
+        minLongitude = Double.POSITIVE_INFINITY
+        maxLongitude = Double.NEGATIVE_INFINITY
+        minLatitude = Double.POSITIVE_INFINITY
+        maxLatitude = Double.NEGATIVE_INFINITY
     }
 
     private fun updateBounds(longitude: Double, latitude: Double) {
@@ -311,9 +342,9 @@ class UkraineMapView @JvmOverloads constructor(
 
     private data class GeoRegion(val id: String, val name: String, val polygons: MutableList<GeoPolygon> = mutableListOf())
 
-    private data class RegionShape(val region: UkraineMapRegion, val path: Path, val touchRegion: Region)
+    private data class RegionShape(val region: MapRegion, val path: Path, val touchRegion: Region)
 
-    private fun GeoRegion.toMapRegion() = UkraineMapRegion(id, name)
+    private fun GeoRegion.toMapRegion() = MapRegion(id, name)
 
     private fun mapToOriginalCoordinates(x: Float, y: Float): Pair<Float, Float> {
         if (scaleFactor == 1f) return Pair(x, y)
@@ -356,4 +387,7 @@ class UkraineMapView @JvmOverloads constructor(
     }
 }
 
-data class UkraineMapRegion(val id: String, val name: String)
+/**
+ * Represents a region on the rendered map.
+ */
+data class MapRegion(val id: String, val name: String)
