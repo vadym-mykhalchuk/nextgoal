@@ -165,8 +165,8 @@ class WorldMapView @JvmOverloads constructor(
         for (i in 0 until features.length()) {
             val feature = features.optJSONObject(i) ?: continue
             val properties = feature.optJSONObject("properties")
-            val id = properties?.optString("id")?.takeIf { it.isNotBlank() } ?: "region_$i"
-            val name = properties?.optString("name")?.takeIf { it.isNotBlank() } ?: id
+            val id = resolveRegionId(properties, i)
+            val name = resolveRegionName(properties, id)
             val geometry = feature.optJSONObject("geometry") ?: continue
             val type = geometry.optString("type")
             val coordinates = geometry.optJSONArray("coordinates") ?: continue
@@ -182,6 +182,28 @@ class WorldMapView @JvmOverloads constructor(
         }
 
         rebuildPaths()
+    }
+
+    private fun resolveRegionId(properties: JSONObject?, index: Int): String {
+        if (properties == null) return "region_$index"
+        for (key in REGION_ID_KEYS) {
+            val id = properties.optString(key)
+            if (id.isNotBlank()) {
+                return id.trim()
+            }
+        }
+        return "region_$index"
+    }
+
+    private fun resolveRegionName(properties: JSONObject?, fallbackId: String): String {
+        if (properties == null) return fallbackId
+        for (key in REGION_NAME_KEYS) {
+            val name = properties.optString(key)
+            if (name.isNotBlank()) {
+                return name.trim()
+            }
+        }
+        return fallbackId
     }
 
     fun setOnMapReadyListener(listener: (() -> Unit)?) {
@@ -384,6 +406,26 @@ class WorldMapView @JvmOverloads constructor(
     companion object {
         private const val MIN_SCALE = 0.8f
         private const val MAX_SCALE = 1.2f
+        private val REGION_ID_KEYS = listOf(
+            "id",
+            "ID",
+            "iso_a3",
+            "ISO_A3",
+            "iso_a2",
+            "ISO_A2",
+            "adm0_a3",
+            "ADM0_A3"
+        )
+        private val REGION_NAME_KEYS = listOf(
+            "name",
+            "NAME",
+            "name_en",
+            "NAME_EN",
+            "name_long",
+            "NAME_LONG",
+            "formal_en",
+            "FORMAL_EN"
+        )
     }
 }
 
