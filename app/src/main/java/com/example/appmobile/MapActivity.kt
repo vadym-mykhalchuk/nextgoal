@@ -20,6 +20,7 @@ class MapActivity : AppCompatActivity() {
         setupHeader()
         setupBottomNavigation()
         binding.mapPlaceholder.isVisible = true
+        binding.mapView.loadGeoJsonResource(R.raw.world_map)
         binding.mapView.setOnMapReadyListener {
             binding.mapPlaceholder.isVisible = false
         }
