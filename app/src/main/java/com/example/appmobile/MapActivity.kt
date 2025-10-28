@@ -19,14 +19,7 @@ class MapActivity : AppCompatActivity() {
 
         setupHeader()
         setupBottomNavigation()
-        binding.mapPlaceholder.isVisible = true
-        binding.mapView.loadGeoJsonResource(R.raw.world_map)
-        binding.mapView.setOnMapReadyListener {
-            binding.mapPlaceholder.isVisible = false
-        }
-        binding.mapView.setOnRegionClickListener { region ->
-            showRegionDetails(region)
-        }
+        setupMapPlaceholder()
     }
 
     override fun onResume() {
@@ -66,6 +59,13 @@ class MapActivity : AppCompatActivity() {
                 else -> false
             }
         }
+    }
+
+    private fun setupMapPlaceholder() {
+        binding.mapView.clearMap()
+        binding.mapView.isVisible = false
+        binding.mapPlaceholder.text = getString(R.string.map_placeholder_waiting_for_update)
+        binding.mapPlaceholder.isVisible = true
     }
 
     private fun showRegionDetails(region: MapRegion) {
