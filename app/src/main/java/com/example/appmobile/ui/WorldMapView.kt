@@ -231,42 +231,24 @@ class WorldMapView @JvmOverloads constructor(
 
     private fun parsePolygon(region: GeoRegion, coordinates: JSONArray) {
         val rings = mutableListOf<List<GeoPoint>>()
-        collectRings(coordinates, rings)
-        if (rings.isNotEmpty()) {
-            region.polygons.add(GeoPolygon(rings))
-        }
-    }
-
-    private fun collectRings(array: JSONArray, rings: MutableList<List<GeoPoint>>) {
-        if (array.length() == 0) return
-
-        val firstElement = array.opt(0)
-        if (firstElement is JSONArray && isCoordinatePair(firstElement)) {
+        for (i in 0 until coordinates.length()) {
+            val ringArray = coordinates.optJSONArray(i) ?: continue
             val ringPoints = mutableListOf<GeoPoint>()
-            for (i in 0 until array.length()) {
-                val pointArray = array.optJSONArray(i) ?: continue
+            for (j in 0 until ringArray.length()) {
+                val pointArray = ringArray.optJSONArray(j) ?: continue
                 val longitude = pointArray.optDouble(0)
                 val latitude = pointArray.optDouble(1)
                 if (longitude.isNaN() || latitude.isNaN()) continue
                 ringPoints.add(GeoPoint(longitude, latitude))
                 updateBounds(longitude, latitude)
             }
-            if (ringPoints.isNotEmpty()) {
+            if (ringPoints.size >= 3) {
                 rings.add(ringPoints)
             }
-        } else {
-            for (i in 0 until array.length()) {
-                val childArray = array.optJSONArray(i) ?: continue
-                collectRings(childArray, rings)
-            }
         }
-    }
-
-    private fun isCoordinatePair(array: JSONArray): Boolean {
-        if (array.length() < 2) return false
-        val longitude = array.optDouble(0)
-        val latitude = array.optDouble(1)
-        return !longitude.isNaN() && !latitude.isNaN()
+        if (rings.isNotEmpty()) {
+            region.polygons.add(GeoPolygon(rings))
+        }
     }
 
     private fun resetBounds() {
