@@ -81,7 +81,7 @@ class MapActivity : AppCompatActivity() {
             showRegionDetails(region.copy(name = displayName))
         }
 
-        binding.mapView.loadGeoJsonResource(R.raw.world_map_geojson)
+        binding.mapView.loadGeoJsonAsset(WORLD_MAP_ASSET_PATH)
     }
 
     private fun setupMapPlaceholder() {
@@ -96,3 +96,5 @@ class MapActivity : AppCompatActivity() {
         bottomSheet.show(supportFragmentManager, RegionDetailsBottomSheetFragment.TAG)
     }
 }
+
+private const val WORLD_MAP_ASSET_PATH = "geojson/world_map.geojson"

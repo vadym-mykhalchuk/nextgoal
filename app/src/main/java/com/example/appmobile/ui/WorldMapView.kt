@@ -19,10 +19,11 @@ import com.example.appmobile.R
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.min
+import java.io.InputStream
 
 /**
  * A reusable map view capable of rendering arbitrary GeoJSON polygons.
- * World map polygons can be loaded later via [loadGeoJsonData] or [loadGeoJsonResource].
+ * World map polygons can be loaded later via [loadGeoJsonData], [loadGeoJsonAsset] or [loadGeoJsonResource].
  */
 class WorldMapView @JvmOverloads constructor(
     context: Context,
@@ -150,8 +151,18 @@ class WorldMapView @JvmOverloads constructor(
      * Loads map data from a raw resource containing GeoJSON polygons.
      */
     fun loadGeoJsonResource(@RawRes rawResId: Int) {
-        val geoJson = resources.openRawResource(rawResId).bufferedReader().use { it.readText() }
-        loadGeoJsonData(geoJson)
+        resources.openRawResource(rawResId).use { inputStream ->
+            loadGeoJsonStream(inputStream)
+        }
+    }
+
+    /**
+     * Loads map data from an asset file containing GeoJSON polygons.
+     */
+    fun loadGeoJsonAsset(assetPath: String) {
+        context.assets.open(assetPath).use { inputStream ->
+            loadGeoJsonStream(inputStream)
+        }
     }
 
     /**
@@ -182,6 +193,11 @@ class WorldMapView @JvmOverloads constructor(
         }
 
         rebuildPaths()
+    }
+
+    private fun loadGeoJsonStream(inputStream: InputStream) {
+        val geoJson = inputStream.bufferedReader().use { it.readText() }
+        loadGeoJsonData(geoJson)
     }
 
     private fun resolveRegionId(properties: JSONObject?, index: Int): String {
