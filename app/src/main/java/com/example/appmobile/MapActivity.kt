@@ -2,11 +2,13 @@ package com.example.appmobile
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import com.example.appmobile.databinding.ActivityMapBinding
 import com.example.appmobile.ui.MapRegion
 import com.example.appmobile.ui.RegionDetailsBottomSheetFragment
+import com.example.appmobile.ui.RegionDiscoveryCatalog
 
 class MapActivity : AppCompatActivity() {
 
@@ -19,7 +21,7 @@ class MapActivity : AppCompatActivity() {
 
         setupHeader()
         setupBottomNavigation()
-        setupMapPlaceholder()
+        setupWorldMap()
     }
 
     override fun onResume() {
@@ -61,10 +63,31 @@ class MapActivity : AppCompatActivity() {
         }
     }
 
+    private fun setupWorldMap() {
+        setupMapPlaceholder()
+
+        binding.mapView.setOnMapReadyListener {
+            binding.mapView.isVisible = true
+            binding.mapPlaceholder.isVisible = false
+        }
+
+        binding.mapView.setOnRegionClickListener { region ->
+            val displayName = RegionDiscoveryCatalog.getRegionDisplayName(region.id) ?: region.name
+            Toast.makeText(
+                this,
+                getString(R.string.map_region_selected_toast, displayName),
+                Toast.LENGTH_SHORT
+            ).show()
+            showRegionDetails(region.copy(name = displayName))
+        }
+
+        binding.mapView.loadGeoJsonAsset(WORLD_MAP_ASSET_PATH)
+    }
+
     private fun setupMapPlaceholder() {
         binding.mapView.clearMap()
         binding.mapView.isVisible = false
-        binding.mapPlaceholder.text = getString(R.string.map_placeholder_waiting_for_update)
+        binding.mapPlaceholder.text = getString(R.string.map_placeholder)
         binding.mapPlaceholder.isVisible = true
     }
 
@@ -73,3 +96,5 @@ class MapActivity : AppCompatActivity() {
         bottomSheet.show(supportFragmentManager, RegionDetailsBottomSheetFragment.TAG)
     }
 }
+
+private const val WORLD_MAP_ASSET_PATH = "geojson/world_map.geojson"

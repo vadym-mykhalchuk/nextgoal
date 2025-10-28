@@ -19,10 +19,11 @@ import com.example.appmobile.R
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.min
+import java.io.InputStream
 
 /**
  * A reusable map view capable of rendering arbitrary GeoJSON polygons.
- * World map polygons can be loaded later via [loadGeoJsonData] or [loadGeoJsonResource].
+ * World map polygons can be loaded later via [loadGeoJsonData], [loadGeoJsonAsset] or [loadGeoJsonResource].
  */
 class WorldMapView @JvmOverloads constructor(
     context: Context,
@@ -150,8 +151,18 @@ class WorldMapView @JvmOverloads constructor(
      * Loads map data from a raw resource containing GeoJSON polygons.
      */
     fun loadGeoJsonResource(@RawRes rawResId: Int) {
-        val geoJson = resources.openRawResource(rawResId).bufferedReader().use { it.readText() }
-        loadGeoJsonData(geoJson)
+        resources.openRawResource(rawResId).use { inputStream ->
+            loadGeoJsonStream(inputStream)
+        }
+    }
+
+    /**
+     * Loads map data from an asset file containing GeoJSON polygons.
+     */
+    fun loadGeoJsonAsset(assetPath: String) {
+        context.assets.open(assetPath).use { inputStream ->
+            loadGeoJsonStream(inputStream)
+        }
     }
 
     /**
@@ -165,8 +176,8 @@ class WorldMapView @JvmOverloads constructor(
         for (i in 0 until features.length()) {
             val feature = features.optJSONObject(i) ?: continue
             val properties = feature.optJSONObject("properties")
-            val id = properties?.optString("id")?.takeIf { it.isNotBlank() } ?: "region_$i"
-            val name = properties?.optString("name")?.takeIf { it.isNotBlank() } ?: id
+            val id = resolveRegionId(properties, i)
+            val name = resolveRegionName(properties, id)
             val geometry = feature.optJSONObject("geometry") ?: continue
             val type = geometry.optString("type")
             val coordinates = geometry.optJSONArray("coordinates") ?: continue
@@ -182,6 +193,33 @@ class WorldMapView @JvmOverloads constructor(
         }
 
         rebuildPaths()
+    }
+
+    private fun loadGeoJsonStream(inputStream: InputStream) {
+        val geoJson = inputStream.bufferedReader().use { it.readText() }
+        loadGeoJsonData(geoJson)
+    }
+
+    private fun resolveRegionId(properties: JSONObject?, index: Int): String {
+        if (properties == null) return "region_$index"
+        for (key in REGION_ID_KEYS) {
+            val id = properties.optString(key)
+            if (id.isNotBlank()) {
+                return id.trim()
+            }
+        }
+        return "region_$index"
+    }
+
+    private fun resolveRegionName(properties: JSONObject?, fallbackId: String): String {
+        if (properties == null) return fallbackId
+        for (key in REGION_NAME_KEYS) {
+            val name = properties.optString(key)
+            if (name.isNotBlank()) {
+                return name.trim()
+            }
+        }
+        return fallbackId
     }
 
     fun setOnMapReadyListener(listener: (() -> Unit)?) {
@@ -209,42 +247,24 @@ class WorldMapView @JvmOverloads constructor(
 
     private fun parsePolygon(region: GeoRegion, coordinates: JSONArray) {
         val rings = mutableListOf<List<GeoPoint>>()
-        collectRings(coordinates, rings)
-        if (rings.isNotEmpty()) {
-            region.polygons.add(GeoPolygon(rings))
-        }
-    }
-
-    private fun collectRings(array: JSONArray, rings: MutableList<List<GeoPoint>>) {
-        if (array.length() == 0) return
-
-        val firstElement = array.opt(0)
-        if (firstElement is JSONArray && isCoordinatePair(firstElement)) {
+        for (i in 0 until coordinates.length()) {
+            val ringArray = coordinates.optJSONArray(i) ?: continue
             val ringPoints = mutableListOf<GeoPoint>()
-            for (i in 0 until array.length()) {
-                val pointArray = array.optJSONArray(i) ?: continue
+            for (j in 0 until ringArray.length()) {
+                val pointArray = ringArray.optJSONArray(j) ?: continue
                 val longitude = pointArray.optDouble(0)
                 val latitude = pointArray.optDouble(1)
                 if (longitude.isNaN() || latitude.isNaN()) continue
                 ringPoints.add(GeoPoint(longitude, latitude))
                 updateBounds(longitude, latitude)
             }
-            if (ringPoints.isNotEmpty()) {
+            if (ringPoints.size >= 3) {
                 rings.add(ringPoints)
             }
-        } else {
-            for (i in 0 until array.length()) {
-                val childArray = array.optJSONArray(i) ?: continue
-                collectRings(childArray, rings)
-            }
         }
-    }
-
-    private fun isCoordinatePair(array: JSONArray): Boolean {
-        if (array.length() < 2) return false
-        val longitude = array.optDouble(0)
-        val latitude = array.optDouble(1)
-        return !longitude.isNaN() && !latitude.isNaN()
+        if (rings.isNotEmpty()) {
+            region.polygons.add(GeoPolygon(rings))
+        }
     }
 
     private fun resetBounds() {
@@ -384,6 +404,26 @@ class WorldMapView @JvmOverloads constructor(
     companion object {
         private const val MIN_SCALE = 0.8f
         private const val MAX_SCALE = 1.2f
+        private val REGION_ID_KEYS = listOf(
+            "id",
+            "ID",
+            "iso_a3",
+            "ISO_A3",
+            "iso_a2",
+            "ISO_A2",
+            "adm0_a3",
+            "ADM0_A3"
+        )
+        private val REGION_NAME_KEYS = listOf(
+            "name",
+            "NAME",
+            "name_en",
+            "NAME_EN",
+            "name_long",
+            "NAME_LONG",
+            "formal_en",
+            "FORMAL_EN"
+        )
     }
 }
 
