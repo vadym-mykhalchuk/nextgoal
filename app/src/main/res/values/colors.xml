@@ -18,7 +18,7 @@
 
     <color name="divider_dark">#1F1F23</color>
     <color name="chip_surface">#1E1E22</color>
-    <color name="map_region_default">#191919</color>
+    <color name="map_region_default">#374261</color>
     <color name="map_region_selected">#FFD166</color>
-    <color name="map_region_stroke">#33FFFFFF</color>
+    <color name="map_region_stroke">#66FFFFFF</color>
 </resources>
