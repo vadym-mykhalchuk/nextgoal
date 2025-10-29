@@ -2,6 +2,7 @@ package com.example.appmobile
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -59,13 +60,13 @@ class MainActivity : AppCompatActivity() {
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_planner -> true
-                R.id.nav_insights -> {
-                    startActivity(Intent(this, InsightsActivity::class.java))
+                R.id.nav_map -> {
+                    startActivity(Intent(this, MapActivity::class.java))
                     overridePendingTransition(0, 0)
                     true
                 }
-                R.id.nav_map -> {
-                    startActivity(Intent(this, MapActivity::class.java))
+                R.id.nav_insights -> {
+                    startActivity(Intent(this, InsightsActivity::class.java))
                     overridePendingTransition(0, 0)
                     true
                 }
@@ -75,7 +76,11 @@ class MainActivity : AppCompatActivity() {
                     true
                 }
 
-                else -> false
+                else -> {
+                    Toast.makeText(this, R.string.nav_coming_soon, Toast.LENGTH_SHORT).show()
+                    binding.bottomNavigation.selectedItemId = R.id.nav_planner
+                    false
+                }
             }
         }
     }

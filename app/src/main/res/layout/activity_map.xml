@@ -6,6 +6,15 @@
     android:background="@drawable/bg_header_gradient"
     tools:context=".MapActivity">
 
+    <View
+        android:id="@+id/headerBackground"
+        android:layout_width="0dp"
+        android:layout_height="280dp"
+        android:background="@drawable/bg_header_gradient"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <LinearLayout
         android:id="@+id/headerContainer"
         android:layout_width="0dp"
@@ -20,48 +29,53 @@
 
         <TextView
             android:id="@+id/mapTitle"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/map_title"
-            android:textAppearance="@style/TextAppearance.App.Heading" />
+            android:textAppearance="@style/TextAppearance.App.Heading"
+            android:textColor="@color/text_primary"
+            android:text="@string/map_title" />
 
         <TextView
             android:id="@+id/mapSubtitle"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_xs"
+            android:textAppearance="@style/TextAppearance.App.BodySecondary"
+            android:textColor="@color/text_secondary"
             android:text="@string/map_subtitle"
-            android:textAppearance="@style/TextAppearance.App.BodySecondary" />
+            tools:text="Оберіть область, щоб побачити деталі" />
     </LinearLayout>
 
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/mapPlaceholderCard"
+    <FrameLayout
+        android:id="@+id/mapContainer"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/spacing_md"
-        android:layout_marginTop="@dimen/spacing_lg"
-        android:layout_marginEnd="@dimen/spacing_md"
-        android:layout_marginBottom="@dimen/spacing_lg"
-        android:padding="@dimen/spacing_xl"
-        app:cardBackgroundColor="@color/bg_surface_elevated"
-        app:cardCornerRadius="@dimen/corner_card"
-        app:cardElevation="@dimen/elevation_card"
+        android:layout_height="0dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginEnd="6dp"
+        android:layout_marginBottom="9dp"
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/headerContainer"
-        app:strokeColor="@color/divider_dark"
-        app:strokeWidth="1dp">
+        app:layout_constraintTop_toBottomOf="@id/headerContainer">
+
+        <com.example.appmobile.ui.UkraineMapView
+            android:id="@+id/mapView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/map_title" />
 
         <TextView
             android:id="@+id/mapPlaceholder"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center"
+            android:layout_gravity="center_horizontal|bottom"
+            android:layout_marginBottom="@dimen/spacing_md"
             android:text="@string/map_placeholder"
-            android:textAppearance="@style/TextAppearance.App.BodySecondary"
-            android:textColor="@color/text_secondary" />
-    </com.google.android.material.card.MaterialCardView>
+            android:textAppearance="@style/TextAppearance.App.Caption"
+            android:textColor="@color/text_secondary"
+            tools:visibility="visible" />
+    </FrameLayout>
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"

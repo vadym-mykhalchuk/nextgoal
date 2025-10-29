@@ -25,7 +25,6 @@ class InsightsActivity : AppCompatActivity() {
     private lateinit var binding: ActivityInsightsBinding
     private val goals = mutableListOf<FinancialGoal>()
     private val recentDeposits = mutableListOf<RecentDeposit>()
-    private val recentDepositGoals = mutableListOf<FinancialGoal>()
     private lateinit var recentDepositsAdapter: RecentDepositAdapter
     private lateinit var currencyAdapter: ArrayAdapter<String>
     private var availableCurrencies: List<GoalCurrency> = emptyList()
@@ -80,16 +79,7 @@ class InsightsActivity : AppCompatActivity() {
     }
 
     private fun setupRecentDepositsList() {
-        recentDepositsAdapter = RecentDepositAdapter(
-            recentDeposits,
-            onItemClick = { _, position ->
-                val goal = recentDepositGoals.getOrNull(position) ?: return@onItemClick
-                startActivity(
-                    Intent(this, GoalDetailActivity::class.java)
-                        .putExtra("goal", goal)
-                )
-            }
-        )
+        recentDepositsAdapter = RecentDepositAdapter(recentDeposits)
         binding.recentDepositsList.apply {
             layoutManager = LinearLayoutManager(this@InsightsActivity)
             adapter = recentDepositsAdapter
@@ -123,13 +113,13 @@ class InsightsActivity : AppCompatActivity() {
                     true
                 }
 
+                R.id.nav_insights -> true
+
                 R.id.nav_map -> {
                     startActivity(Intent(this, MapActivity::class.java))
                     overridePendingTransition(0, 0)
                     true
                 }
-
-                R.id.nav_insights -> true
 
                 R.id.nav_settings -> {
                     startActivity(Intent(this, SettingsActivity::class.java))
@@ -408,7 +398,6 @@ class InsightsActivity : AppCompatActivity() {
 
     private fun updateRecentDeposits() {
         recentDeposits.clear()
-        recentDepositGoals.clear()
 
         val currency = selectedCurrency ?: GoalCurrency.UAH
         val relevantGoals = goals.filter { it.currency == currency }
@@ -429,15 +418,13 @@ class InsightsActivity : AppCompatActivity() {
                 deposit.copy(
                     title = displayTitle,
                     date = displayDate
-                ) to goal
+                )
             }
         }
 
-        val sortedDeposits = mergedDeposits.sortedByDescending { it.first.createdAt }
-        val limitedDeposits = sortedDeposits.take(MAX_RECENT_DEPOSITS)
+        val sortedDeposits = mergedDeposits.sortedByDescending { it.createdAt }
 
-        recentDeposits.addAll(limitedDeposits.map { it.first })
-        recentDepositGoals.addAll(limitedDeposits.map { it.second })
+        recentDeposits.addAll(sortedDeposits.take(MAX_RECENT_DEPOSITS))
 
         recentDepositsAdapter.notifyDataSetChanged()
         val emptyMessage = if (availableCurrencies.size > 1) {

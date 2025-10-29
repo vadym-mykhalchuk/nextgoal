@@ -7,18 +7,5 @@ data class RecentDeposit(
     val amount: Int,
     val date: String,
     val createdAt: Long = System.currentTimeMillis(),
-    val currencyCode: String = GoalCurrency.UAH.code,
-    val type: RecentDepositType = RecentDepositType.EXTRA
+    val currencyCode: String = GoalCurrency.UAH.code
 ) : Serializable
-
-enum class RecentDepositType {
-    DAILY,
-    EXTRA;
-
-    companion object {
-        fun fromStorageValue(value: String?): RecentDepositType {
-            if (value.isNullOrBlank()) return EXTRA
-            return runCatching { valueOf(value) }.getOrDefault(EXTRA)
-        }
-    }
-}
