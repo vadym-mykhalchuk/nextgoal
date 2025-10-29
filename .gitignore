@@ -1,9 +1,6 @@
 *.iml
 .gradle
 /local.properties
-# IDE-specific metadata
-/.idea/
-
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -15,5 +12,4 @@
 /captures
 .externalNativeBuild
 .cxx
-/.kotlin/
 local.properties
