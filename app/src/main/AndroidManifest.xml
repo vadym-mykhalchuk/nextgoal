@@ -31,6 +31,9 @@
         <activity
             android:name=".SettingsActivity"
             android:theme="@style/Theme.Appmobile" />
+        <activity
+            android:name=".MapActivity"
+            android:theme="@style/Theme.Appmobile" />
 
     </application>
 </manifest>
