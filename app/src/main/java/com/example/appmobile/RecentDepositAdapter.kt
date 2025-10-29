@@ -8,7 +8,8 @@ import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 
 class RecentDepositAdapter(
-    private val items: List<RecentDeposit>
+    private val items: List<RecentDeposit>,
+    private val onItemClick: ((RecentDeposit, Int) -> Unit)? = null
 ) : RecyclerView.Adapter<RecentDepositAdapter.RecentDepositViewHolder>() {
 
     private val numberFormatter = DecimalFormat("#,###").apply {
@@ -38,14 +39,35 @@ class RecentDepositAdapter(
 
         fun bind(item: RecentDeposit) {
             binding.depositTitle.text = item.title
-            binding.depositDate.text = item.date
+
+            val context = binding.root.context
+            val typeLabel = when (item.type) {
+                RecentDepositType.DAILY -> context.getString(R.string.recent_deposit_type_daily)
+                RecentDepositType.EXTRA -> context.getString(R.string.recent_deposit_type_extra)
+            }
+            binding.depositDate.text = if (item.date.isNotBlank()) {
+                context.getString(R.string.recent_deposit_date_with_type, item.date, typeLabel)
+            } else {
+                typeLabel
+            }
+
             val currency = GoalCurrency.fromCode(item.currencyCode)
-            val formattedAmount = binding.root.context.getString(
+            val formattedAmount = context.getString(
                 R.string.insights_amount_positive_with_currency,
                 formatNumber(item.amount),
                 currency.shortLabel
             )
             binding.depositAmount.text = formattedAmount
+
+            binding.root.setOnClickListener {
+                val position = bindingAdapterPosition
+                if (position != RecyclerView.NO_POSITION) {
+                    onItemClick?.invoke(item, position)
+                }
+            }
+            val isClickable = onItemClick != null
+            binding.root.isClickable = isClickable
+            binding.root.isFocusable = isClickable
         }
     }
 
