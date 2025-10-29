@@ -24,7 +24,7 @@ data class FinancialGoal(
 
     companion object {
         fun fromString(goalString: String): FinancialGoal {
-            val delimiter = if (goalString.contains("|")) "|" else ","
+            val delimiter = if ('|' in goalString) '|' else ','
             val parts = goalString.split(delimiter)
             val currencyCode = parts.getOrNull(7) ?: GoalCurrency.UAH.code
             return if (parts.size >= 7) {

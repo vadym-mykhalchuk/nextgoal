@@ -6,6 +6,7 @@ import com.example.appmobile.GoalCurrency
 import com.example.appmobile.RecentDeposit
 import com.example.appmobile.RecentDepositType
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -54,7 +55,11 @@ object GoalStorage {
         val legacyDateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).apply {
             isLenient = false
         }
-        val jsonArray = JSONArray(json)
+        val jsonArray = try {
+            JSONArray(json)
+        } catch (exception: JSONException) {
+            return mutableListOf()
+        }
         for (index in 0 until jsonArray.length()) {
             val jsonObject = jsonArray.optJSONObject(index) ?: continue
             val currencyCode = jsonObject.optString("currencyCode", GoalCurrency.UAH.code)
