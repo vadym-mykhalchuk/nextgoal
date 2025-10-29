@@ -5,11 +5,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import OrderedDict
+from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
 COMMAND_PATTERN = re.compile(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?")
@@ -245,12 +245,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--svg",
-        default="app/src/main/assets/simplemaps/world_map.svg",
+        required=True,
         help="Path to the Simplemaps SVG file.",
     )
     parser.add_argument(
         "--output",
-        default="app/src/main/assets/geojson/world_map.geojson",
+        required=True,
         help="Destination GeoJSON file path.",
     )
     parser.add_argument(
@@ -267,8 +267,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     geojson = convert_regions_to_geojson(regions, args.precision)
 
-    os.makedirs(os.path.dirname(args.output), exist_ok=True)
-    with open(args.output, "w", encoding="utf-8") as fh:
+    output_path = Path(args.output)
+    if output_path.parent != Path():
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_path.open("w", encoding="utf-8") as fh:
         json.dump(geojson, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
 
