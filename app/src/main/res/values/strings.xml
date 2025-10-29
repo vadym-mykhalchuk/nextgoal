@@ -107,9 +107,6 @@
     <string name="insights_recent_subtitle">Контролюйте прогрес за вашими активними цілями</string>
     <string name="insights_recent_empty">Ще немає операцій відкладення</string>
     <string name="insights_recent_date_unknown">Дата не вказана</string>
-    <string name="recent_deposit_type_daily">Щоденне відкладення</string>
-    <string name="recent_deposit_type_extra">Додаткове відкладення</string>
-    <string name="recent_deposit_date_with_type">%1$s • %2$s</string>
     <string name="insights_amount_with_currency">%1$s %2$s</string>
     <string name="insights_amount_positive_with_currency">+%1$s %2$s</string>
     <string name="insights_mixed_currency">Різні валюти</string>
