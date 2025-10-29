@@ -4,6 +4,10 @@
         android:icon="@drawable/ic_nav_planner"
         android:title="@string/nav_planner" />
     <item
+        android:id="@+id/nav_map"
+        android:icon="@drawable/ic_nav_map"
+        android:title="@string/nav_map" />
+    <item
         android:id="@+id/nav_insights"
         android:icon="@drawable/ic_nav_insights"
         android:title="@string/nav_insights" />
