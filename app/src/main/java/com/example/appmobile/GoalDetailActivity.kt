@@ -201,7 +201,7 @@ class GoalDetailActivity : AppCompatActivity() {
             .setItems(options) { _, which ->
                 when (which) {
                     0 -> {
-                        addContribution(goal?.dailyContribution ?: 0, RecentDepositType.DAILY)
+                        addContribution(goal?.dailyContribution ?: 0)
                     }
                     1 -> {
                         showCustomContributionDialog()
@@ -222,7 +222,7 @@ class GoalDetailActivity : AppCompatActivity() {
             .setPositiveButton("OK") { _, _ ->
                 val contributionAmount = input.text.toString().toIntOrNull()
                 if (contributionAmount != null && contributionAmount > 0) {
-                    addContribution(contributionAmount, RecentDepositType.EXTRA)
+                    addContribution(contributionAmount)
                 } else {
                     showError("Невірна сума")
                 }
@@ -231,7 +231,7 @@ class GoalDetailActivity : AppCompatActivity() {
         builder.show()
     }
 
-    private fun addContribution(amount: Int, type: RecentDepositType) {
+    private fun addContribution(amount: Int) {
         goal?.let {
             if (it.isCompleted()) {
                 Toast.makeText(this, getString(R.string.detail_goal_completed_message), Toast.LENGTH_SHORT).show()
@@ -250,8 +250,7 @@ class GoalDetailActivity : AppCompatActivity() {
                 amount = amount,
                 date = dateFormat.format(Date()),
                 createdAt = System.currentTimeMillis(),
-                currencyCode = it.currencyCode,
-                type = type
+                currencyCode = it.currencyCode
             )
             it.recentDeposits.add(0, newDeposit)
 
