@@ -47,14 +47,16 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/edit_goal_title"
-                    android:textAppearance="@style/TextAppearance.App.TitleMedium" />
+                    android:textAppearance="@style/TextAppearance.App.TitleMedium"
+                    android:textColor="@color/text_on_accent" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xs"
                     android:text="@string/edit_goal_subtitle"
-                    android:textAppearance="@style/TextAppearance.App.BodySecondary" />
+                    android:textAppearance="@style/TextAppearance.App.BodySecondary"
+                    android:textColor="@color/text_on_accent_secondary" />
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
@@ -64,12 +66,12 @@
                 android:layout_height="40dp"
                 android:contentDescription="@string/action_close"
                 android:padding="0dp"
-                app:backgroundTint="@color/bg_surface_elevated"
+                app:backgroundTint="@color/bg_surface_alt"
                 app:cornerRadius="@dimen/corner_card"
                 app:icon="@drawable/ic_close"
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
-                app:iconTint="@color/text_secondary" />
+                app:iconTint="@color/text_on_accent_secondary" />
         </LinearLayout>
 
         <View

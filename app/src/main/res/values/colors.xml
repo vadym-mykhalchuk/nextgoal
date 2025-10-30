@@ -3,23 +3,26 @@
     <color name="black">#FF060708</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="bg_dark">#000000</color>
-    <color name="bg_surface">#08090C</color>
-    <color name="bg_surface_alt">#101118</color>
-    <color name="bg_surface_elevated">#181924</color>
+    <color name="bg_dark">#070707</color>
+    <color name="bg_surface">#0C0C0F</color>
+    <color name="bg_surface_alt">#121218</color>
+    <color name="bg_surface_elevated">#1A1A22</color>
 
-    <color name="text_primary">#FFF7D6</color>
-    <color name="text_secondary">#D9C68C</color>
-    <color name="text_muted">#9E8A4E</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#CCCFD9</color>
+    <color name="text_muted">#8F92A3</color>
 
-    <color name="accent_yellow">#FFD600</color>
-    <color name="accent_yellow_dark">#B8860B</color>
-    <color name="accent_yellow_ripple">#33FFD600</color>
-    <color name="accent_yellow_soft">#FFE083</color>
+    <color name="accent_yellow">#FFD60A</color>
+    <color name="accent_yellow_dark">#E0B600</color>
+    <color name="accent_yellow_ripple">#33FFD60A</color>
+    <color name="accent_yellow_soft">#FFE45C</color>
 
-    <color name="divider_dark">#232427</color>
-    <color name="chip_surface">#0F1016</color>
-    <color name="map_region_default">#08090C</color>
+    <color name="text_on_accent">#151515</color>
+    <color name="text_on_accent_secondary">#403600</color>
+
+    <color name="divider_dark">#252632</color>
+    <color name="chip_surface">#101018</color>
+    <color name="map_region_default">#0C0C0F</color>
     <color name="map_region_selected">#FFD953</color>
     <color name="map_region_stroke">#66FFD953</color>
 </resources>

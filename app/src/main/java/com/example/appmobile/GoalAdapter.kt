@@ -67,7 +67,7 @@ class GoalAdapter(
         holder.goalProgressPercent.setTextColor(
             ContextCompat.getColor(
                 context,
-                if (isCompleted) R.color.accent_yellow_soft else R.color.bg_dark
+                if (isCompleted) R.color.accent_yellow_soft else R.color.text_on_accent
             )
         )
         holder.goalProgressPercent.contentDescription = if (isCompleted) {
