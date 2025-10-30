@@ -67,7 +67,7 @@ class GoalAdapter(
         holder.goalProgressPercent.setTextColor(
             ContextCompat.getColor(
                 context,
-                if (isCompleted) R.color.accent_green else R.color.text_primary
+                if (isCompleted) R.color.accent_green else R.color.accent_yellow
             )
         )
         holder.goalProgressPercent.contentDescription = if (isCompleted) {
@@ -85,6 +85,12 @@ class GoalAdapter(
         val savedFormatted = formatCurrency(goal.savedAmount, currency)
         val targetFormatted = formatCurrency(goal.targetAmount, currency)
         holder.goalAmount.text = "$savedFormatted з $targetFormatted"
+        holder.goalAmount.setTextColor(
+            ContextCompat.getColor(
+                context,
+                if (isCompleted) R.color.accent_green else R.color.accent_yellow
+            )
+        )
         holder.goalDailyContribution.text = formatCurrency(goal.dailyContribution, currency)
         holder.goalDaysRemaining.text = if (goal.dailyContribution > 0) {
             "$daysLeft днів"

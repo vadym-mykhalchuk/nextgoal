@@ -115,7 +115,7 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.goalProgressPercent.setTextColor(
                 ContextCompat.getColor(
                     this,
-                    if (isCompleted) R.color.accent_green else R.color.text_primary
+                    if (isCompleted) R.color.accent_green else R.color.accent_yellow
                 )
             )
             binding.goalProgressPercent.contentDescription = if (isCompleted) {
@@ -136,6 +136,12 @@ class GoalDetailActivity : AppCompatActivity() {
                 formatNumber(it.targetAmount),
                 currency.shortLabel
             )
+            binding.goalProgress.setTextColor(
+                ContextCompat.getColor(
+                    this,
+                    if (isCompleted) R.color.accent_green else R.color.accent_yellow
+                )
+            )
             binding.goalRemaining.text = getString(
                 R.string.detail_amount_with_currency,
                 formatNumber(remainingAmount),
@@ -148,12 +154,6 @@ class GoalDetailActivity : AppCompatActivity() {
                 currency.shortLabel
             )
             binding.goalDate.text = it.expectedDate
-            binding.goalProgress.setTextColor(
-                ContextCompat.getColor(
-                    this,
-                    if (isCompleted) R.color.accent_green else R.color.text_primary
-                )
-            )
             binding.addContribution.apply {
                 val tintColor = ContextCompat.getColor(
                     this@GoalDetailActivity,
