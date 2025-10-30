@@ -3,14 +3,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_header_gradient"
+    android:background="@color/bg_dark"
     tools:context=".MainActivity">
 
     <View
         android:id="@+id/headerBackground"
         android:layout_width="0dp"
         android:layout_height="280dp"
-        android:background="@drawable/bg_header_gradient"
+        android:background="@color/bg_surface"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -50,6 +50,105 @@
             android:text="@string/planner_active_goals_placeholder"
             android:textAppearance="@style/TextAppearance.App.BodySecondary"
             tools:text="12 Активних цілей заощаджень" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/summaryHighlightCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:padding="@dimen/spacing_md"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/accent_yellow"
+            app:cardCornerRadius="@dimen/corner_card"
+            app:cardElevation="@dimen/elevation_card"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/summaryHighlightLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/planner_summary_total_label"
+                    android:textAllCaps="false"
+                    android:textAppearance="@style/TextAppearance.App.Caption"
+                    android:textColor="@color/text_on_accent_secondary"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.05" />
+
+                <TextView
+                    android:id="@+id/summaryHighlightAmount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_base"
+                    android:text="0 грн"
+                    android:textAppearance="@style/TextAppearance.App.AmountLarge"
+                    android:textColor="@color/text_on_accent"
+                    tools:text="1 391 000 грн" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/insights_daily_label"
+                            android:textAppearance="@style/TextAppearance.App.Caption"
+                            android:textColor="@color/text_on_accent_secondary" />
+
+                        <TextView
+                            android:id="@+id/summaryHighlightDaily"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_xs"
+                            android:text="0 грн"
+                            android:textAppearance="@style/TextAppearance.App.AmountMedium"
+                            android:textColor="@color/text_on_accent"
+                            android:textStyle="bold"
+                            tools:text="2 730 грн" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/goal_target_amount_label"
+                            android:textAppearance="@style/TextAppearance.App.Caption"
+                            android:textColor="@color/text_on_accent_secondary" />
+
+                        <TextView
+                            android:id="@+id/summaryHighlightTarget"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_xs"
+                            android:text="0 грн"
+                            android:textAppearance="@style/TextAppearance.App.AmountMedium"
+                            android:textColor="@color/text_on_accent"
+                            android:textStyle="bold"
+                            tools:text="3 200 000 грн" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView

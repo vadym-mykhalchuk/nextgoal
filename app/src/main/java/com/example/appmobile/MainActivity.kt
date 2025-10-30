@@ -6,8 +6,11 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.core.view.isVisible
 import com.example.appmobile.databinding.ActivityMainBinding
 import com.example.appmobile.storage.GoalStorage
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
 import kotlin.math.roundToInt
 
 class MainActivity : AppCompatActivity() {
@@ -15,6 +18,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var goalAdapter: GoalAdapter
     private val goals = mutableListOf<FinancialGoal>()
+    private val numberFormatter = DecimalFormat("#,###").apply {
+        decimalFormatSymbols = DecimalFormatSymbols().apply {
+            groupingSeparator = ' '
+        }
+    }
 
     private val addGoalLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -102,6 +110,7 @@ class MainActivity : AppCompatActivity() {
         }
         val activeGoalsCount = goals.count { !it.isCompleted() }
         binding.plannerSubtitle.text = getString(R.string.planner_active_goals, activeGoalsCount)
+        updateSummaryHighlight()
         goalAdapter.notifyDataSetChanged()
         saveGoals()
     }
@@ -120,6 +129,35 @@ class MainActivity : AppCompatActivity() {
         goals.clear()
         goals.addAll(activeGoals)
         goals.addAll(completedGoals)
+    }
+
+    private fun updateSummaryHighlight() {
+        binding.summaryHighlightCard.isVisible = goals.isNotEmpty()
+        if (goals.isEmpty()) {
+            return
+        }
+
+        val firstCurrency = goals.first().currency
+        val isUniformCurrency = goals.all { it.currency == firstCurrency }
+        if (isUniformCurrency) {
+            val totalSaved = goals.sumOf { it.savedAmount }
+            val totalDaily = goals.sumOf { it.dailyContribution }
+            val totalTarget = goals.sumOf { it.targetAmount }
+
+            binding.summaryHighlightAmount.text = formatCurrency(totalSaved, firstCurrency)
+            binding.summaryHighlightDaily.text = formatCurrency(totalDaily, firstCurrency)
+            binding.summaryHighlightTarget.text = formatCurrency(totalTarget, firstCurrency)
+        } else {
+            val dash = "\u2014"
+            binding.summaryHighlightAmount.text = getString(R.string.insights_mixed_currency)
+            binding.summaryHighlightDaily.text = dash
+            binding.summaryHighlightTarget.text = dash
+        }
+    }
+
+    private fun formatCurrency(value: Int, currency: GoalCurrency): String {
+        val amount = numberFormatter.format(value)
+        return "$amount ${currency.shortLabel}"
     }
 
 }
