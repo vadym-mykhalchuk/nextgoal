@@ -47,16 +47,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/edit_goal_title"
-                    android:textAppearance="@style/TextAppearance.App.TitleMedium"
-                    android:textColor="@color/text_on_accent" />
+                    android:textAppearance="@style/TextAppearance.App.TitleMedium" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xs"
                     android:text="@string/edit_goal_subtitle"
-                    android:textAppearance="@style/TextAppearance.App.BodySecondary"
-                    android:textColor="@color/text_on_accent_secondary" />
+                    android:textAppearance="@style/TextAppearance.App.BodySecondary" />
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
@@ -66,12 +64,12 @@
                 android:layout_height="40dp"
                 android:contentDescription="@string/action_close"
                 android:padding="0dp"
-                app:backgroundTint="@color/bg_surface_alt"
+                app:backgroundTint="@color/bg_surface_elevated"
                 app:cornerRadius="@dimen/corner_card"
                 app:icon="@drawable/ic_close"
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
-                app:iconTint="@color/text_on_accent_secondary" />
+                app:iconTint="@color/text_secondary" />
         </LinearLayout>
 
         <View
@@ -308,7 +306,7 @@
                     app:iconGravity="textStart"
                     app:iconPadding="12dp"
                     app:iconTint="@color/bg_dark"
-                    app:rippleColor="@color/accent_yellow_ripple" />
+                    app:rippleColor="@color/accent_yellow" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </LinearLayout>
