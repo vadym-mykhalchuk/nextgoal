@@ -2,12 +2,9 @@ package com.example.appmobile
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.isVisible
 import com.example.appmobile.databinding.ActivityMapBinding
-import com.example.appmobile.ui.RegionDetailsBottomSheetFragment
-import com.example.appmobile.ui.UkraineMapRegion
-import com.example.appmobile.ui.UkraineRegion
 class MapActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMapBinding
@@ -19,13 +16,7 @@ class MapActivity : AppCompatActivity() {
 
         setupHeader()
         setupBottomNavigation()
-        binding.mapPlaceholder.isVisible = true
-        binding.mapView.setOnMapReadyListener {
-            binding.mapPlaceholder.isVisible = false
-        }
-        binding.mapView.setOnRegionClickListener { region ->
-            showRegionDetails(region)
-        }
+        binding.mapPlaceholder.visibility = View.VISIBLE
     }
 
     override fun onResume() {
@@ -67,14 +58,4 @@ class MapActivity : AppCompatActivity() {
         }
     }
 
-    private fun showRegionDetails(region: UkraineMapRegion) {
-        val knownRegion = UkraineRegion.fromMapRegion(region)
-        val bottomSheet = if (knownRegion != null) {
-            RegionDetailsBottomSheetFragment.newInstance(knownRegion)
-        } else {
-            RegionDetailsBottomSheetFragment.newInstance(region)
-        }
-
-        bottomSheet.show(supportFragmentManager, RegionDetailsBottomSheetFragment.TAG)
-    }
 }
