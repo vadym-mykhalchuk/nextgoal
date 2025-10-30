@@ -2,7 +2,7 @@
     <gradient
         android:angle="135"
         android:startColor="@color/accent_yellow_dark"
-        android:centerColor="@color/bg_surface_alt"
+        android:centerColor="#20160A"
         android:endColor="@color/bg_dark" />
     <corners android:topLeftRadius="28dp" android:topRightRadius="28dp" />
 </shape>
