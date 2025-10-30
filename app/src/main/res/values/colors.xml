@@ -3,23 +3,23 @@
     <color name="black">#FF060708</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="bg_dark">#090A0F</color>
-    <color name="bg_surface">#0F1219</color>
-    <color name="bg_surface_alt">#151923</color>
-    <color name="bg_surface_elevated">#1C212C</color>
+    <color name="bg_dark">#000000</color>
+    <color name="bg_surface">#08090C</color>
+    <color name="bg_surface_alt">#101118</color>
+    <color name="bg_surface_elevated">#181924</color>
 
-    <color name="text_primary">#F6F1E7</color>
-    <color name="text_secondary">#D2C9BB</color>
-    <color name="text_muted">#9C9385</color>
+    <color name="text_primary">#FFF7D6</color>
+    <color name="text_secondary">#D9C68C</color>
+    <color name="text_muted">#9E8A4E</color>
 
-    <color name="accent_yellow">#F5C542</color>
-    <color name="accent_yellow_dark">#B7851F</color>
-    <color name="accent_yellow_ripple">#33F5C542</color>
-    <color name="accent_green">#5FD7A2</color>
+    <color name="accent_yellow">#FFD600</color>
+    <color name="accent_yellow_dark">#B8860B</color>
+    <color name="accent_yellow_ripple">#33FFD600</color>
+    <color name="accent_yellow_soft">#FFE083</color>
 
-    <color name="divider_dark">#232833</color>
-    <color name="chip_surface">#141823</color>
-    <color name="map_region_default">#121620</color>
-    <color name="map_region_selected">#F9D87A</color>
-    <color name="map_region_stroke">#33F6F1E7</color>
+    <color name="divider_dark">#232427</color>
+    <color name="chip_surface">#0F1016</color>
+    <color name="map_region_default">#08090C</color>
+    <color name="map_region_selected">#FFD953</color>
+    <color name="map_region_stroke">#66FFD953</color>
 </resources>
