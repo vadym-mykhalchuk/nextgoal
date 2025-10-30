@@ -92,7 +92,7 @@
         android:paddingBottom="@dimen/spacing_base"
         app:itemIconSize="22dp"
         app:itemIconTint="@color/nav_item_selector"
-        app:itemRippleColor="@color/divider_dark"
+        app:itemRippleColor="@color/accent_yellow_ripple"
         app:itemTextColor="@color/nav_item_selector"
         app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
