@@ -115,7 +115,7 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.goalProgressPercent.setTextColor(
                 ContextCompat.getColor(
                     this,
-                    if (isCompleted) R.color.accent_yellow_soft else R.color.bg_dark
+                    if (isCompleted) R.color.accent_green else R.color.bg_dark
                 )
             )
             binding.goalProgressPercent.contentDescription = if (isCompleted) {
@@ -126,7 +126,7 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.goalProgressBar.setIndicatorColor(
                 ContextCompat.getColor(
                     this,
-                    if (isCompleted) R.color.accent_yellow_soft else R.color.accent_yellow
+                    if (isCompleted) R.color.accent_green else R.color.accent_yellow
                 )
             )
             binding.goalProgressBar.setProgressCompat(progress, true)
@@ -151,7 +151,7 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.goalProgress.setTextColor(
                 ContextCompat.getColor(
                     this,
-                    if (isCompleted) R.color.accent_yellow_soft else R.color.accent_yellow
+                    if (isCompleted) R.color.accent_green else R.color.accent_yellow
                 )
             )
             binding.addContribution.apply {
