@@ -115,7 +115,7 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.goalProgressPercent.setTextColor(
                 ContextCompat.getColor(
                     this,
-                    if (isCompleted) R.color.accent_green else R.color.bg_dark
+                    if (isCompleted) R.color.accent_green else R.color.text_primary
                 )
             )
             binding.goalProgressPercent.contentDescription = if (isCompleted) {
@@ -126,7 +126,7 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.goalProgressBar.setIndicatorColor(
                 ContextCompat.getColor(
                     this,
-                    if (isCompleted) R.color.accent_green else R.color.accent_yellow
+                    if (isCompleted) R.color.accent_green else R.color.goal_progress_indicator
                 )
             )
             binding.goalProgressBar.setProgressCompat(progress, true)
@@ -151,15 +151,14 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.goalProgress.setTextColor(
                 ContextCompat.getColor(
                     this,
-                    if (isCompleted) R.color.accent_green else R.color.accent_yellow
+                    if (isCompleted) R.color.accent_green else R.color.text_primary
                 )
             )
             binding.addContribution.apply {
-                val tintColor = if (isCompleted) {
-                    ContextCompat.getColor(this@GoalDetailActivity, R.color.chip_surface)
-                } else {
-                    ContextCompat.getColor(this@GoalDetailActivity, R.color.accent_yellow)
-                }
+                val tintColor = ContextCompat.getColor(
+                    this@GoalDetailActivity,
+                    if (isCompleted) R.color.goal_chip_background else R.color.goal_progress_indicator
+                )
                 backgroundTintList = ColorStateList.valueOf(tintColor)
                 isEnabled = !isCompleted
                 alpha = if (isCompleted) 0.6f else 1f
@@ -171,7 +170,7 @@ class GoalDetailActivity : AppCompatActivity() {
                 setTextColor(
                     ContextCompat.getColor(
                         this@GoalDetailActivity,
-                        if (isCompleted) R.color.text_secondary else R.color.bg_dark
+                        if (isCompleted) R.color.text_secondary else R.color.text_primary
                     )
                 )
             }

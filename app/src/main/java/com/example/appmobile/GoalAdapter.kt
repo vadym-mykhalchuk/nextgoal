@@ -67,7 +67,7 @@ class GoalAdapter(
         holder.goalProgressPercent.setTextColor(
             ContextCompat.getColor(
                 context,
-                if (isCompleted) R.color.accent_green else R.color.bg_dark
+                if (isCompleted) R.color.accent_green else R.color.text_primary
             )
         )
         holder.goalProgressPercent.contentDescription = if (isCompleted) {
@@ -78,7 +78,7 @@ class GoalAdapter(
         holder.goalProgressBar.setIndicatorColor(
             ContextCompat.getColor(
                 context,
-                if (isCompleted) R.color.accent_green else R.color.accent_yellow
+                if (isCompleted) R.color.accent_green else R.color.goal_progress_indicator
             )
         )
         holder.goalProgressBar.setProgressCompat(progress, true)
@@ -95,7 +95,7 @@ class GoalAdapter(
         holder.goalSavedValue.setTextColor(
             ContextCompat.getColor(
                 context,
-                if (isCompleted) R.color.accent_green else R.color.accent_yellow
+                if (isCompleted) R.color.accent_green else R.color.text_primary
             )
         )
         holder.goalTargetValue.text = targetFormatted
