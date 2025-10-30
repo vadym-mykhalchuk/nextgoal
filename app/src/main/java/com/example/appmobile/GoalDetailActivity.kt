@@ -170,7 +170,7 @@ class GoalDetailActivity : AppCompatActivity() {
                 setTextColor(
                     ContextCompat.getColor(
                         this@GoalDetailActivity,
-                        if (isCompleted) R.color.text_secondary else R.color.bg_dark
+                        if (isCompleted) R.color.text_secondary else R.color.text_primary
                     )
                 )
             }

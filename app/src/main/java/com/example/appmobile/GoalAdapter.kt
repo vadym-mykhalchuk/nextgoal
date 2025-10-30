@@ -101,7 +101,7 @@ class GoalAdapter(
         holder.goalSavedValue.setTextColor(
             ContextCompat.getColor(
                 context,
-                if (isCompleted) R.color.accent_green else R.color.accent_yellow
+                if (isCompleted) R.color.accent_green else R.color.text_primary
             )
         )
         holder.goalTargetValue.text = targetFormatted
