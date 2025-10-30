@@ -59,13 +59,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerContainer">
 
-        <ImageView
+        <com.example.appmobile.ui.ZoomableImageView
             android:id="@+id/mapPlaceholder"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:contentDescription="@string/map_image_content_description"
-            android:padding="@dimen/spacing_lg"
-            android:scaleType="fitCenter"
+            android:scaleType="matrix"
             android:src="@drawable/world_map"
             tools:src="@drawable/world_map"
             tools:visibility="visible" />
