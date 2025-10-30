@@ -3,10 +3,10 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="bg_dark">#0B0B0D</color>
-    <color name="bg_surface">#121213</color>
-    <color name="bg_surface_alt">#141416</color>
-    <color name="bg_surface_elevated">#1A1A1D</color>
+    <color name="bg_dark">#FF000000</color>
+    <color name="bg_surface">#FF000000</color>
+    <color name="bg_surface_alt">#FF000000</color>
+    <color name="bg_surface_elevated">#FF000000</color>
 
     <color name="text_primary">#FFFFFFFF</color>
     <color name="text_secondary">#BDBDBD</color>
@@ -16,9 +16,13 @@
     <color name="accent_yellow_dark">#E5BC00</color>
     <color name="accent_green">#4BD37B</color>
 
-    <color name="divider_dark">#1F1F23</color>
-    <color name="chip_surface">#1E1E22</color>
-    <color name="map_region_default">#191919</color>
+    <color name="divider_dark">#FF000000</color>
+    <color name="chip_surface">#FF000000</color>
+    <color name="map_region_default">#FF000000</color>
+
+    <color name="goal_chip_background">#1F1F23</color>
+    <color name="goal_progress_indicator">#4A4A50</color>
+    <color name="goal_progress_track">#141416</color>
     <color name="map_region_selected">#FFD166</color>
     <color name="map_region_stroke">#33FFFFFF</color>
 </resources>

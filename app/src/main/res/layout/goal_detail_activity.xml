@@ -132,8 +132,8 @@
             android:layout_height="10dp"
             android:layout_marginTop="@dimen/spacing_base"
             android:progress="38"
-            app:indicatorColor="@color/accent_yellow"
-            app:trackColor="@color/chip_surface"
+            app:indicatorColor="@color/goal_progress_indicator"
+            app:trackColor="@color/goal_progress_track"
             app:trackCornerRadius="@dimen/corner_card" />
 
                     <LinearLayout
