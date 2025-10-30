@@ -1,24 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
+    <color name="black">#FF060708</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="bg_dark">#0B0B0D</color>
-    <color name="bg_surface">#121213</color>
-    <color name="bg_surface_alt">#141416</color>
-    <color name="bg_surface_elevated">#1A1A1D</color>
+    <color name="bg_dark">#090909</color>
+    <color name="bg_surface">#101010</color>
+    <color name="bg_surface_alt">#161616</color>
+    <color name="bg_surface_elevated">#1F1F1F</color>
 
-    <color name="text_primary">#FFFFFFFF</color>
-    <color name="text_secondary">#BDBDBD</color>
-    <color name="text_muted">#8A8A90</color>
+    <color name="text_primary">#FFFDF5</color>
+    <color name="text_secondary">#D2D2D2</color>
+    <color name="text_muted">#7A7A7A</color>
 
-    <color name="accent_yellow">#FFD100</color>
-    <color name="accent_yellow_dark">#E5BC00</color>
-    <color name="accent_green">#4BD37B</color>
+    <color name="accent_yellow_light">#FFE457</color>
+    <color name="accent_yellow">#FFD12B</color>
+    <color name="accent_yellow_dark">#C89600</color>
+    <color name="accent_yellow_ripple">#33FFD12B</color>
+    <color name="accent_green">#6EDB7A</color>
 
-    <color name="divider_dark">#1F1F23</color>
-    <color name="chip_surface">#1E1E22</color>
-    <color name="map_region_default">#191919</color>
-    <color name="map_region_selected">#FFD166</color>
-    <color name="map_region_stroke">#33FFFFFF</color>
+    <color name="divider_dark">#1F1F1F</color>
+    <color name="chip_surface">#141414</color>
+    <color name="map_region_default">#121212</color>
+    <color name="map_region_selected">#FFD12B</color>
+    <color name="map_region_stroke">#33FFD12B</color>
 </resources>
