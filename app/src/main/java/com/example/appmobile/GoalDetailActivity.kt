@@ -115,7 +115,7 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.goalProgressPercent.setTextColor(
                 ContextCompat.getColor(
                     this,
-                    if (isCompleted) R.color.accent_green else R.color.bg_dark
+                    if (isCompleted) R.color.accent_green else R.color.accent_yellow
                 )
             )
             binding.goalProgressPercent.contentDescription = if (isCompleted) {
@@ -126,7 +126,7 @@ class GoalDetailActivity : AppCompatActivity() {
             binding.goalProgressBar.setIndicatorColor(
                 ContextCompat.getColor(
                     this,
-                    if (isCompleted) R.color.accent_green else R.color.accent_yellow
+                    if (isCompleted) R.color.accent_green else R.color.goal_progress_indicator
                 )
             )
             binding.goalProgressBar.setProgressCompat(progress, true)
@@ -135,6 +135,12 @@ class GoalDetailActivity : AppCompatActivity() {
                 formatNumber(it.savedAmount),
                 formatNumber(it.targetAmount),
                 currency.shortLabel
+            )
+            binding.goalProgress.setTextColor(
+                ContextCompat.getColor(
+                    this,
+                    if (isCompleted) R.color.accent_green else R.color.accent_yellow
+                )
             )
             binding.goalRemaining.text = getString(
                 R.string.detail_amount_with_currency,
@@ -148,18 +154,11 @@ class GoalDetailActivity : AppCompatActivity() {
                 currency.shortLabel
             )
             binding.goalDate.text = it.expectedDate
-            binding.goalProgress.setTextColor(
-                ContextCompat.getColor(
-                    this,
-                    if (isCompleted) R.color.accent_green else R.color.accent_yellow
-                )
-            )
             binding.addContribution.apply {
-                val tintColor = if (isCompleted) {
-                    ContextCompat.getColor(this@GoalDetailActivity, R.color.chip_surface)
-                } else {
-                    ContextCompat.getColor(this@GoalDetailActivity, R.color.accent_yellow)
-                }
+                val tintColor = ContextCompat.getColor(
+                    this@GoalDetailActivity,
+                    if (isCompleted) R.color.goal_chip_background else R.color.goal_progress_indicator
+                )
                 backgroundTintList = ColorStateList.valueOf(tintColor)
                 isEnabled = !isCompleted
                 alpha = if (isCompleted) 0.6f else 1f

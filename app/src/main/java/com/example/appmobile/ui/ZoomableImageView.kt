@@ -9,6 +9,7 @@ import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import androidx.appcompat.widget.AppCompatImageView
 import kotlin.math.max
+import kotlin.math.min
 
 class ZoomableImageView @JvmOverloads constructor(
     context: Context,
@@ -100,11 +101,14 @@ class ZoomableImageView @JvmOverloads constructor(
         val viewWidth = width.toFloat()
         val viewHeight = height.toFloat()
 
+        val scaleToFit = min(viewWidth / drawableWidth, viewHeight / drawableHeight)
         val scaleToCover = max(viewWidth / drawableWidth, viewHeight / drawableHeight)
-        minScale = scaleToCover
-        maxScale = minScale * 3f
 
-        val initialScale = maxScale.coerceAtMost(minScale * 1.2f)
+        minScale = scaleToFit
+        val baseScale = max(scaleToCover, minScale)
+        maxScale = baseScale * 3f
+
+        val initialScale = baseScale
         currentScale = initialScale
 
         matrix.postScale(initialScale, initialScale)
