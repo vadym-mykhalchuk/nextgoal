@@ -62,8 +62,7 @@
 
     <string name="map_title">Карта</string>
     <string name="map_subtitle">Оберіть область, щоб переглянути деталі</string>
-    <string name="map_placeholder">Карта наразі недоступна. Ми працюємо над її оновленням, а поки що перегляньте інші розділи додатка.</string>
-    <string name="map_image_content_description">Стилізована карта світу для презентації</string>
+    <string name="map_placeholder">Оберіть область на карті, щоб побачити інформацію</string>
     <string name="map_region_selected_toast">Ви обрали регіон %1$s</string>
     <string name="region_details_placeholder">Функціонал для цієї області буде додано в майбутніх оновленнях</string>
     <string name="region_details_acknowledge">Зрозуміло</string>
