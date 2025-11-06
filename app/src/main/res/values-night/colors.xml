@@ -22,7 +22,8 @@
     <color name="info_card_highlight">#14FFD600</color>
     <color name="info_card_highlight_stroke">#1AFFD600</color>
 
-    <color name="divider_dark">#1F1F23</color>
+    <color name="divider_dark">#19808080</color>
+    <color name="card_stroke">#1A808080</color>
     <color name="chip_surface">#1E1E22</color>
     <color name="progress_track">#0FFFFFFF</color>
     <color name="map_region_default">#191919</color>
