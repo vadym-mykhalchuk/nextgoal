@@ -4,5 +4,7 @@
         android:startColor="#352A00"
         android:centerColor="#141416"
         android:endColor="#0B0B0D" />
-    <corners android:topLeftRadius="28dp" android:topRightRadius="28dp" />
+    <corners
+        android:topLeftRadius="@dimen/corner_bottom_sheet"
+        android:topRightRadius="@dimen/corner_bottom_sheet" />
 </shape>
