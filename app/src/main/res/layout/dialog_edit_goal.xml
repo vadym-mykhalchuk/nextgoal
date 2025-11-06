@@ -92,7 +92,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/edit_goal_section_primary"
                     android:textAllCaps="true"
-                    android:textAppearance="@style/TextAppearance.App.Label" />
+                    android:textAppearance="@style/TextAppearance.App.SectionHeader" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -162,7 +162,7 @@
                     android:layout_marginTop="@dimen/spacing_md"
                     android:text="@string/edit_goal_section_progress"
                     android:textAllCaps="true"
-                    android:textAppearance="@style/TextAppearance.App.Label" />
+                    android:textAppearance="@style/TextAppearance.App.SectionHeader" />
 
                 <TextView
                     android:id="@+id/goalProgressSummary"

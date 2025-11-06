@@ -27,8 +27,7 @@
         android:layout_marginStart="@dimen/spacing_lg"
         android:layout_marginTop="@dimen/spacing_lg"
         android:text="@string/detail_title"
-        android:textAppearance="@style/TextAppearance.App.Label"
-        android:textStyle="bold"
+        android:textAppearance="@style/TextAppearance.App.Heading"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
