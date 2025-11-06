@@ -42,8 +42,7 @@
         android:layout_marginTop="@dimen/spacing_lg"
         android:text="@string/settings_general_section"
         android:textAllCaps="true"
-        android:textAppearance="@style/TextAppearance.App.Label"
-        android:textStyle="bold"
+        android:textAppearance="@style/TextAppearance.App.SectionHeader"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerContainer" />
 
