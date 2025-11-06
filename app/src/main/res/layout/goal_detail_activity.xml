@@ -12,11 +12,10 @@
         android:layout_height="40dp"
         android:layout_marginTop="@dimen/spacing_lg"
         android:layout_marginEnd="@dimen/spacing_lg"
-        android:background="@drawable/bg_goal_card"
-        android:backgroundTint="@color/bg_surface_alt"
+        android:background="@drawable/bg_circle_button"
+        android:contentDescription="@string/action_close"
         android:padding="8dp"
         android:src="@drawable/ic_close"
-        android:contentDescription="@string/action_close"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:tint="@color/accent_yellow" />
