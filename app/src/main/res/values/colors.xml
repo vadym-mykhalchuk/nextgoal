@@ -8,8 +8,8 @@
     <color name="bg_surface_alt">#141416</color>
     <color name="bg_surface_elevated">#1A1A1D</color>
 
-    <color name="text_primary">#FFFFFFFF</color>
-    <color name="text_secondary">#BDBDBD</color>
+    <color name="text_primary">#E6E6E6</color>
+    <color name="text_secondary">#A3A3A6</color>
     <color name="text_muted">#8A8A90</color>
 
     <color name="accent_yellow">#FFD600</color>
