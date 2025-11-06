@@ -132,7 +132,7 @@
             android:layout_marginTop="@dimen/spacing_base"
             android:progress="38"
             app:indicatorColor="@color/accent_yellow"
-            app:trackColor="@color/chip_surface"
+            app:trackColor="@color/progress_track"
             app:trackCornerRadius="@dimen/progress_corner" />
 
                     <LinearLayout
