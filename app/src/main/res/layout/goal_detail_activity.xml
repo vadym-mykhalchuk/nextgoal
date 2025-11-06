@@ -129,12 +129,12 @@
             android:id="@+id/goalProgressBar"
             style="@style/Widget.Material3.LinearProgressIndicator"
             android:layout_width="match_parent"
-            android:layout_height="10dp"
+            android:layout_height="8dp"
             android:layout_marginTop="@dimen/spacing_base"
             android:progress="38"
             app:indicatorColor="@color/accent_yellow"
             app:trackColor="@color/chip_surface"
-            app:trackCornerRadius="@dimen/corner_card" />
+            app:trackCornerRadius="@dimen/progress_corner" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
