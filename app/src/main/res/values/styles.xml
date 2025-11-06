@@ -84,6 +84,7 @@
         <item name="fontFamily">sans-serif</item>
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:textSize">12sp</item>
+        <item name="android:textFontWeight">600</item>
         <item name="android:textColor">@color/text_secondary</item>
     </style>
 
