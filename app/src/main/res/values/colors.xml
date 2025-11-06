@@ -12,9 +12,9 @@
     <color name="text_secondary">#BDBDBD</color>
     <color name="text_muted">#8A8A90</color>
 
-    <color name="accent_yellow">#FFD100</color>
+    <color name="accent_yellow">#FFD600</color>
     <color name="accent_yellow_dark">#E5BC00</color>
-    <color name="accent_green">#4BD37B</color>
+    <color name="accent_green">#22C55E</color>
 
     <color name="divider_dark">#1F1F23</color>
     <color name="chip_surface">#1E1E22</color>
