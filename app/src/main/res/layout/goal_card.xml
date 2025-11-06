@@ -55,8 +55,7 @@
                 android:includeFontPadding="false"
                 android:text="80%"
                 android:textAppearance="@style/TextAppearance.App.Caption"
-                android:textColor="@color/bg_dark"
-                android:textStyle="bold" />
+                android:textColor="@color/accent_yellow" />
         </LinearLayout>
 
         <LinearLayout
