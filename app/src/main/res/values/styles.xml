@@ -11,7 +11,7 @@
     </style>
 
     <style name="Widget.App.Card" parent="@style/Widget.Material3.CardView.Elevated">
-        <item name="cardBackgroundColor">@color/bg_surface_alt</item>
+        <item name="cardBackgroundColor">@color/bg_surface_elevated</item>
         <item name="cardElevation">@dimen/elevation_card</item>
         <item name="shapeAppearance">@style/ShapeAppearance.App.Rounded12</item>
     </style>

@@ -1,5 +1,5 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#1AFFD600" />
+    <solid android:color="@color/progress_badge_background" />
     <corners android:radius="6dp" />
     <padding
         android:left="8dp"

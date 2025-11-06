@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     android:layout_marginVertical="@dimen/spacing_base"
     android:padding="@dimen/spacing_md"
-    app:cardBackgroundColor="@color/bg_surface_alt"
+    app:cardBackgroundColor="@color/bg_surface_elevated"
     app:cardCornerRadius="@dimen/corner_card"
     app:cardElevation="@dimen/elevation_card"
     app:strokeColor="@color/divider_dark"
