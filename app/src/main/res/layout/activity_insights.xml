@@ -49,14 +49,19 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_md"
                 android:hint="@string/insights_currency_filter_label"
-                app:endIconMode="dropdown_menu">
+                app:endIconMode="dropdown_menu"
+                app:hintTextAppearance="@style/TextAppearance.App.BodySecondary"
+                app:hintTextColor="@color/text_secondary">
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/currencyDropdown"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:imeOptions="actionDone"
-                    android:inputType="none" />
+                    android:inputType="none"
+                    android:textAppearance="@style/TextAppearance.App.Body"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.card.MaterialCardView
