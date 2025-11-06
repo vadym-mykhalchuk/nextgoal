@@ -16,6 +16,8 @@
     <color name="accent_yellow_dark">#E5BC00</color>
     <color name="accent_green">#22C55E</color>
 
+    <color name="input_stroke">#1A808080</color>
+
     <color name="info_card_highlight">#14FFD600</color>
     <color name="info_card_highlight_stroke">#1AFFD600</color>
 
