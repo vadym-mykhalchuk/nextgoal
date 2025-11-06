@@ -17,6 +17,7 @@
     <color name="accent_green">#34C759</color>
 
     <color name="input_stroke">#1A000000</color>
+    <color name="input_stroke_box">#1A1C1C1E</color>
 
     <color name="info_card_highlight">#14FFD60A</color>
     <color name="info_card_highlight_stroke">#1AFFD60A</color>
