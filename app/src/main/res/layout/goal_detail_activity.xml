@@ -113,8 +113,7 @@
                             android:background="@drawable/bg_progress_chip"
                             android:text="38%"
                             android:textAppearance="@style/TextAppearance.App.Caption"
-                            android:textColor="@color/bg_dark"
-                            android:textStyle="bold" />
+                            android:textColor="@color/accent_yellow" />
                     </LinearLayout>
 
                     <TextView
