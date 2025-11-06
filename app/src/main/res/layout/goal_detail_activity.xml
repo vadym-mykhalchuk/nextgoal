@@ -304,19 +304,19 @@
             android:layout_weight="1"
             android:text="@string/detail_edit"
             android:textAllCaps="false"
-            android:textColor="@color/text_primary"
-            android:fontFamily="sans-serif" />
+            android:textAppearance="@style/TextAppearance.App.ButtonPrimary"
+            android:textColor="@color/text_primary" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/addContribution"
+            style="@style/Widget.App.Button.Primary"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:backgroundTint="@color/accent_yellow"
             android:text="@string/detail_add_funds"
             android:textAllCaps="false"
-            android:textColor="@color/bg_dark"
-            android:fontFamily="sans-serif" />
+            android:textColor="@color/bg_dark" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
