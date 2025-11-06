@@ -3,14 +3,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_header_gradient"
+    android:background="@color/bg_dark"
     tools:context=".MapActivity">
 
     <View
         android:id="@+id/headerBackground"
         android:layout_width="0dp"
         android:layout_height="280dp"
-        android:background="@drawable/bg_header_gradient"
+        android:background="@color/bg_surface"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -81,7 +81,7 @@
         android:id="@+id/bottomNavigation"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/bg_surface_alt"
+        android:background="@color/bg_surface"
         android:paddingTop="@dimen/spacing_base"
         android:paddingBottom="@dimen/spacing_base"
         app:itemIconSize="22dp"

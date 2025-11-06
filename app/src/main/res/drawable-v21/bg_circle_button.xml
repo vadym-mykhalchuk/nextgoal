@@ -3,7 +3,7 @@
     android:color="?attr/colorControlHighlight">
     <item>
         <shape android:shape="oval">
-            <solid android:color="@color/bg_surface_alt" />
+            <solid android:color="@color/bg_surface_elevated" />
         </shape>
     </item>
 </ripple>

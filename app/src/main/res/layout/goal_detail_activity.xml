@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_header_gradient"
+    android:background="@color/bg_dark"
     tools:context=".GoalDetailActivity">
 
     <ImageButton
@@ -81,7 +81,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/spacing_md"
                 android:padding="@dimen/spacing_md"
-                app:cardBackgroundColor="@color/bg_surface_alt"
+                app:cardBackgroundColor="@color/bg_surface_elevated"
                 app:cardCornerRadius="@dimen/corner_card"
                 app:cardElevation="@dimen/elevation_card"
                 app:strokeColor="@color/divider_dark"
@@ -192,7 +192,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/spacing_md"
                 android:padding="@dimen/spacing_md"
-                app:cardBackgroundColor="@color/bg_surface_alt"
+                app:cardBackgroundColor="@color/bg_surface_elevated"
                 app:cardCornerRadius="@dimen/corner_card"
                 app:cardElevation="@dimen/elevation_card"
                 app:strokeColor="@color/divider_dark"
@@ -247,7 +247,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/spacing_md"
                 android:padding="@dimen/spacing_md"
-                app:cardBackgroundColor="@color/bg_surface_alt"
+                app:cardBackgroundColor="@color/bg_surface_elevated"
                 app:cardCornerRadius="@dimen/corner_card"
                 app:cardElevation="@dimen/elevation_card"
                 app:strokeColor="@color/divider_dark"

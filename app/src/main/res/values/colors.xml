@@ -5,8 +5,8 @@
 
     <color name="bg_dark">#F5F5F7</color>
     <color name="bg_surface">#FFFFFFFF</color>
-    <color name="bg_surface_alt">#F2F2F7</color>
-    <color name="bg_surface_elevated">#FFFFFF</color>
+    <color name="bg_surface_alt">#FFFFFFFF</color>
+    <color name="bg_surface_elevated">#0A000000</color>
 
     <color name="text_primary">#1C1C1E</color>
     <color name="text_secondary">#6C6C70</color>
@@ -14,19 +14,23 @@
 
     <color name="accent_yellow">#FFD600</color>
     <color name="accent_yellow_dark">#C4A200</color>
-    <color name="accent_green">#34C759</color>
+    <color name="accent_green">#22C55E</color>
 
-    <color name="input_stroke">#1A000000</color>
-    <color name="input_stroke_box">#1A1C1C1E</color>
+    <color name="input_stroke">#1A808080</color>
+    <color name="input_stroke_box">#1A808080</color>
 
-    <color name="info_card_highlight">#14FFD600</color>
-    <color name="info_card_highlight_stroke">#1AFFD600</color>
+    <color name="info_card_highlight">#0DFFD600</color>
+    <color name="info_card_highlight_stroke">#19FFD600</color>
 
     <color name="divider_dark">#19808080</color>
     <color name="card_stroke">#1A808080</color>
-    <color name="chip_surface">#1E1E22</color>
+    <color name="chip_surface">#0A000000</color>
     <color name="progress_track">#0FFFFFFF</color>
     <color name="map_region_default">#191919</color>
     <color name="map_region_selected">#FFD166</color>
     <color name="map_region_stroke">#33000000</color>
+
+    <color name="progress_badge_background">#19FFD600</color>
+    <color name="overlay_white">#0FFFFFFF</color>
+    <color name="overlay_dark">#B3000000</color>
 </resources>
