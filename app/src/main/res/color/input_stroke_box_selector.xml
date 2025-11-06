@@ -3,5 +3,5 @@
     <item android:color="@color/accent_yellow" android:state_focused="true" />
     <item android:color="@color/accent_yellow" android:state_hovered="true" />
     <item android:color="@color/accent_yellow" android:state_activated="true" />
-    <item android:color="@color/input_stroke" />
+    <item android:color="@color/input_stroke_box" />
 </selector>
