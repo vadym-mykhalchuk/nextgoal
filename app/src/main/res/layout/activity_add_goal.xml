@@ -90,8 +90,8 @@
                     app:boxCornerRadiusBottomStart="@dimen/corner_card"
                     app:boxCornerRadiusTopEnd="@dimen/corner_card"
                     app:boxCornerRadiusTopStart="@dimen/corner_card"
-                    app:boxStrokeColor="@color/accent_yellow"
-                    app:boxStrokeWidthFocused="2dp"
+                    app:boxStrokeColor="@color/input_stroke_box"
+                    app:boxStrokeWidthFocused="1dp"
                     app:hintTextColor="@color/text_secondary">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -114,8 +114,8 @@
                     app:boxCornerRadiusBottomStart="@dimen/corner_card"
                     app:boxCornerRadiusTopEnd="@dimen/corner_card"
                     app:boxCornerRadiusTopStart="@dimen/corner_card"
-                    app:boxStrokeColor="@color/accent_yellow"
-                    app:boxStrokeWidthFocused="2dp"
+                    app:boxStrokeColor="@color/input_stroke_box"
+                    app:boxStrokeWidthFocused="1dp"
                     app:hintTextColor="@color/text_secondary">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -137,8 +137,8 @@
                     app:boxCornerRadiusBottomStart="@dimen/corner_card"
                     app:boxCornerRadiusTopEnd="@dimen/corner_card"
                     app:boxCornerRadiusTopStart="@dimen/corner_card"
-                    app:boxStrokeColor="@color/accent_yellow"
-                    app:boxStrokeWidthFocused="2dp"
+                    app:boxStrokeColor="@color/input_stroke_box"
+                    app:boxStrokeWidthFocused="1dp"
                     app:endIconMode="dropdown_menu"
                     app:hintEnabled="false"
                     app:hintTextColor="@color/text_secondary"
@@ -172,8 +172,8 @@
                     app:boxCornerRadiusBottomStart="@dimen/corner_card"
                     app:boxCornerRadiusTopEnd="@dimen/corner_card"
                     app:boxCornerRadiusTopStart="@dimen/corner_card"
-                    app:boxStrokeColor="@color/accent_yellow"
-                    app:boxStrokeWidthFocused="2dp"
+                    app:boxStrokeColor="@color/input_stroke_box"
+                    app:boxStrokeWidthFocused="1dp"
                     app:hintTextColor="@color/text_secondary">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -196,8 +196,8 @@
                     app:boxCornerRadiusBottomStart="@dimen/corner_card"
                     app:boxCornerRadiusTopEnd="@dimen/corner_card"
                     app:boxCornerRadiusTopStart="@dimen/corner_card"
-                    app:boxStrokeColor="@color/accent_yellow"
-                    app:boxStrokeWidthFocused="2dp"
+                    app:boxStrokeColor="@color/input_stroke_box"
+                    app:boxStrokeWidthFocused="1dp"
                     app:hintTextColor="@color/text_secondary">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -220,8 +220,8 @@
                     app:boxCornerRadiusBottomStart="@dimen/corner_card"
                     app:boxCornerRadiusTopEnd="@dimen/corner_card"
                     app:boxCornerRadiusTopStart="@dimen/corner_card"
-                    app:boxStrokeColor="@color/accent_yellow"
-                    app:boxStrokeWidthFocused="2dp"
+                    app:boxStrokeColor="@color/input_stroke_box"
+                    app:boxStrokeWidthFocused="1dp"
                     app:hintTextColor="@color/text_secondary">
 
                     <com.google.android.material.textfield.TextInputEditText
