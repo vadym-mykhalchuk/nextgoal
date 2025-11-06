@@ -245,16 +245,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/add_goal_auto_calc_title"
-                        android:textAppearance="@style/TextAppearance.App.Body"
-                        android:textColor="@color/accent_yellow"
-                        android:textStyle="bold" />
+                        android:textAppearance="@style/TextAppearance.App.Caption" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xs"
                         android:text="@string/add_goal_auto_calc_body"
-                        android:textAppearance="@style/TextAppearance.App.BodySecondary" />
+                        android:textAppearance="@style/TextAppearance.App.Body" />
                 </LinearLayout>
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
