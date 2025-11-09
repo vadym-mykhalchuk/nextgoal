@@ -109,7 +109,7 @@
     <string name="settings_currency_label">Currency</string>
     <string name="settings_currency_value">UAH (₴)</string>
     <string name="settings_language_label">Language</string>
-    <string name="settings_language_value">Ukrainian</string>
+    <string name="settings_language_value">English</string>
     <string name="settings_language_option_ukrainian">Ukrainian</string>
     <string name="settings_language_option_english">English</string>
     <string name="settings_language_dialog_title">Choose language</string>
