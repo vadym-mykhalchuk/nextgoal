@@ -1,5 +1,6 @@
 package com.example.appmobile
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -37,7 +38,7 @@ class RecentDepositAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: RecentDeposit) {
-            binding.depositTitle.text = item.title
+            binding.depositTitle.text = formatTitle(binding.root.context, item)
             binding.depositDate.text = item.date
             val currency = GoalCurrency.fromCode(item.currencyCode)
             val formattedAmount = binding.root.context.getString(
@@ -50,4 +51,18 @@ class RecentDepositAdapter(
     }
 
     private fun formatNumber(value: Int): String = numberFormatter.format(value)
+
+    private fun formatTitle(context: Context, deposit: RecentDeposit): String {
+        val typeLabel = when (deposit.type) {
+            RecentDepositType.DAILY -> context.getString(R.string.recent_deposit_type_daily)
+            RecentDepositType.EXTRA -> context.getString(R.string.recent_deposit_type_extra)
+        }
+
+        val baseTitle = deposit.title.trim()
+        return if (baseTitle.isEmpty()) {
+            typeLabel
+        } else {
+            context.getString(R.string.recent_deposit_title_with_type, typeLabel, baseTitle)
+        }
+    }
 }

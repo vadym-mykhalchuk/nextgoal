@@ -142,4 +142,7 @@
     <string name="currency_usd_label">US Dollar ($)</string>
     <string name="currency_eur_label">Euro (€)</string>
     <string name="detail_contribution_option">Daily contribution: %1$s %2$s</string>
+    <string name="recent_deposit_type_daily">Daily deposit</string>
+    <string name="recent_deposit_type_extra">Extra deposit</string>
+    <string name="recent_deposit_title_with_type">%1$s • %2$s</string>
 </resources>
