@@ -1,22 +1,28 @@
 package com.example.appmobile
 
 import android.app.Dialog
+import android.os.Build
 import android.os.Bundle
 import android.view.ViewGroup
 import androidx.fragment.app.DialogFragment
 import androidx.core.widget.doAfterTextChanged
+import androidx.core.os.bundleOf
 import com.example.appmobile.databinding.DialogEditGoalBinding
 import java.text.NumberFormat
 import kotlin.math.roundToInt
 
-class EditGoalDialogFragment(
-    private val goal: FinancialGoal,
-    private val onGoalUpdated: (FinancialGoal) -> Unit
-) : DialogFragment() {
+class EditGoalDialogFragment : DialogFragment() {
 
     private lateinit var binding: DialogEditGoalBinding
+    private lateinit var goal: FinancialGoal
+    private lateinit var currency: GoalCurrency
     private val currencyFormatter: NumberFormat = NumberFormat.getInstance()
-    private val currency: GoalCurrency = goal.currency
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        goal = readGoalArgument()
+        currency = goal.currency
+    }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         binding = DialogEditGoalBinding.inflate(layoutInflater)
@@ -62,7 +68,10 @@ class EditGoalDialogFragment(
             )
 
             // Передаємо оновлену ціль назад
-            onGoalUpdated(updatedGoal)
+            parentFragmentManager.setFragmentResult(
+                REQUEST_KEY,
+                bundleOf(RESULT_UPDATED_GOAL to updatedGoal)
+            )
             dismiss()
         }
 
@@ -108,5 +117,29 @@ class EditGoalDialogFragment(
         }
 
         binding.goalProgressSummary.text = summaryText
+    }
+
+    private fun readGoalArgument(): FinancialGoal {
+        val args = requireArguments()
+        val goalFromArgs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            args.getSerializable(ARG_GOAL, FinancialGoal::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            args.getSerializable(ARG_GOAL) as? FinancialGoal
+        }
+
+        return requireNotNull(goalFromArgs) { "FinancialGoal argument is required" }
+    }
+
+    companion object {
+        private const val ARG_GOAL = "arg_goal"
+        const val REQUEST_KEY = "edit_goal_request"
+        const val RESULT_UPDATED_GOAL = "result_updated_goal"
+
+        fun newInstance(goal: FinancialGoal): EditGoalDialogFragment {
+            return EditGoalDialogFragment().apply {
+                arguments = bundleOf(ARG_GOAL to goal)
+            }
+        }
     }
 }
