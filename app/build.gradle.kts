@@ -50,6 +50,8 @@ dependencies {
     implementation(libs.androidx.recyclerview)
 
     testImplementation(libs.junit) // Тестування
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 }

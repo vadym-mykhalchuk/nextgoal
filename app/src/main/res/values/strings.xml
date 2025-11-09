@@ -31,6 +31,8 @@
     <string name="detail_recent_deposit_title">Поповнення цілі</string>
     <string name="detail_goal_missing">Не вдалося знайти обрану ціль</string>
     <string name="detail_contribution_custom_option">Ввести суму вручну</string>
+    <string name="detail_contribution_option_unavailable">Щоденний внесок недоступний</string>
+    <string name="detail_contribution_invalid_amount">Сума внеску має бути більшою за 0</string>
 
     <string name="add_goal_title">Нова мета</string>
     <string name="add_goal_name_hint">Наприклад: Квартира у Львові</string>
