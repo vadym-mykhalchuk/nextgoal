@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.appmobile.databinding.ActivitySettingsBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class SettingsActivity : AppCompatActivity() {
 
@@ -14,12 +15,14 @@ class SettingsActivity : AppCompatActivity() {
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setupLanguageRow()
         setupBottomNavigation()
     }
 
     override fun onResume() {
         super.onResume()
         binding.bottomNavigation.selectedItemId = R.id.nav_settings
+        updateLanguageSummary()
     }
 
     private fun setupBottomNavigation() {
@@ -50,5 +53,39 @@ class SettingsActivity : AppCompatActivity() {
                 else -> false
             }
         }
+    }
+
+    private fun setupLanguageRow() {
+        updateLanguageSummary()
+        binding.languageRow.setOnClickListener {
+            showLanguageSelectionDialog()
+        }
+    }
+
+    private fun showLanguageSelectionDialog() {
+        val languages = LanguageManager.getAvailableLanguages()
+        val currentLanguage = LanguageManager.getCurrentLanguage(this)
+        val selectedIndex = languages.indexOfFirst { it.code == currentLanguage }.takeIf { it >= 0 } ?: 0
+        val labels = languages.map { getString(it.labelRes) }.toTypedArray()
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.settings_language_dialog_title)
+            .setSingleChoiceItems(labels, selectedIndex) { dialog, which ->
+                val selectedLanguage = languages[which].code
+                if (selectedLanguage != currentLanguage) {
+                    LanguageManager.updateLanguage(this, selectedLanguage)
+                    dialog.dismiss()
+                    recreate()
+                } else {
+                    dialog.dismiss()
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun updateLanguageSummary() {
+        val currentLanguage = LanguageManager.getCurrentLanguage(this)
+        binding.languageValue.text = LanguageManager.getDisplayName(this, currentLanguage)
     }
 }
