@@ -110,7 +110,24 @@ object GoalStorage {
 
     fun loadGoals(preferences: SharedPreferences): MutableList<FinancialGoal> {
         val json = preferences.getString(GOALS_JSON_KEY, null)
-        return deserialize(json)
+        if (!json.isNullOrBlank()) {
+            return deserialize(json)
+        }
+
+        val legacyGoals = preferences.getStringSet(LEGACY_GOALS_KEY, emptySet()) ?: emptySet()
+        if (legacyGoals.isEmpty()) {
+            return mutableListOf()
+        }
+
+        val migratedGoals = legacyGoals.mapNotNull { goalString ->
+            runCatching { FinancialGoal.fromString(goalString) }.getOrNull()
+        }
+
+        if (migratedGoals.size == legacyGoals.size) {
+            saveGoals(preferences, migratedGoals)
+        }
+
+        return migratedGoals.toMutableList()
     }
 
     fun saveGoals(preferences: SharedPreferences, goals: List<FinancialGoal>) {
