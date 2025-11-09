@@ -117,9 +117,6 @@
     <string name="settings_language_dialog_title">Виберіть мову</string>
     <string name="settings_theme_label">Тема</string>
     <string name="settings_theme_value">Темна</string>
-    <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
-
     <string name="insights_title">Insights</string>
     <string name="insights_subtitle">Аналітика ваших заощаджень</string>
     <string name="insights_total_label">Всього</string>
