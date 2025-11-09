@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PointF
 import android.graphics.Shader
 import android.util.AttributeSet
 import android.view.View
@@ -75,6 +76,10 @@ open class SavingsTrendChartView @JvmOverloads constructor(
 
     private val path = Path()
     private val fillPath = Path()
+    private var chartStartX = 0f
+    private var chartEndX = 0f
+    private var chartTop = 0f
+    private var chartBottom = 0f
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
@@ -106,12 +111,31 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         val usableHeight = height - paddingTop - paddingBottom
         if (usableWidth <= 0 || usableHeight <= 0) return
 
+        val metrics = textPaint.fontMetrics
+        val xAxisLabelHeight = metrics.bottom - metrics.top
+        val xAxisReservedSpace = xAxisLabelHeight + axisLabelPadding * 3f
+
+        val chartHeight = (usableHeight - xAxisReservedSpace).coerceAtLeast(0f)
+        chartTop = paddingTop.toFloat() + axisLabelPadding
+        chartBottom = chartTop + chartHeight
+
+        if (chartHeight <= 0f) {
+            drawXAxisLabels(canvas)
+            return
+        }
+
         val hasEnoughPoints = dataPoints.size >= 2
-        val minValue = if (hasEnoughPoints) min(dataPoints.minOrNull() ?: 0f, 0f) else 0f
+        var minValue = if (hasEnoughPoints) min(dataPoints.minOrNull() ?: 0f, 0f) else 0f
         val rawMaxValue = if (hasEnoughPoints) dataPoints.maxOrNull() ?: 0f else 0f
         var maxValue = max(rawMaxValue, 0f)
         if (maxValue <= minValue) {
             maxValue = minValue + 1f
+        }
+
+        val padding = (maxValue - minValue) * 0.1f
+        if (padding > 0f) {
+            maxValue += padding
+            minValue = min(minValue - padding, 0f)
         }
 
         val segments = 4
@@ -129,6 +153,8 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         } else {
             path.reset()
             fillPath.reset()
+            chartStartX = paddingLeft.toFloat()
+            chartEndX = width - paddingRight.toFloat()
         }
 
         drawXAxisLabels(canvas)
@@ -137,8 +163,8 @@ open class SavingsTrendChartView @JvmOverloads constructor(
     private fun drawGrid(canvas: Canvas, segments: Int) {
         val left = paddingLeft.toFloat()
         val right = width - paddingRight.toFloat()
-        val top = paddingTop.toFloat()
-        val bottom = height - paddingBottom.toFloat()
+        val top = chartTop
+        val bottom = chartBottom
 
         for (i in 0..segments) {
             val y = top + (bottom - top) * i / segments
@@ -148,35 +174,68 @@ open class SavingsTrendChartView @JvmOverloads constructor(
 
     private fun drawLine(canvas: Canvas, minValue: Float, maxValue: Float) {
         val usableWidth = width - paddingLeft - paddingRight
-        val usableHeight = height - paddingTop - paddingBottom
+        val usableHeight = chartBottom - chartTop
         if (usableWidth <= 0 || usableHeight <= 0) return
 
         val range = maxValue - minValue
 
-        val stepX = usableWidth.toFloat() / (dataPoints.size - 1)
-        val startX = paddingLeft.toFloat()
-        val startY = paddingTop + usableHeight.toFloat()
+        val density = resources.displayMetrics.density
+        val stepXRaw = if (dataPoints.size > 1) usableWidth.toFloat() / (dataPoints.size - 1) else 0f
+        val horizontalPadding = if (dataPoints.size > 1) {
+            min(stepXRaw / 2f, density * 12f)
+        } else {
+            0f
+        }
+
+        chartStartX = paddingLeft.toFloat() + horizontalPadding
+        chartEndX = width - paddingRight.toFloat() - horizontalPadding
+        val effectiveWidth = (chartEndX - chartStartX).coerceAtLeast(0f)
+        val stepX = if (dataPoints.size > 1) effectiveWidth / (dataPoints.size - 1) else 0f
+        val baseline = chartBottom
+
+        val points = dataPoints.mapIndexed { index, value ->
+            val x = chartStartX + stepX * index
+            val normalized = if (range == 0f) 0f else (value - minValue) / range
+            val y = baseline - (normalized * usableHeight)
+            PointF(x, y)
+        }
+
+        if (points.isEmpty()) return
 
         path.reset()
         fillPath.reset()
 
-        dataPoints.forEachIndexed { index, value ->
-            val x = startX + stepX * index
-            val normalized = if (range == 0f) 0f else (value - minValue) / range
-            val y = startY - (normalized * usableHeight)
+        val firstPoint = points.first()
+        path.moveTo(firstPoint.x, firstPoint.y)
+        fillPath.moveTo(firstPoint.x, baseline)
+        fillPath.lineTo(firstPoint.x, firstPoint.y)
 
-            if (index == 0) {
-                path.moveTo(x, y)
-                fillPath.moveTo(x, startY)
-                fillPath.lineTo(x, y)
-            } else {
-                path.lineTo(x, y)
-                fillPath.lineTo(x, y)
+        if (points.size == 1) {
+            path.lineTo(firstPoint.x, firstPoint.y)
+        } else {
+            for (i in 0 until points.lastIndex) {
+                val current = points[i]
+                val next = points[i + 1]
+                val previous = if (i == 0) current else points[i - 1]
+                val following = if (i + 2 <= points.lastIndex) points[i + 2] else next
+
+                val control1X = current.x + (next.x - previous.x) / 6f
+                val control1Y = current.y + (next.y - previous.y) / 6f
+                val control2X = next.x - (following.x - current.x) / 6f
+                val control2Y = next.y - (following.y - current.y) / 6f
+
+                val minSegmentY = min(current.y, next.y)
+                val maxSegmentY = max(current.y, next.y)
+                val clampedControl1Y = control1Y.coerceIn(minSegmentY, maxSegmentY)
+                val clampedControl2Y = control2Y.coerceIn(minSegmentY, maxSegmentY)
+
+                path.cubicTo(control1X, clampedControl1Y, control2X, clampedControl2Y, next.x, next.y)
+                fillPath.cubicTo(control1X, clampedControl1Y, control2X, clampedControl2Y, next.x, next.y)
             }
         }
 
-        val lastX = startX + stepX * (dataPoints.size - 1)
-        fillPath.lineTo(lastX, startY)
+        val lastPoint = points.last()
+        fillPath.lineTo(lastPoint.x, baseline)
         fillPath.close()
 
         canvas.drawPath(fillPath, fillPaint)
@@ -186,8 +245,8 @@ open class SavingsTrendChartView @JvmOverloads constructor(
     private fun drawYAxisLabels(canvas: Canvas, segments: Int) {
         if (_yAxisLabels.isEmpty()) return
 
-        val top = paddingTop.toFloat()
-        val bottom = height - paddingBottom.toFloat()
+        val top = chartTop
+        val bottom = chartBottom
         val metrics = textPaint.fontMetrics
         val originalAlign = textPaint.textAlign
         textPaint.textAlign = Paint.Align.LEFT
@@ -208,23 +267,30 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         val usableWidth = width - paddingLeft - paddingRight
         if (usableWidth <= 0) return
 
-        val startX = paddingLeft.toFloat()
-        val bottom = height - paddingBottom.toFloat()
+        val hasCustomRange = chartEndX > chartStartX
+        val startX = if (hasCustomRange) chartStartX else paddingLeft.toFloat()
+        val endX = if (hasCustomRange) chartEndX else width - paddingRight.toFloat()
+        val bottom = chartBottom
         val metrics = textPaint.fontMetrics
-        val baseline = bottom - metrics.descent - axisLabelPadding
+        val baseline = bottom + axisLabelPadding - metrics.ascent
         val originalAlign = textPaint.textAlign
         textPaint.textAlign = Paint.Align.CENTER
 
         val labelCount = _xAxisLabels.size
-        val stepX = if (labelCount > 1) usableWidth.toFloat() / (labelCount - 1) else 0f
+        val span = (endX - startX).coerceAtLeast(0f)
+        val stepX = if (labelCount > 1) span / (labelCount - 1) else 0f
 
         _xAxisLabels.forEachIndexed { index, label ->
-            val x = if (labelCount == 1) {
-                startX + usableWidth / 2f
+            val rawX = if (labelCount == 1) {
+                (startX + endX) / 2f
             } else {
                 startX + stepX * index
             }
-            canvas.drawText(label, x, baseline, textPaint)
+            val textWidth = textPaint.measureText(label)
+            val minX = paddingLeft.toFloat() + axisLabelPadding + textWidth / 2f
+            val maxX = width - paddingRight.toFloat() - axisLabelPadding - textWidth / 2f
+            val clampedX = if (minX <= maxX) rawX.coerceIn(minX, maxX) else rawX
+            canvas.drawText(label, clampedX, baseline, textPaint)
         }
 
         textPaint.textAlign = originalAlign
