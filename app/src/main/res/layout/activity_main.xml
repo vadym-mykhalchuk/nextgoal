@@ -10,7 +10,7 @@
         android:id="@+id/headerBackground"
         android:layout_width="0dp"
         android:layout_height="280dp"
-        android:background="@color/bg_surface"
+        android:background="@color/bg_dark"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -87,7 +87,7 @@
         android:id="@+id/bottomNavigation"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/bg_surface"
+        android:background="@color/bg_dark"
         android:paddingTop="@dimen/spacing_base"
         android:paddingBottom="@dimen/spacing_base"
         app:itemIconSize="22dp"
