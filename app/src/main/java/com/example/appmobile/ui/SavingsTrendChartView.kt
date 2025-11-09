@@ -78,6 +78,8 @@ open class SavingsTrendChartView @JvmOverloads constructor(
     private val fillPath = Path()
     private var chartStartX = 0f
     private var chartEndX = 0f
+    private var chartTop = 0f
+    private var chartBottom = 0f
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
@@ -108,6 +110,19 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         val usableWidth = width - paddingLeft - paddingRight
         val usableHeight = height - paddingTop - paddingBottom
         if (usableWidth <= 0 || usableHeight <= 0) return
+
+        val metrics = textPaint.fontMetrics
+        val xAxisLabelHeight = metrics.bottom - metrics.top
+        val xAxisReservedSpace = xAxisLabelHeight + axisLabelPadding * 3f
+
+        val chartHeight = (usableHeight - xAxisReservedSpace).coerceAtLeast(0f)
+        chartTop = paddingTop.toFloat() + axisLabelPadding
+        chartBottom = chartTop + chartHeight
+
+        if (chartHeight <= 0f) {
+            drawXAxisLabels(canvas)
+            return
+        }
 
         val hasEnoughPoints = dataPoints.size >= 2
         var minValue = if (hasEnoughPoints) min(dataPoints.minOrNull() ?: 0f, 0f) else 0f
@@ -148,8 +163,8 @@ open class SavingsTrendChartView @JvmOverloads constructor(
     private fun drawGrid(canvas: Canvas, segments: Int) {
         val left = paddingLeft.toFloat()
         val right = width - paddingRight.toFloat()
-        val top = paddingTop.toFloat()
-        val bottom = height - paddingBottom.toFloat()
+        val top = chartTop
+        val bottom = chartBottom
 
         for (i in 0..segments) {
             val y = top + (bottom - top) * i / segments
@@ -159,7 +174,7 @@ open class SavingsTrendChartView @JvmOverloads constructor(
 
     private fun drawLine(canvas: Canvas, minValue: Float, maxValue: Float) {
         val usableWidth = width - paddingLeft - paddingRight
-        val usableHeight = height - paddingTop - paddingBottom
+        val usableHeight = chartBottom - chartTop
         if (usableWidth <= 0 || usableHeight <= 0) return
 
         val range = maxValue - minValue
@@ -176,7 +191,7 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         chartEndX = width - paddingRight.toFloat() - horizontalPadding
         val effectiveWidth = (chartEndX - chartStartX).coerceAtLeast(0f)
         val stepX = if (dataPoints.size > 1) effectiveWidth / (dataPoints.size - 1) else 0f
-        val baseline = paddingTop.toFloat() + usableHeight
+        val baseline = chartBottom
 
         val points = dataPoints.mapIndexed { index, value ->
             val x = chartStartX + stepX * index
@@ -209,8 +224,13 @@ open class SavingsTrendChartView @JvmOverloads constructor(
                 val control2X = next.x - (following.x - current.x) / 6f
                 val control2Y = next.y - (following.y - current.y) / 6f
 
-                path.cubicTo(control1X, control1Y, control2X, control2Y, next.x, next.y)
-                fillPath.cubicTo(control1X, control1Y, control2X, control2Y, next.x, next.y)
+                val minSegmentY = min(current.y, next.y)
+                val maxSegmentY = max(current.y, next.y)
+                val clampedControl1Y = control1Y.coerceIn(minSegmentY, maxSegmentY)
+                val clampedControl2Y = control2Y.coerceIn(minSegmentY, maxSegmentY)
+
+                path.cubicTo(control1X, clampedControl1Y, control2X, clampedControl2Y, next.x, next.y)
+                fillPath.cubicTo(control1X, clampedControl1Y, control2X, clampedControl2Y, next.x, next.y)
             }
         }
 
@@ -225,8 +245,8 @@ open class SavingsTrendChartView @JvmOverloads constructor(
     private fun drawYAxisLabels(canvas: Canvas, segments: Int) {
         if (_yAxisLabels.isEmpty()) return
 
-        val top = paddingTop.toFloat()
-        val bottom = height - paddingBottom.toFloat()
+        val top = chartTop
+        val bottom = chartBottom
         val metrics = textPaint.fontMetrics
         val originalAlign = textPaint.textAlign
         textPaint.textAlign = Paint.Align.LEFT
@@ -250,9 +270,9 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         val hasCustomRange = chartEndX > chartStartX
         val startX = if (hasCustomRange) chartStartX else paddingLeft.toFloat()
         val endX = if (hasCustomRange) chartEndX else width - paddingRight.toFloat()
-        val bottom = height - paddingBottom.toFloat()
+        val bottom = chartBottom
         val metrics = textPaint.fontMetrics
-        val baseline = bottom - metrics.descent - axisLabelPadding
+        val baseline = bottom + axisLabelPadding - metrics.ascent
         val originalAlign = textPaint.textAlign
         textPaint.textAlign = Paint.Align.CENTER
 
