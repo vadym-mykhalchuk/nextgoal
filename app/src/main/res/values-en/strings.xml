@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">PlaniFy</string>
 
@@ -70,8 +71,6 @@
     <string name="region_details_discoveries_title">Regional treasures</string>
     <plurals name="region_details_discoveries_count">
         <item quantity="one">%1$d regional historical treasure</item>
-        <item quantity="few">%1$d regional historical treasures</item>
-        <item quantity="many">%1$d regional historical treasures</item>
         <item quantity="other">%1$d regional historical treasures</item>
     </plurals>
     <string name="region_details_placeholder_named">There are no stories for the %1$s region yet — stay tuned.</string>
