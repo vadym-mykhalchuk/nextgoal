@@ -75,7 +75,7 @@
     </plurals>
     <string name="region_details_placeholder_named">There are no stories for the %1$s region yet — stay tuned.</string>
     <string name="region_details_era_label">Era</string>
-    <string name="region_details_discovery_image_content_description">Illustration of the region's discovery</string>
+    <string name="region_details_discovery_image_content_description">Illustration depicting the discovery of the region</string>
     <string name="region_kyiv">Kyiv Oblast</string>
     <string name="region_lviv">Lviv Oblast</string>
     <string name="region_odesa">Odesa Oblast</string>
