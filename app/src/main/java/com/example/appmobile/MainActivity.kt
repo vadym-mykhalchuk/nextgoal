@@ -103,14 +103,7 @@ class MainActivity : AppCompatActivity() {
         val activeGoalsCount = goals.count { !it.isCompleted() }
         binding.plannerSubtitle.text = getString(R.string.planner_active_goals, activeGoalsCount)
         goalAdapter.notifyDataSetChanged()
-        saveGoals()
     }
-
-    private fun saveGoals() {
-        val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
-        GoalStorage.saveGoals(sharedPreferences, goals)
-    }
-
     private fun reorderGoals() {
         if (goals.isEmpty()) return
 

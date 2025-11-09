@@ -136,17 +136,6 @@ class InsightsActivity : AppCompatActivity() {
         goals.clear()
         val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
         val storedGoals = GoalStorage.loadGoals(sharedPreferences)
-
-        if (storedGoals.isEmpty()) {
-            val legacyGoals = sharedPreferences.getStringSet(GoalStorage.LEGACY_GOALS_KEY, emptySet())
-            if (!legacyGoals.isNullOrEmpty()) {
-                val migratedGoals = legacyGoals.map { FinancialGoal.fromString(it) }
-                goals.addAll(migratedGoals)
-                GoalStorage.saveGoals(sharedPreferences, goals)
-                return
-            }
-        }
-
         goals.addAll(storedGoals)
     }
 
