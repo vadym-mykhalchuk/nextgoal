@@ -281,13 +281,34 @@ class GoalDetailActivity : AppCompatActivity() {
     }
 
     private fun showEditGoalDialog() {
-        val editGoalDialog = EditGoalDialogFragment(goal!!) { updatedGoal ->
-            goal = updatedGoal
-            renderGoalDetails()
-            saveGoalToPreferences()
-            Toast.makeText(this, "Ціль оновлена", Toast.LENGTH_SHORT).show()
+        val currentGoal = goal ?: return
+
+        supportFragmentManager.setFragmentResultListener(
+            EditGoalDialogFragment.REQUEST_KEY,
+            this
+        ) { _, bundle ->
+            val updatedGoal = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                bundle.getSerializable(
+                    EditGoalDialogFragment.RESULT_UPDATED_GOAL,
+                    FinancialGoal::class.java
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                bundle.getSerializable(EditGoalDialogFragment.RESULT_UPDATED_GOAL) as? FinancialGoal
+            }
+
+            if (updatedGoal != null) {
+                goal = updatedGoal
+                renderGoalDetails()
+                saveGoalToPreferences()
+                Toast.makeText(this, "Ціль оновлена", Toast.LENGTH_SHORT).show()
+            }
+
+            supportFragmentManager.clearFragmentResultListener(EditGoalDialogFragment.REQUEST_KEY)
         }
-        editGoalDialog.show(supportFragmentManager, "editGoalDialog")
+
+        EditGoalDialogFragment.newInstance(currentGoal)
+            .show(supportFragmentManager, "editGoalDialog")
     }
 
     private fun showError(message: String) {
