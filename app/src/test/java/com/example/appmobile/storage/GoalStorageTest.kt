@@ -12,9 +12,10 @@ class GoalStorageTest {
 
     @Test
     fun `deserialize returns empty list when json is invalid`() {
-        val goals = GoalStorage.deserialize("not a json array")
+        val result = runCatching { GoalStorage.deserialize("not a json array") }
 
-        assertTrue(goals.isEmpty())
+        assertTrue(result.isSuccess)
+        assertTrue(result.getOrThrow().isEmpty())
     }
 
     @Test
