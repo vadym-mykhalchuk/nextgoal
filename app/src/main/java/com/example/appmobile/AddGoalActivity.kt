@@ -58,14 +58,14 @@ class AddGoalActivity : AppCompatActivity() {
 
             // Створюємо нову ціль
             val newGoal = FinancialGoal(
-                goalTitle,
-                goalDescription,
-                currentAmount,
-                targetAmount,
-                0,
-                dailyContribution,
-                expectedDate,
-                selectedCurrency.code
+                title = goalTitle,
+                description = goalDescription,
+                savedAmount = currentAmount,
+                targetAmount = targetAmount,
+                progress = 0,
+                dailyContribution = dailyContribution,
+                expectedDate = expectedDate,
+                currencyCode = selectedCurrency.code
             )
 
             // Отримуємо SharedPreferences та додаємо нову ціль у кінець списку

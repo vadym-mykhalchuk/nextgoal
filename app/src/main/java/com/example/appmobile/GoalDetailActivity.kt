@@ -266,8 +266,8 @@ class GoalDetailActivity : AppCompatActivity() {
         val goalsList = GoalStorage.loadGoals(sharedPreferences)
 
         val indexToUpdate = previousGoalState?.let { previous ->
-            goalsList.indexOfFirst { it == previous }
-        } ?: -1
+            goalsList.indexOfFirst { it.id == previous.id }
+        } ?: goalsList.indexOfFirst { it.id == currentGoal.id }
 
         if (indexToUpdate >= 0) {
             goalsList[indexToUpdate] = currentGoal

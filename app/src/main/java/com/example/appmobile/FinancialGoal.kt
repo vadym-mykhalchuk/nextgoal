@@ -1,9 +1,11 @@
 package com.example.appmobile
 
 import java.io.Serializable
+import java.util.UUID
 
 // Оголошення класу FinancialGoal, який зберігає інформацію про ціль
 data class FinancialGoal(
+    val id: String = UUID.randomUUID().toString(),
     var title: String,              // Назва мети
     var description: String,        // Опис мети
     var savedAmount: Int,           // Поточна сума
@@ -27,27 +29,30 @@ data class FinancialGoal(
             val delimiter = if (goalString.contains("|")) "|" else ","
             val parts = goalString.split(delimiter)
             val currencyCode = parts.getOrNull(7) ?: GoalCurrency.UAH.code
+            val id = parts.getOrNull(8)?.takeIf { it.isNotBlank() } ?: UUID.randomUUID().toString()
             return if (parts.size >= 7) {
                 FinancialGoal(
-                    parts[0],
-                    parts[1],
-                    parts[2].toInt(),
-                    parts[3].toInt(),
-                    parts[4].toInt(),
-                    parts[5].toInt(),
-                    parts[6],
-                    currencyCode
+                    id = id,
+                    title = parts[0],
+                    description = parts[1],
+                    savedAmount = parts[2].toInt(),
+                    targetAmount = parts[3].toInt(),
+                    progress = parts[4].toInt(),
+                    dailyContribution = parts[5].toInt(),
+                    expectedDate = parts[6],
+                    currencyCode = currencyCode
                 )
             } else {
                 FinancialGoal(
-                    parts[0],
-                    "",
-                    parts.getOrNull(1)?.toIntOrNull() ?: 0,
-                    parts.getOrNull(2)?.toIntOrNull() ?: 0,
-                    parts.getOrNull(3)?.toIntOrNull() ?: 0,
-                    parts.getOrNull(4)?.toIntOrNull() ?: 0,
-                    parts.getOrNull(5) ?: "",
-                    currencyCode
+                    id = id,
+                    title = parts[0],
+                    description = "",
+                    savedAmount = parts.getOrNull(1)?.toIntOrNull() ?: 0,
+                    targetAmount = parts.getOrNull(2)?.toIntOrNull() ?: 0,
+                    progress = parts.getOrNull(3)?.toIntOrNull() ?: 0,
+                    dailyContribution = parts.getOrNull(4)?.toIntOrNull() ?: 0,
+                    expectedDate = parts.getOrNull(5) ?: "",
+                    currencyCode = currencyCode
                 )
             }
         }
