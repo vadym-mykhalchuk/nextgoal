@@ -262,17 +262,15 @@ class InsightsActivity : LocalizedActivity() {
             ChartRange.LAST_30_DAYS -> buildWindowSeries(rangeDays, WINDOW_SIZE_DAYS, depositsWithDate)
         }
 
-        val cumulativePoints = buildCumulativeSeries(contributionPoints)
-
         val xLabels = when (selectedChartRange) {
             ChartRange.LAST_7_DAYS -> buildDayLabels(rangeDays)
             ChartRange.LAST_30_DAYS -> buildWindowLabels(rangeDays, WINDOW_SIZE_DAYS)
         }
 
-        val cumulativeDrawable = ensureDrawable(cumulativePoints)
+        val relativeDrawable = ensureDrawable(contributionPoints)
 
         binding.savingsTrendChart.apply {
-            dataPoints = cumulativeDrawable
+            dataPoints = relativeDrawable
             xAxisLabels = xLabels
         }
         binding.chartEmptyState.visibility = View.GONE
@@ -325,14 +323,6 @@ class InsightsActivity : LocalizedActivity() {
             }
         }
         return buckets
-    }
-
-    private fun buildCumulativeSeries(values: List<Float>): List<Float> {
-        var runningTotal = 0f
-        return values.map { value ->
-            runningTotal += value
-            runningTotal
-        }
     }
 
     private fun ensureDrawable(values: List<Float>): List<Float> {
