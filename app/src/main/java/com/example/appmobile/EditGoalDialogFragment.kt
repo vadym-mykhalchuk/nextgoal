@@ -50,15 +50,16 @@ class EditGoalDialogFragment(
             val newProgress = calculateProgress(newSavedAmount, newTargetAmount)
 
             val updatedGoal = FinancialGoal(
-                binding.goalTitleInput.text.toString(),
-                binding.goalDescriptionInput.text.toString(),
-                newSavedAmount,
-                newTargetAmount,
-                newProgress,
-                binding.dailyContributionInput.text.toString().toIntOrNull() ?: 0,
-                goal.expectedDate,  // Очікувана дата не змінюється
-                goal.currencyCode,
-                goal.recentDeposits.map { it.copy() }.toMutableList()
+                id = goal.id,
+                title = binding.goalTitleInput.text.toString(),
+                description = binding.goalDescriptionInput.text.toString(),
+                savedAmount = newSavedAmount,
+                targetAmount = newTargetAmount,
+                progress = newProgress,
+                dailyContribution = binding.dailyContributionInput.text.toString().toIntOrNull() ?: 0,
+                expectedDate = goal.expectedDate,  // Очікувана дата не змінюється
+                currencyCode = goal.currencyCode,
+                recentDeposits = goal.recentDeposits.map { it.copy() }.toMutableList()
             )
 
             // Передаємо оновлену ціль назад

@@ -8,6 +8,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Locale
+import java.util.UUID
 
 object GoalStorage {
     const val GOALS_JSON_KEY = "goals_json"
@@ -29,6 +30,7 @@ object GoalStorage {
             }
 
             val jsonObject = JSONObject()
+                .put("id", goal.id)
                 .put("title", goal.title)
                 .put("description", goal.description)
                 .put("savedAmount", goal.savedAmount)
@@ -56,6 +58,7 @@ object GoalStorage {
         for (index in 0 until jsonArray.length()) {
             val jsonObject = jsonArray.optJSONObject(index) ?: continue
             val currencyCode = jsonObject.optString("currencyCode", GoalCurrency.UAH.code)
+            val id = jsonObject.optString("id").takeIf { it.isNotBlank() } ?: UUID.randomUUID().toString()
             val deposits = mutableListOf<RecentDeposit>()
             val depositsArray = jsonObject.optJSONArray("recentDeposits")
             if (depositsArray != null) {
@@ -89,6 +92,7 @@ object GoalStorage {
 
             goals.add(
                 FinancialGoal(
+                    id = id,
                     title = jsonObject.optString("title"),
                     description = jsonObject.optString("description"),
                     savedAmount = jsonObject.optInt("savedAmount"),
