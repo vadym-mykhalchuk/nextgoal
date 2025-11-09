@@ -144,4 +144,7 @@
     <string name="currency_usd_label">Долар США ($)</string>
     <string name="currency_eur_label">Євро (€)</string>
     <string name="detail_contribution_option">Щоденний внесок: %1$s %2$s</string>
+    <string name="recent_deposit_type_daily">Щоденний внесок</string>
+    <string name="recent_deposit_type_extra">Додатковий внесок</string>
+    <string name="recent_deposit_title_with_type">%1$s • %2$s</string>
 </resources>

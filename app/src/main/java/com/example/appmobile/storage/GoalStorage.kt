@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import com.example.appmobile.FinancialGoal
 import com.example.appmobile.GoalCurrency
 import com.example.appmobile.RecentDeposit
+import com.example.appmobile.RecentDepositType
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -27,6 +28,7 @@ object GoalStorage {
                         .put("date", deposit.date)
                         .put("createdAt", deposit.createdAt)
                         .put("currencyCode", deposit.currencyCode)
+                        .put("type", deposit.type.name)
                 )
             }
 
@@ -80,13 +82,22 @@ object GoalStorage {
                             fallbackCreatedAt != null -> fallbackCreatedAt
                             else -> System.currentTimeMillis()
                         }
+                        val type = depositObject.optString("type")
+                            .takeIf { it.isNotBlank() }
+                            ?.let { value ->
+                                runCatching { RecentDepositType.valueOf(value) }
+                                    .getOrNull()
+                            }
+                            ?: RecentDepositType.EXTRA
+
                         deposits.add(
                             RecentDeposit(
                                 title = depositObject.optString("title"),
                                 amount = depositObject.optInt("amount"),
                                 date = depositObject.optString("date"),
                                 createdAt = createdAt,
-                                currencyCode = depositObject.optString("currencyCode", currencyCode)
+                                currencyCode = depositObject.optString("currencyCode", currencyCode),
+                                type = type
                             )
                         )
                     }
