@@ -185,22 +185,48 @@ class GoalDetailActivity : LocalizedActivity() {
     }
 
     private fun showContributionDialog() {
-        if (goal?.isCompleted() == true) {
+        val currentGoal = goal
+        if (currentGoal?.isCompleted() == true) {
             Toast.makeText(this, getString(R.string.detail_goal_completed_message), Toast.LENGTH_SHORT).show()
             return
         }
-        val currency = goal?.currency ?: GoalCurrency.UAH
-        val defaultContribution = formatNumber(goal?.dailyContribution ?: 0)
-        val options = arrayOf(
-            getString(R.string.detail_contribution_option, defaultContribution, currency.shortLabel),
-            getString(R.string.detail_contribution_custom_option)
-        )
+        if (currentGoal == null) {
+            return
+        }
+
+        val defaultContributionAmount = currentGoal.dailyContribution
+        val hasDefaultContribution = defaultContributionAmount > 0
+        val currency = currentGoal.currency
+
+        val options = mutableListOf<String>()
+        if (hasDefaultContribution) {
+            val defaultContribution = formatNumber(defaultContributionAmount)
+            options.add(
+                getString(
+                    R.string.detail_contribution_option,
+                    defaultContribution,
+                    currency.shortLabel
+                )
+            )
+        } else {
+            options.add(getString(R.string.detail_contribution_option_unavailable))
+        }
+        options.add(getString(R.string.detail_contribution_custom_option))
+
         val builder = AlertDialog.Builder(this)
             .setTitle("Вибір внеску")
-            .setItems(options) { _, which ->
+            .setItems(options.toTypedArray()) { _, which ->
                 when (which) {
                     0 -> {
-                        addContribution(goal?.dailyContribution ?: 0)
+                        if (hasDefaultContribution) {
+                            addContribution(defaultContributionAmount)
+                        } else {
+                            Toast.makeText(
+                                this,
+                                getString(R.string.detail_contribution_invalid_amount),
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
                     }
                     1 -> {
                         showCustomContributionDialog()
@@ -231,6 +257,10 @@ class GoalDetailActivity : LocalizedActivity() {
     }
 
     private fun addContribution(amount: Int) {
+        if (amount <= 0) {
+            Toast.makeText(this, getString(R.string.detail_contribution_invalid_amount), Toast.LENGTH_SHORT).show()
+            return
+        }
         goal?.let {
             if (it.isCompleted()) {
                 Toast.makeText(this, getString(R.string.detail_goal_completed_message), Toast.LENGTH_SHORT).show()
