@@ -2,13 +2,12 @@ package com.example.appmobile
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import com.example.appmobile.databinding.ActivityMapBinding
 import com.example.appmobile.ui.RegionDetailsBottomSheetFragment
 import com.example.appmobile.ui.UkraineMapRegion
 import com.example.appmobile.ui.UkraineRegion
-class MapActivity : AppCompatActivity() {
+class MapActivity : LocalizedActivity() {
 
     private lateinit var binding: ActivityMapBinding
 

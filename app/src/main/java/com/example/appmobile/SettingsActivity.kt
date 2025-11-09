@@ -2,11 +2,10 @@ package com.example.appmobile
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import com.example.appmobile.databinding.ActivitySettingsBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-class SettingsActivity : AppCompatActivity() {
+class SettingsActivity : LocalizedActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
 

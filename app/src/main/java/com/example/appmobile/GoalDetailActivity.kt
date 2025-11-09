@@ -7,7 +7,6 @@ import android.view.View
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.appmobile.databinding.GoalDetailActivityBinding
@@ -21,7 +20,7 @@ import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-class GoalDetailActivity : AppCompatActivity() {
+class GoalDetailActivity : LocalizedActivity() {
 
     private lateinit var binding: GoalDetailActivityBinding
     private var goal: FinancialGoal? = null
