@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.appmobile.databinding.ActivityInsightsBinding
 import com.example.appmobile.storage.GoalStorage
@@ -20,7 +19,7 @@ private enum class ChartRange { LAST_7_DAYS, LAST_30_DAYS }
 private const val WINDOW_SIZE_DAYS = 5
 private const val MAX_RECENT_DEPOSITS = 5
 
-class InsightsActivity : AppCompatActivity() {
+class InsightsActivity : LocalizedActivity() {
 
     private lateinit var binding: ActivityInsightsBinding
     private val goals = mutableListOf<FinancialGoal>()

@@ -4,14 +4,13 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import com.example.appmobile.databinding.ActivityAddGoalBinding
 import com.example.appmobile.storage.GoalStorage
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.ceil
 
-class AddGoalActivity : AppCompatActivity() {
+class AddGoalActivity : LocalizedActivity() {
 
     private lateinit var binding: ActivityAddGoalBinding
     private var selectedCurrency: GoalCurrency = GoalCurrency.UAH
