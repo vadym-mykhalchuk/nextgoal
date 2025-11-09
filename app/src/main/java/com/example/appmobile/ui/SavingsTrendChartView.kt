@@ -80,6 +80,9 @@ open class SavingsTrendChartView @JvmOverloads constructor(
     private var chartEndX = 0f
     private var chartTop = 0f
     private var chartBottom = 0f
+    private var chartLeft = 0f
+    private var chartRight = 0f
+    private var yAxisLabelMaxWidth = 0f
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
@@ -124,10 +127,12 @@ open class SavingsTrendChartView @JvmOverloads constructor(
             return
         }
 
-        val hasEnoughPoints = dataPoints.size >= 2
-        var minValue = if (hasEnoughPoints) min(dataPoints.minOrNull() ?: 0f, 0f) else 0f
-        val rawMaxValue = if (hasEnoughPoints) dataPoints.maxOrNull() ?: 0f else 0f
-        var maxValue = max(rawMaxValue, 0f)
+        val chartValues = dataPoints.map { max(it, 0f) }
+        val hasData = chartValues.isNotEmpty()
+        var minValue = if (hasData) chartValues.minOrNull() ?: 0f else 0f
+        var maxValue = if (hasData) chartValues.maxOrNull() ?: 0f else 0f
+        minValue = max(minValue, 0f)
+        maxValue = max(maxValue, 0f)
         if (maxValue <= minValue) {
             maxValue = minValue + 1f
         }
@@ -135,34 +140,46 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         val padding = (maxValue - minValue) * 0.1f
         if (padding > 0f) {
             maxValue += padding
-            minValue = min(minValue - padding, 0f)
+            minValue = max(0f, minValue - padding)
         }
 
         val segments = 4
 
-        drawGrid(canvas, segments)
-        if (hasEnoughPoints) {
+        if (hasData) {
             updateYAxisLabels(minValue, maxValue, segments)
         } else {
             setInternalYAxisLabels(emptyList())
         }
+
+        val labelSpace = if (_yAxisLabels.isEmpty()) {
+            axisLabelPadding * 2f
+        } else {
+            yAxisLabelMaxWidth + axisLabelPadding * 3f
+        }
+        chartLeft = paddingLeft.toFloat() + labelSpace
+        chartRight = width - paddingRight.toFloat() - axisLabelPadding
+        if (chartRight < chartLeft) {
+            chartRight = chartLeft
+        }
+
+        drawGrid(canvas, segments)
         drawYAxisLabels(canvas, segments)
 
-        if (hasEnoughPoints) {
-            drawLine(canvas, minValue, maxValue)
+        if (hasData) {
+            drawLine(canvas, chartValues, minValue, maxValue)
         } else {
             path.reset()
             fillPath.reset()
-            chartStartX = paddingLeft.toFloat()
-            chartEndX = width - paddingRight.toFloat()
+            chartStartX = chartLeft
+            chartEndX = chartRight
         }
 
         drawXAxisLabels(canvas)
     }
 
     private fun drawGrid(canvas: Canvas, segments: Int) {
-        val left = paddingLeft.toFloat()
-        val right = width - paddingRight.toFloat()
+        val left = chartLeft
+        val right = chartRight
         val top = chartTop
         val bottom = chartBottom
 
@@ -172,28 +189,28 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         }
     }
 
-    private fun drawLine(canvas: Canvas, minValue: Float, maxValue: Float) {
-        val usableWidth = width - paddingLeft - paddingRight
+    private fun drawLine(canvas: Canvas, values: List<Float>, minValue: Float, maxValue: Float) {
+        val usableWidth = (chartRight - chartLeft).coerceAtLeast(0f)
         val usableHeight = chartBottom - chartTop
         if (usableWidth <= 0 || usableHeight <= 0) return
 
         val range = maxValue - minValue
 
         val density = resources.displayMetrics.density
-        val stepXRaw = if (dataPoints.size > 1) usableWidth.toFloat() / (dataPoints.size - 1) else 0f
-        val horizontalPadding = if (dataPoints.size > 1) {
+        val stepXRaw = if (values.size > 1) usableWidth.toFloat() / (values.size - 1) else 0f
+        val horizontalPadding = if (values.size > 1) {
             min(stepXRaw / 2f, density * 12f)
         } else {
             0f
         }
 
-        chartStartX = paddingLeft.toFloat() + horizontalPadding
-        chartEndX = width - paddingRight.toFloat() - horizontalPadding
+        chartStartX = chartLeft + horizontalPadding
+        chartEndX = chartRight - horizontalPadding
         val effectiveWidth = (chartEndX - chartStartX).coerceAtLeast(0f)
-        val stepX = if (dataPoints.size > 1) effectiveWidth / (dataPoints.size - 1) else 0f
+        val stepX = if (values.size > 1) effectiveWidth / (values.size - 1) else 0f
         val baseline = chartBottom
 
-        val points = dataPoints.mapIndexed { index, value ->
+        val points = values.mapIndexed { index, value ->
             val x = chartStartX + stepX * index
             val normalized = if (range == 0f) 0f else (value - minValue) / range
             val y = baseline - (normalized * usableHeight)
@@ -255,7 +272,7 @@ open class SavingsTrendChartView @JvmOverloads constructor(
             val label = _yAxisLabels.getOrNull(i) ?: continue
             val y = top + (bottom - top) * i / segments
             val baseline = y - (metrics.ascent + metrics.descent) / 2f
-            canvas.drawText(label, paddingLeft.toFloat() + axisLabelPadding, baseline, textPaint)
+            canvas.drawText(label, paddingLeft.toFloat() + axisLabelPadding * 0.5f, baseline, textPaint)
         }
 
         textPaint.textAlign = originalAlign
@@ -337,5 +354,6 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         if (_yAxisLabels != labels) {
             _yAxisLabels = labels
         }
+        yAxisLabelMaxWidth = labels.maxOfOrNull { textPaint.measureText(it) } ?: 0f
     }
 }
