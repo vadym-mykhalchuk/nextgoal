@@ -61,8 +61,8 @@
     <string name="nav_settings">Settings</string>
     <string name="nav_coming_soon">This section will be available soon</string>
 
-    <string name="map_title">Savings map</string>
-    <string name="map_placeholder_description">The map below shows the outlines of Poland and Ukraine based on the in-app dataset.</string>
+    <string name="map_title">Map</string>
+    <string name="map_placeholder_description">Interactive world map, tap to see more details.</string>
     <string name="map_ukraine_content_description">Outlines of Poland and Ukraine drawn on a dark background.</string>
     <string name="map_country_info_title_poland">Poland</string>
     <string name="map_country_info_description_poland">Explore savings insights and tailored guidance for Poland.</string>
