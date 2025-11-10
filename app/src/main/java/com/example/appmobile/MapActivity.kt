@@ -1,12 +1,21 @@
 package com.example.appmobile
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
+import androidx.core.view.isVisible
 import com.example.appmobile.databinding.ActivityMapBinding
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.LatLngBounds
+import com.google.android.gms.maps.model.PolygonOptions
+import org.json.JSONArray
+import org.json.JSONObject
 
 class MapActivity : LocalizedActivity() {
 
     private lateinit var binding: ActivityMapBinding
+    private val hasMapsApiKey = BuildConfig.HAS_GOOGLE_MAPS_KEY
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
