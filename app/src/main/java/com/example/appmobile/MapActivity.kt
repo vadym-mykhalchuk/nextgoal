@@ -22,7 +22,7 @@ class MapActivity : LocalizedActivity() {
 
         binding.countryMap.loadCountryFromGeoJson(
             R.raw.countries,
-            featureIds = setOf("POL", "UKR")
+            featureIds = setOf("POL", "UKR", "BGR", "PRT")
         )
         binding.countryMap.setOnFeatureClickListener { feature ->
             if (feature == null) {
@@ -83,6 +83,16 @@ class MapActivity : LocalizedActivity() {
             "UKR" -> CountryInfo(
                 title = getString(R.string.map_country_info_title_ukraine),
                 description = getString(R.string.map_country_info_description_ukraine)
+            )
+
+            "BGR" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_bulgaria),
+                description = getString(R.string.map_country_info_description_bulgaria)
+            )
+
+            "PRT" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_portugal),
+                description = getString(R.string.map_country_info_description_portugal)
             )
 
             else -> CountryInfo(
