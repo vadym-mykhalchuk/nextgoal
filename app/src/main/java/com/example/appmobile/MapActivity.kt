@@ -20,7 +20,10 @@ class MapActivity : LocalizedActivity() {
         binding = ActivityMapBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.countryMap.loadCountryFromGeoJson(R.raw.countries, featureId = "POL")
+        binding.countryMap.loadCountryFromGeoJson(
+            R.raw.countries,
+            featureIds = setOf("POL", "UKR")
+        )
         binding.countryMap.setOnFeatureClickListener { feature ->
             if (feature == null) {
                 hideCountryInfo()
