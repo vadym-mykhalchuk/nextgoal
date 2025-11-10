@@ -64,8 +64,8 @@
     <string name="nav_coming_soon">Розділ незабаром доступний</string>
 
     <string name="map_title">Мапа заощаджень</string>
-    <string name="map_placeholder_description">На карті нижче відображено контур України за координатами, що використані в застосунку.</string>
-    <string name="map_ukraine_content_description">Контур України, накреслений на темному тлі.</string>
+    <string name="map_placeholder_description">На карті нижче відображено контури Польщі та України за координатами, що використані в застосунку.</string>
+    <string name="map_ukraine_content_description">Контури Польщі та України, накреслені на темному тлі.</string>
     <string name="map_country_info_title_poland">Польща</string>
     <string name="map_country_info_description_poland">Переглядайте дані заощаджень та отримуйте підказки, адаптовані для Польщі.</string>
     <string name="map_country_info_title_ukraine">Україна</string>

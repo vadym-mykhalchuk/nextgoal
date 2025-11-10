@@ -14,6 +14,7 @@ import android.view.View
 import androidx.annotation.RawRes
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.Locale
 import kotlin.math.ceil
 import kotlin.math.min
 
@@ -69,13 +70,26 @@ class CountryMapView @JvmOverloads constructor(
         isClickable = true
     }
 
-    fun loadCountryFromGeoJson(@RawRes resId: Int, featureId: String? = null) {
+    fun loadCountryFromGeoJson(
+        @RawRes resId: Int,
+        featureId: String? = null,
+        featureIds: Set<String>? = null
+    ) {
         val geoJsonText = resources.openRawResource(resId)
             .bufferedReader()
             .use { it.readText() }
 
         val featureCollection = JSONObject(geoJsonText)
-        geoFeatures = extractFeatures(featureCollection, featureId)
+        val normalizedIds = when {
+            featureIds != null -> featureIds
+            !featureId.isNullOrBlank() -> setOf(featureId)
+            else -> null
+        }?.mapNotNull { id ->
+            val trimmed = id.trim()
+            trimmed.takeIf { it.isNotEmpty() }?.uppercase(Locale.ROOT)
+        }?.toSet()
+
+        geoFeatures = extractFeatures(featureCollection, normalizedIds)
 
         updateBounds()
         buildPaths(width, height)
@@ -130,13 +144,13 @@ class CountryMapView @JvmOverloads constructor(
         return true
     }
 
-    private fun extractFeatures(collection: JSONObject, featureId: String?): List<GeoFeature> {
+    private fun extractFeatures(collection: JSONObject, featureIds: Set<String>?): List<GeoFeature> {
         val features = collection.optJSONArray("features") ?: return emptyList()
         val geoFeatures = mutableListOf<GeoFeature>()
 
         for (i in 0 until features.length()) {
             val feature = features.optJSONObject(i) ?: continue
-            if (!featureMatches(feature, featureId)) continue
+            if (!featureMatches(feature, featureIds)) continue
 
             val geometry = feature.optJSONObject("geometry") ?: continue
             val polygons = mutableListOf<GeoPolygon>()
@@ -163,17 +177,28 @@ class CountryMapView @JvmOverloads constructor(
                 polygons = polygons
             )
 
-            if (featureId != null) break
+            if (featureIds != null && featureIds.size == geoFeatures.size) break
         }
 
         return geoFeatures
     }
 
-    private fun featureMatches(feature: JSONObject, featureId: String?): Boolean {
-        if (featureId == null) return true
-        val idMatches = feature.optString("id") == featureId
-        val nameMatches = feature.optJSONObject("properties")?.optString("name") == featureId
-        return idMatches || nameMatches
+    private fun featureMatches(feature: JSONObject, featureIds: Set<String>?): Boolean {
+        if (featureIds.isNullOrEmpty()) return true
+
+        val id = feature.optString("id")
+            .takeIf { it.isNotBlank() }
+            ?.uppercase(Locale.ROOT)
+        if (id != null && featureIds.contains(id)) {
+            return true
+        }
+
+        val name = feature.optJSONObject("properties")
+            ?.optString("name")
+            ?.takeIf { it.isNotBlank() }
+            ?.uppercase(Locale.ROOT)
+
+        return name != null && featureIds.contains(name)
     }
 
     private fun parseRings(ringsArray: JSONArray?): List<List<GeoPoint>> {
