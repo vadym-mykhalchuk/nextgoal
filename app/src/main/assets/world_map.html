@@ -15,6 +15,7 @@
         #map {
             width: 100%;
             height: 100%;
+            background: radial-gradient(125% 100% at 50% 0%, rgba(91, 127, 255, 0.12) 0%, rgba(24, 29, 44, 0.0) 65%);
         }
 
         .echart-tooltip {
@@ -52,7 +53,7 @@
     }
 
     const option = {
-        backgroundColor: 'rgba(0,0,0,0)',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
         tooltip: {
             trigger: 'item',
             borderWidth: 0,
@@ -61,11 +62,6 @@
             formatter: function (params) {
                 return params.name || '';
             }
-        },
-        visualMap: {
-            show: false,
-            min: 0,
-            max: 1
         },
         series: [
             {
@@ -77,13 +73,19 @@
                 bottom: 40,
                 scaleLimit: { min: 0.9, max: 30 },
                 itemStyle: {
-                    areaColor: '#38404F',
-                    borderColor: '#1F2533',
-                    borderWidth: 0.7
+                    areaColor: '#253249',
+                    borderColor: 'rgba(182, 198, 255, 0.45)',
+                    borderWidth: 1.15,
+                    shadowBlur: 8,
+                    shadowColor: 'rgba(5, 12, 30, 0.55)',
+                    shadowOffsetX: 0,
+                    shadowOffsetY: 2
                 },
                 emphasis: {
                     itemStyle: {
-                        areaColor: '#5B7FFF'
+                        areaColor: '#5B7FFF',
+                        borderColor: '#C5D6FF',
+                        borderWidth: 1.25
                     },
                     label: {
                         show: false
@@ -94,6 +96,7 @@
     };
 
     chart.setOption(option);
+    chart.resize();
 
     let highlightedCountry = null;
 
@@ -138,7 +141,19 @@
         chart.resize();
     });
 
-    applyInitialSelection();
+    let initialised = false;
+    chart.on('finished', function () {
+        if (!initialised) {
+            initialised = true;
+            applyInitialSelection();
+        }
+    });
+    setTimeout(function () {
+        if (!initialised) {
+            initialised = true;
+            applyInitialSelection();
+        }
+    }, 250);
 </script>
 </body>
 </html>
