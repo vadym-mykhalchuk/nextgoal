@@ -47,6 +47,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.play.services.fitness)
+    implementation(libs.play.services.maps)
     implementation(libs.androidx.recyclerview)
 
     testImplementation(libs.junit) // Тестування
