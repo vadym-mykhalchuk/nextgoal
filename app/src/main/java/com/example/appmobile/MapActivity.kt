@@ -22,7 +22,7 @@ class MapActivity : LocalizedActivity() {
         binding = ActivityMapBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.countryMap.loadCountryFromGeoJson(R.raw.countries, featureId = "UKR")
+        binding.countryMap.loadCountryFromGeoJson(R.raw.countries, featureId = "POL")
         binding.countryMap.setOnFeatureClickListener { feature ->
             if (feature == null) {
                 hideCountryInfo()
@@ -74,6 +74,11 @@ class MapActivity : LocalizedActivity() {
 
     private fun showCountryInfo(feature: CountryMapView.Feature) {
         val info = when (feature.id) {
+            "POL" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_poland),
+                description = getString(R.string.map_country_info_description_poland)
+            )
+
             "UKR" -> CountryInfo(
                 title = getString(R.string.map_country_info_title_ukraine),
                 description = getString(R.string.map_country_info_description_ukraine)
