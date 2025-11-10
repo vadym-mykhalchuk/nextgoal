@@ -70,6 +70,8 @@
     <string name="map_country_info_description_ukraine">Functionality for this country will be added in future updates.</string>
     <string name="map_country_info_title_bulgaria">Bulgaria</string>
     <string name="map_country_info_description_bulgaria">Discover personalized savings insights tailored for Bulgaria.</string>
+    <string name="map_country_info_title_portugal">Portugal</string>
+    <string name="map_country_info_description_portugal">Explore financial guidance and tools tailored for Portugal.</string>
     <string name="map_country_info_description_generic">Functionality for this country will be added in future updates.</string>
     <string name="map_country_info_unknown_title">Country</string>
     <string name="map_country_info_action_acknowledge">Got it</string>
