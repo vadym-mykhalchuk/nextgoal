@@ -63,7 +63,7 @@
         android:layout_marginTop="@dimen/spacing_xl"
         android:layout_marginBottom="@dimen/spacing_xl"
         android:clipToOutline="true"
-        app:cardBackgroundColor="@color/bg_medium"
+        app:cardBackgroundColor="@color/bg_surface"
         app:cardCornerRadius="20dp"
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
         app:layout_constraintEnd_toEndOf="parent"
