@@ -13,6 +13,7 @@ import org.json.JSONObject
 class MapActivity : LocalizedActivity() {
 
     private lateinit var binding: ActivityMapBinding
+    private var suppressNextToast = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -91,7 +92,11 @@ class MapActivity : LocalizedActivity() {
     private fun onCountrySelected(countryName: String) {
         val formattedName = countryName.trim().ifEmpty { return }
         binding.mapSelectedCountry.text = getString(R.string.map_selected_country, formattedName)
-        Toast.makeText(this, getString(R.string.map_country_selected_toast, formattedName), Toast.LENGTH_SHORT).show()
+        if (suppressNextToast) {
+            suppressNextToast = false
+        } else {
+            Toast.makeText(this, getString(R.string.map_country_selected_toast, formattedName), Toast.LENGTH_SHORT).show()
+        }
 
         val quotedCountry = JSONObject.quote(formattedName)
         binding.worldMapView.post {
