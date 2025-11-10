@@ -63,6 +63,8 @@
 
     <string name="map_title">Savings map</string>
     <string name="map_placeholder_description">The interactive map is currently unavailable</string>
+    <string name="map_country_info_title_poland">Poland</string>
+    <string name="map_country_info_description_poland">Explore savings insights and tailored guidance for Poland.</string>
 
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Manage your profile and preferences</string>
