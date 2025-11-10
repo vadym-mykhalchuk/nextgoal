@@ -62,11 +62,7 @@
     <string name="nav_coming_soon">This section will be available soon</string>
 
     <string name="map_title">Savings map</string>
-    <string name="map_placeholder_description">Explore the world map and tap on countries to learn more</string>
-    <string name="map_interaction_hint">Tap on a country on the map to see its name</string>
-    <string name="map_selected_country_placeholder">No country selected yet</string>
-    <string name="map_selected_country">Selected country: %1$s</string>
-    <string name="map_country_selected_toast">You selected: %1$s</string>
+    <string name="map_placeholder_description">The interactive map is currently unavailable</string>
 
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Manage your profile and preferences</string>

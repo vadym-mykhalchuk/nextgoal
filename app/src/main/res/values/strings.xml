@@ -64,11 +64,7 @@
     <string name="nav_coming_soon">Розділ незабаром доступний</string>
 
     <string name="map_title">Мапа заощаджень</string>
-    <string name="map_placeholder_description">Досліджуйте карту світу та натискайте на країни, щоб отримати інформацію</string>
-    <string name="map_interaction_hint">Натисніть на країну на карті, щоб побачити її назву</string>
-    <string name="map_selected_country_placeholder">Країна ще не вибрана</string>
-    <string name="map_selected_country">Вибрана країна: %1$s</string>
-    <string name="map_country_selected_toast">Ви обрали: %1$s</string>
+    <string name="map_placeholder_description">Інтерактивна карта наразі недоступна</string>
 
     <string name="settings_title">Налаштування</string>
     <string name="settings_subtitle">Керуйте вашим профілем та параметрами</string>
