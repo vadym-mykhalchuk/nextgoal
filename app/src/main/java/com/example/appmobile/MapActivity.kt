@@ -5,17 +5,17 @@ import android.graphics.Color
 import android.os.Bundle
 import androidx.core.view.isVisible
 import com.example.appmobile.databinding.ActivityMapBinding
-import com.google.android.gms.maps.CameraUpdateFactory
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.LatLngBounds
-import com.google.android.gms.maps.model.PolygonOptions
-import org.json.JSONArray
-import org.json.JSONObject
+import com.example.appmobile.ui.CountryMapView
 
 class MapActivity : LocalizedActivity() {
 
     private lateinit var binding: ActivityMapBinding
     private val hasMapsApiKey = BuildConfig.HAS_GOOGLE_MAPS_KEY
+
+    private data class CountryInfo(
+        val title: String,
+        val description: String
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -23,6 +23,16 @@ class MapActivity : LocalizedActivity() {
         setContentView(binding.root)
 
         binding.countryMap.loadCountryFromGeoJson(R.raw.countries, featureId = "UKR")
+        binding.countryMap.setOnFeatureClickListener { feature ->
+            if (feature == null) {
+                hideCountryInfo()
+            } else {
+                showCountryInfo(feature)
+            }
+        }
+
+        binding.countryInfoClose.setOnClickListener { hideCountryInfo() }
+        binding.countryInfoAction.setOnClickListener { hideCountryInfo() }
 
         setupBottomNavigation()
     }
@@ -30,6 +40,7 @@ class MapActivity : LocalizedActivity() {
     override fun onResume() {
         super.onResume()
         binding.bottomNavigation.selectedItemId = R.id.nav_map
+        hideCountryInfo()
     }
 
     private fun setupBottomNavigation() {
@@ -59,5 +70,27 @@ class MapActivity : LocalizedActivity() {
                 else -> false
             }
         }
+    }
+
+    private fun showCountryInfo(feature: CountryMapView.Feature) {
+        val info = when (feature.id) {
+            "UKR" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_ukraine),
+                description = getString(R.string.map_country_info_description_ukraine)
+            )
+
+            else -> CountryInfo(
+                title = feature.name ?: getString(R.string.map_country_info_unknown_title),
+                description = getString(R.string.map_country_info_description_generic)
+            )
+        }
+
+        binding.countryInfoTitle.text = info.title
+        binding.countryInfoDescription.text = info.description
+        binding.countryInfoCard.isVisible = true
+    }
+
+    private fun hideCountryInfo() {
+        binding.countryInfoCard.isVisible = false
     }
 }

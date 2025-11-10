@@ -5,11 +5,16 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RectF
+import android.graphics.Region
 import android.util.AttributeSet
+import android.view.MotionEvent
+import android.view.SoundEffectConstants
 import android.view.View
 import androidx.annotation.RawRes
 import org.json.JSONArray
 import org.json.JSONObject
+import kotlin.math.ceil
 import kotlin.math.min
 
 class CountryMapView @JvmOverloads constructor(
@@ -18,8 +23,26 @@ class CountryMapView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
+    data class Feature(
+        val id: String?,
+        val name: String?,
+        val properties: Map<String, String>
+    )
+
     private data class GeoPoint(val lon: Double, val lat: Double)
     private data class GeoPolygon(val rings: List<List<GeoPoint>>)
+    private data class GeoFeature(
+        val id: String?,
+        val name: String?,
+        val properties: Map<String, String>,
+        val polygons: List<GeoPolygon>
+    )
+
+    private data class ProjectedFeature(
+        val feature: Feature,
+        val paths: List<Path>,
+        val regions: List<Region>
+    )
 
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
@@ -32,13 +55,19 @@ class CountryMapView @JvmOverloads constructor(
         strokeWidth = 2f * resources.displayMetrics.density
     }
 
-    private var polygons: List<GeoPolygon> = emptyList()
-    private var projectedPaths: List<Path> = emptyList()
+    private var geoFeatures: List<GeoFeature> = emptyList()
+    private var projectedFeatures: List<ProjectedFeature> = emptyList()
 
     private var minLon: Double = 0.0
     private var maxLon: Double = 0.0
     private var minLat: Double = 0.0
     private var maxLat: Double = 0.0
+
+    private var featureClickListener: ((Feature?) -> Unit)? = null
+
+    init {
+        isClickable = true
+    }
 
     fun loadCountryFromGeoJson(@RawRes resId: Int, featureId: String? = null) {
         val geoJsonText = resources.openRawResource(resId)
@@ -46,7 +75,7 @@ class CountryMapView @JvmOverloads constructor(
             .use { it.readText() }
 
         val featureCollection = JSONObject(geoJsonText)
-        polygons = extractPolygons(featureCollection, featureId)
+        geoFeatures = extractFeatures(featureCollection, featureId)
 
         updateBounds()
         buildPaths(width, height)
@@ -59,23 +88,58 @@ class CountryMapView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        if (projectedPaths.isEmpty()) return
+        if (projectedFeatures.isEmpty()) return
 
-        projectedPaths.forEach { path ->
-            canvas.drawPath(path, fillPaint)
-            canvas.drawPath(path, strokePaint)
+        projectedFeatures.forEach { feature ->
+            feature.paths.forEach { path ->
+                canvas.drawPath(path, fillPaint)
+                canvas.drawPath(path, strokePaint)
+            }
         }
     }
 
-    private fun extractPolygons(collection: JSONObject, featureId: String?): List<GeoPolygon> {
+    fun setOnFeatureClickListener(listener: ((Feature?) -> Unit)?) {
+        featureClickListener = listener
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (projectedFeatures.isEmpty()) {
+            return super.onTouchEvent(event)
+        }
+
+        return when (event.action) {
+            MotionEvent.ACTION_DOWN -> true
+            MotionEvent.ACTION_UP -> {
+                val tappedFeature = findFeatureAt(event.x.toInt(), event.y.toInt())
+                if (tappedFeature != null) {
+                    playSoundEffect(SoundEffectConstants.CLICK)
+                    featureClickListener?.invoke(tappedFeature)
+                    performClick()
+                } else {
+                    featureClickListener?.invoke(null)
+                }
+                true
+            }
+
+            else -> super.onTouchEvent(event)
+        }
+    }
+
+    override fun performClick(): Boolean {
+        super.performClick()
+        return true
+    }
+
+    private fun extractFeatures(collection: JSONObject, featureId: String?): List<GeoFeature> {
         val features = collection.optJSONArray("features") ?: return emptyList()
-        val polygons = mutableListOf<GeoPolygon>()
+        val geoFeatures = mutableListOf<GeoFeature>()
 
         for (i in 0 until features.length()) {
             val feature = features.optJSONObject(i) ?: continue
             if (!featureMatches(feature, featureId)) continue
 
             val geometry = feature.optJSONObject("geometry") ?: continue
+            val polygons = mutableListOf<GeoPolygon>()
             when (geometry.optString("type")) {
                 "Polygon" -> polygons += GeoPolygon(parseRings(geometry.optJSONArray("coordinates")))
                 "MultiPolygon" -> {
@@ -86,12 +150,23 @@ class CountryMapView @JvmOverloads constructor(
                 }
             }
 
-            if (featureId != null && polygons.isNotEmpty()) {
-                break
-            }
+            if (polygons.isEmpty()) continue
+
+            val propertiesObject = feature.optJSONObject("properties")
+            val properties = parseProperties(propertiesObject)
+            val name = properties["name"] ?: feature.optString("id").takeIf { it.isNotBlank() }
+
+            geoFeatures += GeoFeature(
+                id = feature.optString("id").takeIf { it.isNotBlank() },
+                name = name,
+                properties = properties,
+                polygons = polygons
+            )
+
+            if (featureId != null) break
         }
 
-        return polygons
+        return geoFeatures
     }
 
     private fun featureMatches(feature: JSONObject, featureId: String?): Boolean {
@@ -126,12 +201,12 @@ class CountryMapView @JvmOverloads constructor(
     }
 
     private fun updateBounds() {
-        if (polygons.isEmpty()) {
+        if (geoFeatures.isEmpty()) {
             minLon = 0.0
             maxLon = 0.0
             minLat = 0.0
             maxLat = 0.0
-            projectedPaths = emptyList()
+            projectedFeatures = emptyList()
             return
         }
 
@@ -140,13 +215,15 @@ class CountryMapView @JvmOverloads constructor(
         var minLatValue = Double.POSITIVE_INFINITY
         var maxLatValue = Double.NEGATIVE_INFINITY
 
-        polygons.forEach { polygon ->
-            polygon.rings.forEach { ring ->
-                ring.forEach { point ->
-                    if (point.lon < minLonValue) minLonValue = point.lon
-                    if (point.lon > maxLonValue) maxLonValue = point.lon
-                    if (point.lat < minLatValue) minLatValue = point.lat
-                    if (point.lat > maxLatValue) maxLatValue = point.lat
+        geoFeatures.forEach { feature ->
+            feature.polygons.forEach { polygon ->
+                polygon.rings.forEach { ring ->
+                    ring.forEach { point ->
+                        if (point.lon < minLonValue) minLonValue = point.lon
+                        if (point.lon > maxLonValue) maxLonValue = point.lon
+                        if (point.lat < minLatValue) minLatValue = point.lat
+                        if (point.lat > maxLatValue) maxLatValue = point.lat
+                    }
                 }
             }
         }
@@ -158,8 +235,8 @@ class CountryMapView @JvmOverloads constructor(
     }
 
     private fun buildPaths(width: Int, height: Int) {
-        if (width <= 0 || height <= 0 || polygons.isEmpty()) {
-            projectedPaths = emptyList()
+        if (width <= 0 || height <= 0 || geoFeatures.isEmpty()) {
+            projectedFeatures = emptyList()
             invalidate()
             return
         }
@@ -177,26 +254,89 @@ class CountryMapView @JvmOverloads constructor(
 
         val maxLatValue = maxLat
 
-        val paths = mutableListOf<Path>()
-        polygons.forEach { polygon ->
-            polygon.rings.forEach { ring ->
-                if (ring.isEmpty()) return@forEach
-                val path = Path()
-                ring.forEachIndexed { index, point ->
-                    val x = offsetX + ((point.lon - minLon) * scale).toFloat()
-                    val y = offsetY + ((maxLatValue - point.lat) * scale).toFloat()
-                    if (index == 0) {
-                        path.moveTo(x, y)
-                    } else {
-                        path.lineTo(x, y)
-                    }
+        val projected = mutableListOf<ProjectedFeature>()
+
+        geoFeatures.forEach { geoFeature ->
+            val paths = mutableListOf<Path>()
+            val regions = mutableListOf<Region>()
+
+            geoFeature.polygons.forEach { polygon ->
+                if (polygon.rings.isEmpty()) return@forEach
+
+                val path = Path().apply {
+                    fillType = Path.FillType.EVEN_ODD
                 }
-                path.close()
-                paths += path
+
+                polygon.rings.forEach { ring ->
+                    if (ring.isEmpty()) return@forEach
+                    ring.forEachIndexed { index, point ->
+                        val x = offsetX + ((point.lon - minLon) * scale).toFloat()
+                        val y = offsetY + ((maxLatValue - point.lat) * scale).toFloat()
+                        if (index == 0) {
+                            path.moveTo(x, y)
+                        } else {
+                            path.lineTo(x, y)
+                        }
+                    }
+                    path.close()
+                }
+
+                val bounds = RectF()
+                path.computeBounds(bounds, true)
+                if (!bounds.isEmpty) {
+                    val region = Region().apply {
+                        val clip = Region(
+                            bounds.left.toInt(),
+                            bounds.top.toInt(),
+                            ceil(bounds.right).toInt(),
+                            ceil(bounds.bottom).toInt()
+                        )
+                        setPath(path, clip)
+                    }
+                    paths += path
+                    regions += region
+                }
+            }
+
+            if (paths.isNotEmpty()) {
+                projected += ProjectedFeature(
+                    feature = Feature(
+                        id = geoFeature.id,
+                        name = geoFeature.name,
+                        properties = geoFeature.properties
+                    ),
+                    paths = paths,
+                    regions = regions
+                )
             }
         }
 
-        projectedPaths = paths
+        projectedFeatures = projected
         invalidate()
+    }
+
+    private fun parseProperties(properties: JSONObject?): Map<String, String> {
+        if (properties == null) return emptyMap()
+        val map = mutableMapOf<String, String>()
+        val keys = properties.keys()
+        while (keys.hasNext()) {
+            val key = keys.next()
+            val value = properties.optString(key)
+            if (value.isNotEmpty()) {
+                map[key] = value
+            }
+        }
+        return map
+    }
+
+    private fun findFeatureAt(x: Int, y: Int): Feature? {
+        projectedFeatures.forEach { projectedFeature ->
+            projectedFeature.regions.forEach { region ->
+                if (region.contains(x, y)) {
+                    return projectedFeature.feature
+                }
+            }
+        }
+        return null
     }
 }

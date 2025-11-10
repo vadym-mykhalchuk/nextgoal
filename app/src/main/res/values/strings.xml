@@ -66,6 +66,11 @@
     <string name="map_title">Мапа заощаджень</string>
     <string name="map_placeholder_description">На карті нижче відображено контур України за координатами, що використані в застосунку.</string>
     <string name="map_ukraine_content_description">Контур України, накреслений на темному тлі.</string>
+    <string name="map_country_info_title_ukraine">Україна</string>
+    <string name="map_country_info_description_ukraine">Функціонал для цієї країни буде додано у майбутніх оновленнях.</string>
+    <string name="map_country_info_description_generic">Функціонал для цієї країни буде додано у майбутніх оновленнях.</string>
+    <string name="map_country_info_unknown_title">Країна</string>
+    <string name="map_country_info_action_acknowledge">Зрозуміло</string>
 
     <!-- Placeholder kept to satisfy legacy manifest reference while maps SDK is removed -->
     <string name="google_maps_key" translatable="false">DEPRECATED</string>
