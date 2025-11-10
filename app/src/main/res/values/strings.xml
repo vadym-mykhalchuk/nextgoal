@@ -58,9 +58,15 @@
     <string name="edit_goal_save">Оновити ціль</string>
 
     <string name="nav_planner">Планувальник</string>
+    <string name="nav_map">Карта</string>
     <string name="nav_insights">Аналітика</string>
     <string name="nav_settings">Налаштування</string>
     <string name="nav_coming_soon">Розділ незабаром доступний</string>
+
+    <string name="map_title">Мапа заощаджень</string>
+    <string name="map_placeholder_description">Слідкуйте за глобальним прогресом ваших фінансових цілей</string>
+    <string name="map_placeholder_title">Інтерактивна карта незабаром</string>
+    <string name="map_placeholder_body">Ми працюємо над тим, щоб ви могли досліджувати ваші цілі на карті світу. Залишайтесь з нами!</string>
 
     <string name="settings_title">Налаштування</string>
     <string name="settings_subtitle">Керуйте вашим профілем та параметрами</string>
