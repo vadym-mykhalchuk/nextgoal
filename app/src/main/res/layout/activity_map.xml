@@ -34,16 +34,35 @@
             android:text="@string/map_placeholder_description"
             android:textAppearance="@style/TextAppearance.App.BodySecondary"
             android:lineSpacingExtra="2dp" />
+
+        <TextView
+            android:id="@+id/mapInteractionHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:text="@string/map_interaction_hint"
+            android:textAppearance="@style/TextAppearance.App.Caption"
+            android:textColor="@color/text_secondary" />
+
+        <TextView
+            android:id="@+id/mapSelectedCountry"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:text="@string/map_selected_country_placeholder"
+            android:textAppearance="@style/TextAppearance.App.Body"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/mapPlaceholder"
+        android:id="@+id/mapContainer"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="@dimen/spacing_lg"
         android:layout_marginEnd="@dimen/spacing_lg"
         android:layout_marginTop="@dimen/spacing_xl"
         android:layout_marginBottom="@dimen/spacing_xl"
+        android:clipToOutline="true"
         app:cardBackgroundColor="@color/bg_medium"
         app:cardCornerRadius="20dp"
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
@@ -51,34 +70,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/contentContainer">
 
-        <LinearLayout
+        <WebView
+            android:id="@+id/worldMapView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="@dimen/spacing_xl">
-
-            <TextView
-                android:id="@+id/mapPlaceholderTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="@string/map_placeholder_title"
-                android:textAlignment="center"
-                android:textAppearance="@style/TextAppearance.App.Body"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/mapPlaceholderBody"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_sm"
-                android:gravity="center"
-                android:text="@string/map_placeholder_body"
-                android:textAlignment="center"
-                android:textAppearance="@style/TextAppearance.App.BodySecondary"
-                android:lineSpacingExtra="2dp" />
-        </LinearLayout>
+            android:background="@android:color/transparent"
+            android:overScrollMode="never" />
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
