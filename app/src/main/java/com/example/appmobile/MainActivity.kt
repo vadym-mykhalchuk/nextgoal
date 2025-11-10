@@ -59,11 +59,6 @@ class MainActivity : LocalizedActivity() {
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_planner -> true
-                R.id.nav_map -> {
-                    startActivity(Intent(this, MapActivity::class.java))
-                    overridePendingTransition(0, 0)
-                    true
-                }
                 R.id.nav_insights -> {
                     startActivity(Intent(this, InsightsActivity::class.java))
                     overridePendingTransition(0, 0)
