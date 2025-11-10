@@ -64,8 +64,8 @@
     <string name="nav_coming_soon">Розділ незабаром доступний</string>
 
     <string name="map_title">Мапа заощаджень</string>
-    <string name="map_placeholder_description">Інтерактивна карта наразі недоступна</string>
-    <string name="map_api_key_missing">Щоб переглянути карту, додайте Google Maps API ключ у файл local.properties (MAPS_API_KEY=...) та перезапустіть застосунок.</string>
+    <string name="map_placeholder_description">На карті нижче відображено контур України за координатами, що використані в застосунку.</string>
+    <string name="map_ukraine_content_description">Контур України, накреслений на темному тлі.</string>
 
     <string name="settings_title">Налаштування</string>
     <string name="settings_subtitle">Керуйте вашим профілем та параметрами</string>

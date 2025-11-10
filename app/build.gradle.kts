@@ -25,9 +25,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        val resolvedMapsKey = localProperties.getProperty("MAPS_API_KEY")?.takeIf { it.isNotBlank() }
-        resValue("string", "google_maps_key", resolvedMapsKey ?: "YOUR_API_KEY_HERE")
-        buildConfigField("boolean", "HAS_GOOGLE_MAPS_KEY", (resolvedMapsKey != null).toString())
     }
 
     buildTypes {
