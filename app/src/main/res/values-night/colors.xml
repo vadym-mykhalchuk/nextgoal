@@ -26,9 +26,6 @@
     <color name="card_stroke">#1A808080</color>
     <color name="chip_surface">#0FFFFFFF</color>
     <color name="progress_track">#0FFFFFFF</color>
-    <color name="map_region_default">#191919</color>
-    <color name="map_region_selected">#FFD166</color>
-    <color name="map_region_stroke">#33FFFFFF</color>
 
     <color name="progress_badge_background">#19FFD600</color>
     <color name="overlay_white">#0FFFFFFF</color>
