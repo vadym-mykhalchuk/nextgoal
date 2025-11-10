@@ -3,6 +3,7 @@ package com.example.appmobile
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import androidx.core.view.isVisible
 import com.example.appmobile.databinding.ActivityMapBinding
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.model.LatLng
@@ -14,52 +15,72 @@ import org.json.JSONObject
 class MapActivity : LocalizedActivity() {
 
     private lateinit var binding: ActivityMapBinding
+    private val hasMapsApiKey = BuildConfig.HAS_GOOGLE_MAPS_KEY
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMapBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.mapView.onCreate(savedInstanceState)
-        loadGeoJsonPolygons()
+        if (hasMapsApiKey) {
+            binding.mapView.onCreate(savedInstanceState)
+            loadGeoJsonPolygons()
+        } else {
+            binding.mapView.isVisible = false
+            binding.mapSubtitle.setText(R.string.map_api_key_missing)
+        }
 
         setupBottomNavigation()
     }
 
     override fun onResume() {
         super.onResume()
-        binding.mapView.onResume()
+        if (hasMapsApiKey) {
+            binding.mapView.onResume()
+        }
         binding.bottomNavigation.selectedItemId = R.id.nav_map
     }
 
     override fun onStart() {
         super.onStart()
-        binding.mapView.onStart()
+        if (hasMapsApiKey) {
+            binding.mapView.onStart()
+        }
     }
 
     override fun onPause() {
-        binding.mapView.onPause()
+        if (hasMapsApiKey) {
+            binding.mapView.onPause()
+        }
         super.onPause()
     }
 
     override fun onStop() {
-        binding.mapView.onStop()
+        if (hasMapsApiKey) {
+            binding.mapView.onStop()
+        }
         super.onStop()
     }
 
     override fun onDestroy() {
-        binding.mapView.onDestroy()
+        if (hasMapsApiKey) {
+            binding.mapView.onDestroy()
+        }
         super.onDestroy()
     }
 
     override fun onLowMemory() {
         super.onLowMemory()
-        binding.mapView.onLowMemory()
+        if (hasMapsApiKey) {
+            binding.mapView.onLowMemory()
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        binding.mapView.onSaveInstanceState(outState)
+        if (hasMapsApiKey) {
+            binding.mapView.onSaveInstanceState(outState)
+        }
     }
 
     private fun setupBottomNavigation() {

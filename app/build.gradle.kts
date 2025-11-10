@@ -1,3 +1,12 @@
+import java.util.Properties
+
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -15,6 +24,10 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val resolvedMapsKey = localProperties.getProperty("MAPS_API_KEY")?.takeIf { it.isNotBlank() }
+        resValue("string", "google_maps_key", resolvedMapsKey ?: "YOUR_API_KEY_HERE")
+        buildConfigField("boolean", "HAS_GOOGLE_MAPS_KEY", (resolvedMapsKey != null).toString())
     }
 
     buildTypes {
@@ -38,6 +51,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
