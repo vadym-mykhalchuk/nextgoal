@@ -101,7 +101,7 @@ class AddGoalActivity : LocalizedActivity() {
     }
 
     private fun String.parseAmount(): Int? {
-        val sanitized = trim().replace("[\\s,_'\u00A0.]".toRegex(), "")
+        val sanitized = trim().replace("[\\s,._'\u00A0\u202F\u2009\u200A\u2007\u2060\uFEFF]".toRegex(), "")
         if (sanitized.isEmpty()) {
             return null
         }
