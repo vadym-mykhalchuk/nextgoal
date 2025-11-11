@@ -183,8 +183,8 @@ class MapActivity : LocalizedActivity() {
             )
 
             "GBR" -> CountryInfo(
-                title = getString(R.string.map_country_info_title_united_kingdom),
-                description = getString(R.string.map_country_info_description_united_kingdom)
+                title = getString(R.string.map_country_info_title_united_kingdom_localized),
+                description = getString(R.string.map_country_info_description_united_kingdom_localized)
             )
 
             "POL" -> CountryInfo(

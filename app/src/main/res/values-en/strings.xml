@@ -98,8 +98,8 @@
     <string name="map_country_info_description_bulgaria">Discover personalized savings insights tailored for Bulgaria.</string>
     <string name="map_country_info_title_france">France</string>
     <string name="map_country_info_description_france">Discover tailored financial guidance designed for France.</string>
-    <string name="map_country_info_title_united_kingdom">United Kingdom</string>
-    <string name="map_country_info_description_united_kingdom">Learn about savings and investment opportunities across the United Kingdom.</string>
+    <string name="map_country_info_title_united_kingdom_localized">United Kingdom</string>
+    <string name="map_country_info_description_united_kingdom_localized">Learn about savings and investment opportunities across the United Kingdom.</string>
     <string name="map_country_info_title_poland">Poland</string>
     <string name="map_country_info_description_poland">Explore savings insights and tailored guidance for Poland.</string>
     <string name="map_country_info_title_portugal_localized">Portugal</string>
