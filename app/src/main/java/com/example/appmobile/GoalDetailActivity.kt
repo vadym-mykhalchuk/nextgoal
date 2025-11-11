@@ -219,7 +219,7 @@ class GoalDetailActivity : LocalizedActivity() {
                 when (which) {
                     0 -> {
                         if (hasDefaultContribution) {
-                            addContribution(defaultContributionAmount)
+                            addContribution(defaultContributionAmount, RecentDepositType.DAILY)
                         } else {
                             Toast.makeText(
                                 this,
@@ -247,7 +247,7 @@ class GoalDetailActivity : LocalizedActivity() {
             .setPositiveButton("OK") { _, _ ->
                 val contributionAmount = input.text.toString().toIntOrNull()
                 if (contributionAmount != null && contributionAmount > 0) {
-                    addContribution(contributionAmount)
+                    addContribution(contributionAmount, RecentDepositType.EXTRA)
                 } else {
                     showError("Невірна сума")
                 }
@@ -256,7 +256,7 @@ class GoalDetailActivity : LocalizedActivity() {
         builder.show()
     }
 
-    private fun addContribution(amount: Int) {
+    private fun addContribution(amount: Int, depositType: RecentDepositType = RecentDepositType.EXTRA) {
         if (amount <= 0) {
             Toast.makeText(this, getString(R.string.detail_contribution_invalid_amount), Toast.LENGTH_SHORT).show()
             return
@@ -279,7 +279,8 @@ class GoalDetailActivity : LocalizedActivity() {
                 amount = amount,
                 date = dateFormat.format(Date()),
                 createdAt = System.currentTimeMillis(),
-                currencyCode = it.currencyCode
+                currencyCode = it.currencyCode,
+                type = depositType
             )
             it.recentDeposits.add(0, newDeposit)
 
