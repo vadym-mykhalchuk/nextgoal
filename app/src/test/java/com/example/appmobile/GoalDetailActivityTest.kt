@@ -41,11 +41,15 @@ class GoalDetailActivityTest {
         }
         val activityGoal = goalField.get(activity) as FinancialGoal
 
-        val addContributionMethod = GoalDetailActivity::class.java.getDeclaredMethod("addContribution", Int::class.javaPrimitiveType).apply {
+        val addContributionMethod = GoalDetailActivity::class.java.getDeclaredMethod(
+            "addContribution",
+            Int::class.javaPrimitiveType,
+            RecentDepositType::class.java
+        ).apply {
             isAccessible = true
         }
 
-        addContributionMethod.invoke(activity, 0)
+        addContributionMethod.invoke(activity, 0, RecentDepositType.EXTRA)
 
         assertEquals(initialSavedAmount, activityGoal.savedAmount)
         assertTrue(activityGoal.recentDeposits.isEmpty())
