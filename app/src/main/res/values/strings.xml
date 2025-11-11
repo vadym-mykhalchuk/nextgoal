@@ -108,6 +108,12 @@
     <string name="map_country_info_description_portugal_localized">Відкривайте фінансові інструменти та поради, адаптовані для Португалії.</string>
     <string name="map_country_info_title_ukraine">Україна</string>
     <string name="map_country_info_description_ukraine">Функціонал для цієї країни буде додано у майбутніх оновленнях.</string>
+    <string name="map_country_info_title_portugal">Португалія</string>
+    <string name="map_country_info_description_portugal">Відкривайте фінансові інструменти та поради, адаптовані для Португалії.</string>
+    <string name="map_country_info_title_united_kingdom">Велика Британія</string>
+    <string name="map_country_info_description_united_kingdom">Дізнавайтеся про можливості заощаджень та інвестицій у Великій Британії.</string>
+    <string name="map_country_info_title_antarctica">Антарктида</string>
+    <string name="map_country_info_description_antarctica">Дізнавайтеся, як ми розширюємо фінансову аналітику навіть для найвіддаленіших регіонів.</string>
     <string name="map_country_info_description_generic">Функціонал для цієї країни буде додано у майбутніх оновленнях.</string>
     <string name="map_country_info_unknown_title">Країна</string>
     <string name="map_country_info_action_acknowledge">Зрозуміло</string>
