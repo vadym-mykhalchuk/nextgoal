@@ -55,4 +55,42 @@ class AddGoalActivityTest {
 
         assertEquals("Ціль збережено!", ShadowToast.getTextOfLatestToast())
     }
+
+    @Test
+    fun saveGoal_withCommaSeparatedNumbers_savesSuccessfully() {
+        val controller = Robolectric.buildActivity(AddGoalActivity::class.java).setup()
+        val activity = controller.get()
+
+        val titleInput = activity.findViewById<EditText>(R.id.goalTitleInput)
+        val descriptionInput = activity.findViewById<EditText>(R.id.goalDescriptionInput)
+        val currentAmountInput = activity.findViewById<EditText>(R.id.currentAmountInput)
+        val targetAmountInput = activity.findViewById<EditText>(R.id.targetAmountInput)
+        val dailyContributionInput = activity.findViewById<EditText>(R.id.dailyContributionInput)
+        val saveButton = activity.findViewById<MaterialButton>(R.id.saveGoalButton)
+
+        titleInput.setText("Коми в числах")
+        descriptionInput.setText("Опис з комами")
+        currentAmountInput.setText("1,000")
+        targetAmountInput.setText("2,500")
+        dailyContributionInput.setText("100")
+
+        saveButton.performClick()
+
+        val shadowActivity = shadowOf(activity)
+        assertEquals(Activity.RESULT_OK, shadowActivity.resultCode)
+
+        val resultGoal = shadowActivity.resultIntent?.getSerializableExtra("newGoal") as? FinancialGoal
+        assertNotNull(resultGoal)
+        resultGoal!!
+        assertEquals("Коми в числах", resultGoal.title)
+        assertEquals(1000, resultGoal.savedAmount)
+        assertEquals(2500, resultGoal.targetAmount)
+        assertEquals(100, resultGoal.dailyContribution)
+
+        val preferences = activity.getSharedPreferences("goal_prefs", Context.MODE_PRIVATE)
+        val storedGoals = GoalStorage.loadGoals(preferences)
+        assertTrue(storedGoals.any { it.title == "Коми в числах" && it.savedAmount == 1000 && it.targetAmount == 2500 })
+
+        assertEquals("Ціль збережено!", ShadowToast.getTextOfLatestToast())
+    }
 }
