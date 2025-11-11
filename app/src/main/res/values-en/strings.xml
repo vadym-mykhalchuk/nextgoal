@@ -106,6 +106,12 @@
     <string name="map_country_info_description_portugal_localized">Explore financial guidance and tools tailored for Portugal.</string>
     <string name="map_country_info_title_ukraine">Ukraine</string>
     <string name="map_country_info_description_ukraine">Functionality for this country will be added in future updates.</string>
+    <string name="map_country_info_title_portugal">Portugal</string>
+    <string name="map_country_info_description_portugal">Explore financial guidance and tools tailored for Portugal.</string>
+    <string name="map_country_info_title_united_kingdom">United Kingdom</string>
+    <string name="map_country_info_description_united_kingdom">Learn about savings and investment opportunities across the United Kingdom.</string>
+    <string name="map_country_info_title_antarctica">Antarctica</string>
+    <string name="map_country_info_description_antarctica">See how we extend financial analytics to even the most remote regions.</string>
     <string name="map_country_info_description_generic">Functionality for this country will be added in future updates.</string>
     <string name="map_country_info_unknown_title">Country</string>
     <string name="map_country_info_action_acknowledge">Got it</string>
