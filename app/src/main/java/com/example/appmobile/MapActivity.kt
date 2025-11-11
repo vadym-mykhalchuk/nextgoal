@@ -30,6 +30,14 @@ class MapActivity : LocalizedActivity() {
                 "ARG",
                 "ARM",
                 "ATA",
+                "ATF",
+                "AUS",
+                "AUT",
+                "AZE",
+                "BDI",
+                "BEL",
+                "BEN",
+                "BFA",
                 "BGR",
                 "FRA",
                 "GBR",
@@ -119,6 +127,51 @@ class MapActivity : LocalizedActivity() {
                 description = getString(R.string.map_country_info_description_armenia)
             )
 
+            "ATA" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_antarctica),
+                description = getString(R.string.map_country_info_description_antarctica)
+            )
+
+            "ATF" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_french_southern_and_antarctic_lands),
+                description = getString(R.string.map_country_info_description_french_southern_and_antarctic_lands)
+            )
+
+            "AUS" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_australia),
+                description = getString(R.string.map_country_info_description_australia)
+            )
+
+            "AUT" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_austria),
+                description = getString(R.string.map_country_info_description_austria)
+            )
+
+            "AZE" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_azerbaijan),
+                description = getString(R.string.map_country_info_description_azerbaijan)
+            )
+
+            "BDI" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_burundi),
+                description = getString(R.string.map_country_info_description_burundi)
+            )
+
+            "BEL" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_belgium),
+                description = getString(R.string.map_country_info_description_belgium)
+            )
+
+            "BEN" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_benin),
+                description = getString(R.string.map_country_info_description_benin)
+            )
+
+            "BFA" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_burkina_faso),
+                description = getString(R.string.map_country_info_description_burkina_faso)
+            )
+
             "BGR" -> CountryInfo(
                 title = getString(R.string.map_country_info_title_bulgaria),
                 description = getString(R.string.map_country_info_description_bulgaria)
@@ -142,11 +195,6 @@ class MapActivity : LocalizedActivity() {
             "PRT" -> CountryInfo(
                 title = getString(R.string.map_country_info_title_portugal),
                 description = getString(R.string.map_country_info_description_portugal)
-            )
-
-            "ATA" -> CountryInfo(
-                title = getString(R.string.map_country_info_title_antarctica),
-                description = getString(R.string.map_country_info_description_antarctica)
             )
 
             "UKR" -> CountryInfo(
