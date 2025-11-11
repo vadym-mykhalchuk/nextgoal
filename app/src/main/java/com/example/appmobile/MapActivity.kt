@@ -202,6 +202,21 @@ class MapActivity : LocalizedActivity() {
                 description = getString(R.string.map_country_info_description_ukraine)
             )
 
+            "BGR" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_bulgaria),
+                description = getString(R.string.map_country_info_description_bulgaria)
+            )
+
+            "PRT" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_portugal),
+                description = getString(R.string.map_country_info_description_portugal)
+            )
+
+            "GBR" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_united_kingdom),
+                description = getString(R.string.map_country_info_description_united_kingdom)
+            )
+
             else -> CountryInfo(
                 title = feature.name ?: getString(R.string.map_country_info_unknown_title),
                 description = getString(R.string.map_country_info_description_generic)
