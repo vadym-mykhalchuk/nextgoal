@@ -183,8 +183,8 @@ class MapActivity : LocalizedActivity() {
             )
 
             "GBR" -> CountryInfo(
-                title = getString(R.string.map_country_info_title_united_kingdom_localized),
-                description = getString(R.string.map_country_info_description_united_kingdom_localized)
+                title = getString(R.string.map_country_info_title_united_kingdom),
+                description = getString(R.string.map_country_info_description_united_kingdom)
             )
 
             "POL" -> CountryInfo(
@@ -193,8 +193,8 @@ class MapActivity : LocalizedActivity() {
             )
 
             "PRT" -> CountryInfo(
-                title = getString(R.string.map_country_info_title_portugal_localized),
-                description = getString(R.string.map_country_info_description_portugal_localized)
+                title = getString(R.string.map_country_info_title_portugal),
+                description = getString(R.string.map_country_info_description_portugal)
             )
 
             "UKR" -> CountryInfo(
