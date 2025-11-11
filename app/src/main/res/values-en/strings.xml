@@ -70,6 +70,12 @@
     <string name="map_country_info_description_angola">Explore savings opportunities and insights tailored for Angola.</string>
     <string name="map_country_info_title_albania">Albania</string>
     <string name="map_country_info_description_albania">Access financial tips curated for Albania.</string>
+    <string name="map_country_info_title_united_arab_emirates">United Arab Emirates</string>
+    <string name="map_country_info_description_united_arab_emirates">Receive personalized financial insights tailored for the United Arab Emirates.</string>
+    <string name="map_country_info_title_argentina">Argentina</string>
+    <string name="map_country_info_description_argentina">Discover savings opportunities and guidance crafted for Argentina.</string>
+    <string name="map_country_info_title_armenia">Armenia</string>
+    <string name="map_country_info_description_armenia">Explore financial recommendations tailored for Armenia.</string>
     <string name="map_country_info_title_bulgaria">Bulgaria</string>
     <string name="map_country_info_description_bulgaria">Discover personalized savings insights tailored for Bulgaria.</string>
     <string name="map_country_info_title_france">France</string>
@@ -82,6 +88,8 @@
     <string name="map_country_info_description_portugal">Explore financial guidance and tools tailored for Portugal.</string>
     <string name="map_country_info_title_united_kingdom">United Kingdom</string>
     <string name="map_country_info_description_united_kingdom">Learn about savings and investment opportunities across the United Kingdom.</string>
+    <string name="map_country_info_title_antarctica">Antarctica</string>
+    <string name="map_country_info_description_antarctica">See how we extend financial analytics to even the most remote regions.</string>
     <string name="map_country_info_description_generic">Functionality for this country will be added in future updates.</string>
     <string name="map_country_info_unknown_title">Country</string>
     <string name="map_country_info_action_acknowledge">Got it</string>

@@ -26,6 +26,10 @@ class MapActivity : LocalizedActivity() {
                 "AFG",
                 "AGO",
                 "ALB",
+                "ARE",
+                "ARG",
+                "ARM",
+                "ATA",
                 "BGR",
                 "FRA",
                 "GBR",
@@ -100,6 +104,21 @@ class MapActivity : LocalizedActivity() {
                 description = getString(R.string.map_country_info_description_albania)
             )
 
+            "ARE" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_united_arab_emirates),
+                description = getString(R.string.map_country_info_description_united_arab_emirates)
+            )
+
+            "ARG" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_argentina),
+                description = getString(R.string.map_country_info_description_argentina)
+            )
+
+            "ARM" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_armenia),
+                description = getString(R.string.map_country_info_description_armenia)
+            )
+
             "BGR" -> CountryInfo(
                 title = getString(R.string.map_country_info_title_bulgaria),
                 description = getString(R.string.map_country_info_description_bulgaria)
@@ -123,6 +142,11 @@ class MapActivity : LocalizedActivity() {
             "PRT" -> CountryInfo(
                 title = getString(R.string.map_country_info_title_portugal),
                 description = getString(R.string.map_country_info_description_portugal)
+            )
+
+            "ATA" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_antarctica),
+                description = getString(R.string.map_country_info_description_antarctica)
             )
 
             "UKR" -> CountryInfo(
