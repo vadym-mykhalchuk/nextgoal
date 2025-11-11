@@ -104,8 +104,8 @@
     <string name="map_country_info_description_united_kingdom">Дізнавайтеся про можливості заощаджень та інвестицій у Великій Британії.</string>
     <string name="map_country_info_title_poland">Польща</string>
     <string name="map_country_info_description_poland">Переглядайте дані заощаджень та отримуйте підказки, адаптовані для Польщі.</string>
-    <string name="map_country_info_title_portugal">Португалія</string>
-    <string name="map_country_info_description_portugal">Відкривайте фінансові інструменти та поради, адаптовані для Португалії.</string>
+    <string name="map_country_info_title_portugal_localized">Португалія</string>
+    <string name="map_country_info_description_portugal_localized">Відкривайте фінансові інструменти та поради, адаптовані для Португалії.</string>
     <string name="map_country_info_title_ukraine">Україна</string>
     <string name="map_country_info_description_ukraine">Функціонал для цієї країни буде додано у майбутніх оновленнях.</string>
     <string name="map_country_info_title_portugal">Португалія</string>
