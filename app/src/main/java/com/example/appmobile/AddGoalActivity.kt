@@ -33,13 +33,28 @@ class AddGoalActivity : LocalizedActivity() {
     }
 
     private fun saveGoal() {
-        val goalTitle = binding.goalTitleInput.text.toString()
+        val goalTitle = binding.goalTitleInput.text.toString().trim()
         val goalDescription = binding.goalDescriptionInput.text.toString()
-        val currentAmount = binding.currentAmountInput.text.toString().toIntOrNull()
-        val targetAmount = binding.targetAmountInput.text.toString().toIntOrNull()
-        val dailyContribution = binding.dailyContributionInput.text.toString().toIntOrNull()
+        val currentAmountText = binding.currentAmountInput.text.toString()
+        val targetAmountText = binding.targetAmountInput.text.toString()
+        val dailyContributionText = binding.dailyContributionInput.text.toString()
 
-        if (goalTitle.isNotBlank() && currentAmount != null && targetAmount != null && dailyContribution != null) {
+        val currentAmount = currentAmountText.parseAmount()
+        val targetAmount = targetAmountText.parseAmount()
+        val dailyContribution = dailyContributionText.parseAmount()
+
+        val numericInputs = listOf(
+            currentAmountText to currentAmount,
+            targetAmountText to targetAmount,
+            dailyContributionText to dailyContribution
+        )
+
+        val hasEmptyNumericInput = numericInputs.any { (text, _) -> text.trim().isEmpty() }
+        val hasInvalidNumericInput = numericInputs.any { (text, value) -> text.trim().isNotEmpty() && value == null }
+
+        if (goalTitle.isNotBlank() && !hasEmptyNumericInput && !hasInvalidNumericInput &&
+            currentAmount != null && targetAmount != null && dailyContribution != null
+        ) {
             // Обчислюємо залишок до досягнення цілі та обмежуємо його нулем
             val remainingAmount = (targetAmount - currentAmount).coerceAtLeast(0)
 
@@ -83,6 +98,14 @@ class AddGoalActivity : LocalizedActivity() {
         } else {
             Toast.makeText(this, "Будь ласка, заповніть усі поля!", Toast.LENGTH_SHORT).show()
         }
+    }
+
+    private fun String.parseAmount(): Int? {
+        val sanitized = trim().replace("[\\s,_'\u00A0.]".toRegex(), "")
+        if (sanitized.isEmpty()) {
+            return null
+        }
+        return sanitized.toIntOrNull()
     }
 
     private fun setupCurrencySelector() {
