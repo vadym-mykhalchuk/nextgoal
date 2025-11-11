@@ -22,7 +22,17 @@ class MapActivity : LocalizedActivity() {
 
         binding.countryMap.loadCountryFromGeoJson(
             R.raw.countries,
-            featureIds = setOf("POL", "UKR", "BGR", "PRT", "GBR", "FRA")
+            featureIds = setOf(
+                "AFG",
+                "AGO",
+                "ALB",
+                "BGR",
+                "FRA",
+                "GBR",
+                "POL",
+                "PRT",
+                "UKR"
+            )
         )
         binding.countryMap.setOnFeatureClickListener { feature ->
             if (feature == null) {
@@ -75,14 +85,19 @@ class MapActivity : LocalizedActivity() {
 
     private fun showCountryInfo(feature: CountryMapView.Feature) {
         val info = when (feature.id) {
-            "POL" -> CountryInfo(
-                title = getString(R.string.map_country_info_title_poland),
-                description = getString(R.string.map_country_info_description_poland)
+            "AFG" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_afghanistan),
+                description = getString(R.string.map_country_info_description_afghanistan)
             )
 
-            "UKR" -> CountryInfo(
-                title = getString(R.string.map_country_info_title_ukraine),
-                description = getString(R.string.map_country_info_description_ukraine)
+            "AGO" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_angola),
+                description = getString(R.string.map_country_info_description_angola)
+            )
+
+            "ALB" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_albania),
+                description = getString(R.string.map_country_info_description_albania)
             )
 
             "BGR" -> CountryInfo(
@@ -90,9 +105,9 @@ class MapActivity : LocalizedActivity() {
                 description = getString(R.string.map_country_info_description_bulgaria)
             )
 
-            "PRT" -> CountryInfo(
-                title = getString(R.string.map_country_info_title_portugal),
-                description = getString(R.string.map_country_info_description_portugal)
+            "FRA" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_france),
+                description = getString(R.string.map_country_info_description_france)
             )
 
             "GBR" -> CountryInfo(
@@ -100,9 +115,19 @@ class MapActivity : LocalizedActivity() {
                 description = getString(R.string.map_country_info_description_united_kingdom)
             )
 
-            "FRA" -> CountryInfo(
-                title = getString(R.string.map_country_info_title_france),
-                description = getString(R.string.map_country_info_description_france)
+            "POL" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_poland),
+                description = getString(R.string.map_country_info_description_poland)
+            )
+
+            "PRT" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_portugal),
+                description = getString(R.string.map_country_info_description_portugal)
+            )
+
+            "UKR" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_ukraine),
+                description = getString(R.string.map_country_info_description_ukraine)
             )
 
             else -> CountryInfo(
