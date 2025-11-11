@@ -22,7 +22,21 @@ class MapActivity : LocalizedActivity() {
 
         binding.countryMap.loadCountryFromGeoJson(
             R.raw.countries,
-            featureIds = setOf("POL", "UKR")
+            featureIds = setOf(
+                "AFG",
+                "AGO",
+                "ALB",
+                "ARE",
+                "ARG",
+                "ARM",
+                "ATA",
+                "BGR",
+                "FRA",
+                "GBR",
+                "POL",
+                "PRT",
+                "UKR"
+            )
         )
         binding.countryMap.setOnFeatureClickListener { feature ->
             if (feature == null) {
@@ -75,9 +89,64 @@ class MapActivity : LocalizedActivity() {
 
     private fun showCountryInfo(feature: CountryMapView.Feature) {
         val info = when (feature.id) {
+            "AFG" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_afghanistan),
+                description = getString(R.string.map_country_info_description_afghanistan)
+            )
+
+            "AGO" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_angola),
+                description = getString(R.string.map_country_info_description_angola)
+            )
+
+            "ALB" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_albania),
+                description = getString(R.string.map_country_info_description_albania)
+            )
+
+            "ARE" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_united_arab_emirates),
+                description = getString(R.string.map_country_info_description_united_arab_emirates)
+            )
+
+            "ARG" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_argentina),
+                description = getString(R.string.map_country_info_description_argentina)
+            )
+
+            "ARM" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_armenia),
+                description = getString(R.string.map_country_info_description_armenia)
+            )
+
+            "BGR" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_bulgaria),
+                description = getString(R.string.map_country_info_description_bulgaria)
+            )
+
+            "FRA" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_france),
+                description = getString(R.string.map_country_info_description_france)
+            )
+
+            "GBR" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_united_kingdom),
+                description = getString(R.string.map_country_info_description_united_kingdom)
+            )
+
             "POL" -> CountryInfo(
                 title = getString(R.string.map_country_info_title_poland),
                 description = getString(R.string.map_country_info_description_poland)
+            )
+
+            "PRT" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_portugal),
+                description = getString(R.string.map_country_info_description_portugal)
+            )
+
+            "ATA" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_antarctica),
+                description = getString(R.string.map_country_info_description_antarctica)
             )
 
             "UKR" -> CountryInfo(
