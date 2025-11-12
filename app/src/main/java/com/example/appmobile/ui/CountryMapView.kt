@@ -3,6 +3,7 @@ package com.example.appmobile.ui
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -11,11 +12,14 @@ import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.SoundEffectConstants
 import android.view.View
+import android.view.ScaleGestureDetector
+import android.view.ViewConfiguration
 import androidx.annotation.RawRes
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Locale
 import kotlin.math.ceil
+import kotlin.math.hypot
 import kotlin.math.min
 
 class CountryMapView @JvmOverloads constructor(
@@ -45,6 +49,12 @@ class CountryMapView @JvmOverloads constructor(
         val regions: List<Region>
     )
 
+    private companion object {
+        private const val INITIAL_SCALE = 2f
+        private const val MIN_SCALE = 1f
+        private const val MAX_SCALE = 5f
+    }
+
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
         color = Color.argb(70, 0, 132, 255)
@@ -59,10 +69,22 @@ class CountryMapView @JvmOverloads constructor(
     private var geoFeatures: List<GeoFeature> = emptyList()
     private var projectedFeatures: List<ProjectedFeature> = emptyList()
 
+    private val contentBounds = RectF()
+    private val transformedBounds = RectF()
+
     private var minLon: Double = 0.0
     private var maxLon: Double = 0.0
     private var minLat: Double = 0.0
     private var maxLat: Double = 0.0
+
+    private val drawMatrix = Matrix()
+    private val inverseMatrix = Matrix()
+    private var currentScale = INITIAL_SCALE
+    private val scaleGestureDetector = ScaleGestureDetector(context, ScaleListener())
+    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+    private var isDragging = false
+    private var lastTouchX = 0f
+    private var lastTouchY = 0f
 
     private var featureClickListener: ((Feature?) -> Unit)? = null
 
@@ -104,12 +126,15 @@ class CountryMapView @JvmOverloads constructor(
         super.onDraw(canvas)
         if (projectedFeatures.isEmpty()) return
 
+        canvas.save()
+        canvas.concat(drawMatrix)
         projectedFeatures.forEach { feature ->
             feature.paths.forEach { path ->
                 canvas.drawPath(path, fillPaint)
                 canvas.drawPath(path, strokePaint)
             }
         }
+        canvas.restore()
     }
 
     fun setOnFeatureClickListener(listener: ((Feature?) -> Unit)?) {
@@ -121,22 +146,77 @@ class CountryMapView @JvmOverloads constructor(
             return super.onTouchEvent(event)
         }
 
-        return when (event.action) {
-            MotionEvent.ACTION_DOWN -> true
-            MotionEvent.ACTION_UP -> {
-                val tappedFeature = findFeatureAt(event.x.toInt(), event.y.toInt())
-                if (tappedFeature != null) {
-                    playSoundEffect(SoundEffectConstants.CLICK)
-                    featureClickListener?.invoke(tappedFeature)
-                    performClick()
-                } else {
-                    featureClickListener?.invoke(null)
-                }
-                true
+        scaleGestureDetector.onTouchEvent(event)
+
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                parent?.requestDisallowInterceptTouchEvent(true)
+                lastTouchX = event.x
+                lastTouchY = event.y
+                isDragging = false
+                return true
             }
 
-            else -> super.onTouchEvent(event)
+            MotionEvent.ACTION_POINTER_DOWN -> {
+                isDragging = true
+                return true
+            }
+
+            MotionEvent.ACTION_MOVE -> {
+                if (!scaleGestureDetector.isInProgress && event.pointerCount == 1) {
+                    val dx = event.x - lastTouchX
+                    val dy = event.y - lastTouchY
+                    if (!isDragging) {
+                        val distance = hypot(dx.toDouble(), dy.toDouble()).toFloat()
+                        if (distance > touchSlop) {
+                            isDragging = true
+                        }
+                    }
+
+                    if (isDragging) {
+                        drawMatrix.postTranslate(dx, dy)
+                        constrainTranslation()
+                        invalidate()
+                    }
+                    lastTouchX = event.x
+                    lastTouchY = event.y
+                }
+                return true
+            }
+
+            MotionEvent.ACTION_POINTER_UP -> {
+                if (event.pointerCount - 1 == 1) {
+                    val index = if (event.actionIndex == 0) 1 else 0
+                    lastTouchX = event.getX(index)
+                    lastTouchY = event.getY(index)
+                }
+                return true
+            }
+
+            MotionEvent.ACTION_UP -> {
+                parent?.requestDisallowInterceptTouchEvent(false)
+                if (!isDragging && !scaleGestureDetector.isInProgress) {
+                    val tappedFeature = findFeatureAt(event.x, event.y)
+                    if (tappedFeature != null) {
+                        playSoundEffect(SoundEffectConstants.CLICK)
+                        featureClickListener?.invoke(tappedFeature)
+                        performClick()
+                    } else {
+                        featureClickListener?.invoke(null)
+                    }
+                }
+                isDragging = false
+                return true
+            }
+
+            MotionEvent.ACTION_CANCEL -> {
+                parent?.requestDisallowInterceptTouchEvent(false)
+                isDragging = false
+                return super.onTouchEvent(event)
+            }
         }
+
+        return super.onTouchEvent(event)
     }
 
     override fun performClick(): Boolean {
@@ -280,6 +360,7 @@ class CountryMapView @JvmOverloads constructor(
         val maxLatValue = maxLat
 
         val projected = mutableListOf<ProjectedFeature>()
+        contentBounds.setEmpty()
 
         geoFeatures.forEach { geoFeature ->
             val paths = mutableListOf<Path>()
@@ -318,6 +399,11 @@ class CountryMapView @JvmOverloads constructor(
                         )
                         setPath(path, clip)
                     }
+                    if (contentBounds.isEmpty) {
+                        contentBounds.set(bounds)
+                    } else {
+                        contentBounds.union(bounds)
+                    }
                     paths += path
                     regions += region
                 }
@@ -337,6 +423,7 @@ class CountryMapView @JvmOverloads constructor(
         }
 
         projectedFeatures = projected
+        resetTransform()
         invalidate()
     }
 
@@ -354,14 +441,100 @@ class CountryMapView @JvmOverloads constructor(
         return map
     }
 
-    private fun findFeatureAt(x: Int, y: Int): Feature? {
+    private fun findFeatureAt(x: Float, y: Float): Feature? {
+        val mappedPoint = floatArrayOf(x, y)
+        inverseMatrix.mapPoints(mappedPoint)
+        val mappedX = mappedPoint[0].toInt()
+        val mappedY = mappedPoint[1].toInt()
         projectedFeatures.forEach { projectedFeature ->
             projectedFeature.regions.forEach { region ->
-                if (region.contains(x, y)) {
+                if (region.contains(mappedX, mappedY)) {
                     return projectedFeature.feature
                 }
             }
         }
         return null
+    }
+
+    private fun resetTransform() {
+        drawMatrix.reset()
+        currentScale = INITIAL_SCALE
+        if (width > 0 && height > 0) {
+            drawMatrix.postScale(currentScale, currentScale, width / 2f, height / 2f)
+            constrainTranslation()
+        } else {
+            drawMatrix.invert(inverseMatrix)
+        }
+        invalidate()
+    }
+
+    private fun constrainTranslation() {
+        if (width <= 0 || height <= 0) {
+            drawMatrix.invert(inverseMatrix)
+            return
+        }
+
+        if (contentBounds.isEmpty) {
+            drawMatrix.invert(inverseMatrix)
+            return
+        }
+
+        transformedBounds.set(contentBounds)
+        drawMatrix.mapRect(transformedBounds)
+
+        var dx = 0f
+        var dy = 0f
+
+        val viewWidth = width.toFloat()
+        val viewHeight = height.toFloat()
+
+        if (transformedBounds.width() <= viewWidth) {
+            dx = viewWidth / 2f - transformedBounds.centerX()
+        } else {
+            if (transformedBounds.left > 0f) {
+                dx = -transformedBounds.left
+            } else if (transformedBounds.right < viewWidth) {
+                dx = viewWidth - transformedBounds.right
+            }
+        }
+
+        if (transformedBounds.height() <= viewHeight) {
+            dy = viewHeight / 2f - transformedBounds.centerY()
+        } else {
+            if (transformedBounds.top > 0f) {
+                dy = -transformedBounds.top
+            } else if (transformedBounds.bottom < viewHeight) {
+                dy = viewHeight - transformedBounds.bottom
+            }
+        }
+
+        if (dx != 0f || dy != 0f) {
+            drawMatrix.postTranslate(dx, dy)
+        }
+
+        drawMatrix.invert(inverseMatrix)
+    }
+
+    private inner class ScaleListener : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+        override fun onScale(detector: ScaleGestureDetector): Boolean {
+            val newScale = (currentScale * detector.scaleFactor).coerceIn(MIN_SCALE, MAX_SCALE)
+            val scaleDelta = newScale / currentScale
+            if (!scaleDelta.isFinite() || scaleDelta == 1f) {
+                return true
+            }
+            currentScale = newScale
+            drawMatrix.postScale(scaleDelta, scaleDelta, detector.focusX, detector.focusY)
+            constrainTranslation()
+            invalidate()
+            return true
+        }
+
+        override fun onScaleBegin(detector: ScaleGestureDetector): Boolean {
+            return true
+        }
+
+        override fun onScaleEnd(detector: ScaleGestureDetector) {
+            super.onScaleEnd(detector)
+        }
     }
 }
