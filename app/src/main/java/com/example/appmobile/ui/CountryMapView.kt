@@ -51,9 +51,9 @@ class CountryMapView @JvmOverloads constructor(
     )
 
     private companion object {
-        private const val INITIAL_SCALE = 2f
-        private const val MIN_SCALE = 1f
-        private const val MAX_SCALE = 5f
+        private const val INITIAL_SCALE = 5f
+        private const val MIN_SCALE = 2.5f
+        private const val MAX_SCALE = 30f
     }
 
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {

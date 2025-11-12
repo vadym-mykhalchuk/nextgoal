@@ -17,5 +17,5 @@
     <dimen name="fab_margin">32dp</dimen>
     <dimen name="spacing_bottom_inset_large">88dp</dimen>
 
-    <dimen name="map_outline_width">1dp</dimen>
+    <dimen name="map_outline_width">0.10dp</dimen>
 </resources>
