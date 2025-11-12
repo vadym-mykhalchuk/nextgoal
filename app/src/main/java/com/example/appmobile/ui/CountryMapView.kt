@@ -15,6 +15,7 @@ import android.view.View
 import android.view.ScaleGestureDetector
 import android.view.ViewConfiguration
 import androidx.annotation.RawRes
+import com.example.appmobile.R
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Locale
@@ -63,7 +64,7 @@ class CountryMapView @JvmOverloads constructor(
     private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         color = Color.argb(200, 0, 122, 255)
-        strokeWidth = 2f * resources.displayMetrics.density
+        strokeWidth = resources.getDimension(R.dimen.map_outline_width)
     }
 
     private var geoFeatures: List<GeoFeature> = emptyList()
