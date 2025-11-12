@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.core.view.isVisible
 import com.example.appmobile.databinding.ActivityMapBinding
 import com.example.appmobile.ui.CountryMapView
+import java.util.Locale
 
 class MapActivity : LocalizedActivity() {
 
@@ -177,10 +178,24 @@ class MapActivity : LocalizedActivity() {
                 description = getString(R.string.map_country_info_description_ukraine)
             )
 
-            else -> CountryInfo(
-                title = feature.name ?: getString(R.string.map_country_info_unknown_title),
-                description = getString(R.string.map_country_info_description_generic)
-            )
+            else -> {
+                val isoKey = feature.id
+                    ?.lowercase(Locale.ROOT)
+                    ?.replace('-', '_')
+                val nameResId = isoKey
+                    ?.let { resources.getIdentifier("map_country_name_$it", "string", packageName) }
+                    ?: 0
+                val title = if (nameResId != 0) {
+                    getString(nameResId)
+                } else {
+                    getString(R.string.map_country_info_unknown_title)
+                }
+
+                CountryInfo(
+                    title = title,
+                    description = getString(R.string.map_country_info_description_generic)
+                )
+            }
         }
 
         binding.countryInfoTitle.text = info.title
