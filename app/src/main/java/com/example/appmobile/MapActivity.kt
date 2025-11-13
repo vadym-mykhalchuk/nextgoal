@@ -201,6 +201,12 @@ class MapActivity : LocalizedActivity() {
                 imageResId = R.drawable.dutch_treasure
             )
 
+            "EGY" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_egypt),
+                description = getString(R.string.map_country_info_description_egypt),
+                imageResId = R.drawable.tutankhamun_mask
+            )
+
             "POL" -> CountryInfo(
                 title = getString(R.string.map_country_info_title_poland),
                 description = getString(R.string.map_country_info_description_poland)
