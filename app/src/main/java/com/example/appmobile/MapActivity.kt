@@ -154,6 +154,18 @@ class MapActivity : LocalizedActivity() {
                 description = getString(R.string.map_country_info_description_bulgaria)
             )
 
+            "COL" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_colombia),
+                description = getString(R.string.map_country_info_description_colombia),
+                imageResId = R.drawable.san_jose_galleon
+            )
+
+            "CHN" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_china),
+                description = getString(R.string.map_country_info_description_china),
+                imageResId = R.drawable.terracotta_army
+            )
+
             "FRA" -> CountryInfo(
                 title = getString(R.string.map_country_info_title_france),
                 description = getString(R.string.map_country_info_description_france)
@@ -161,7 +173,32 @@ class MapActivity : LocalizedActivity() {
 
             "GBR" -> CountryInfo(
                 title = getString(R.string.map_country_info_title_united_kingdom),
-                description = getString(R.string.map_country_info_description_united_kingdom)
+                description = getString(R.string.map_country_info_description_united_kingdom),
+                imageResId = R.drawable.staffordshire_hoard
+            )
+
+            "GRC" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_greece),
+                description = getString(R.string.map_country_info_description_greece),
+                imageResId = R.drawable.atreus_treasury
+            )
+
+            "EGY" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_egypt),
+                description = getString(R.string.map_country_info_description_egypt),
+                imageResId = R.drawable.tutankhamun_mask
+            )
+
+            "IND" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_india),
+                description = getString(R.string.map_country_info_description_india),
+                imageResId = R.drawable.shiva_temple_treasure
+            )
+
+            "NLD" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_netherlands),
+                description = getString(R.string.map_country_info_description_netherlands),
+                imageResId = R.drawable.dutch_treasure
             )
 
             "EGY" -> CountryInfo(
@@ -178,6 +215,18 @@ class MapActivity : LocalizedActivity() {
             "PRT" -> CountryInfo(
                 title = getString(R.string.map_country_info_title_portugal),
                 description = getString(R.string.map_country_info_description_portugal)
+            )
+
+            "SWE" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_sweden),
+                description = getString(R.string.map_country_info_description_sweden),
+                imageResId = R.drawable.swedish_treasure
+            )
+
+            "TUR" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_turkey),
+                description = getString(R.string.map_country_info_description_turkey),
+                imageResId = R.drawable.troy_priams_treasure
             )
 
             "UKR" -> CountryInfo(
