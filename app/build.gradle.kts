@@ -14,12 +14,12 @@ plugins {
 
 android {
     namespace = "com.example.appmobile"
-    compileSdk = 36 // Встановлюємо версію SDK
+    compileSdk = 34 // Align with the latest stable Android SDK available in this toolchain
 
     defaultConfig {
         applicationId = "com.example.appmobile"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 
