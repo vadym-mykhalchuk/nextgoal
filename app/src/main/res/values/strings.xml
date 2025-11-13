@@ -32,7 +32,12 @@
     <string name="detail_goal_missing">Не вдалося знайти обрану ціль</string>
     <string name="detail_contribution_custom_option">Ввести суму вручну</string>
     <string name="detail_contribution_option_unavailable">Щоденний внесок недоступний</string>
+    <string name="detail_contribution_dialog_title">Вибір внеску</string>
+    <string name="detail_contribution_custom_hint">Введіть суму</string>
+    <string name="detail_contribution_custom_title">Введіть суму поповнення</string>
     <string name="detail_contribution_invalid_amount">Сума внеску має бути більшою за 0</string>
+    <string name="detail_contribution_custom_invalid_amount">Невірна сума</string>
+    <string name="detail_goal_updated">Ціль оновлена</string>
 
     <string name="add_goal_title">Нова мета</string>
     <string name="add_goal_name_hint">Наприклад: Квартира у Львові</string>
@@ -43,8 +48,12 @@
     <string name="add_goal_auto_calc_title">Автоматичний розрахунок</string>
     <string name="add_goal_auto_calc_body">Дата досягнення мети буде розрахована автоматично на основі цільової суми та щоденних відкладень</string>
     <string name="add_goal_create">Створити мету</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Скасувати</string>
     <string name="action_close">Закрити</string>
     <string name="add_goal_currency_hint">Валюта</string>
+
+    <string name="dialog_error_title">Помилка</string>
 
     <string name="edit_goal_title">Редагування мети</string>
     <string name="edit_goal_subtitle">Оновіть параметри вашої заощаджувальної цілі</string>

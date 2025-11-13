@@ -31,6 +31,11 @@
     <string name="detail_recent_deposit_title">Goal deposit</string>
     <string name="detail_goal_missing">Unable to find the selected goal</string>
     <string name="detail_contribution_custom_option">Enter amount manually</string>
+    <string name="detail_contribution_dialog_title">Select contribution</string>
+    <string name="detail_contribution_custom_hint">Enter amount</string>
+    <string name="detail_contribution_custom_title">Enter deposit amount</string>
+    <string name="detail_contribution_custom_invalid_amount">Invalid amount</string>
+    <string name="detail_goal_updated">Goal updated</string>
 
     <string name="add_goal_title">New goal</string>
     <string name="add_goal_name_hint">For example: Apartment in Lviv</string>
@@ -41,8 +46,12 @@
     <string name="add_goal_auto_calc_title">Automatic calculation</string>
     <string name="add_goal_auto_calc_body">The goal date will be calculated automatically based on the target amount and daily savings</string>
     <string name="add_goal_create">Create goal</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
     <string name="action_close">Close</string>
     <string name="add_goal_currency_hint">Currency</string>
+
+    <string name="dialog_error_title">Error</string>
 
     <string name="edit_goal_title">Edit goal</string>
     <string name="edit_goal_subtitle">Update the details of your savings goal</string>
