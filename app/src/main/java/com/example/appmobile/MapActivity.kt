@@ -13,7 +13,8 @@ class MapActivity : LocalizedActivity() {
 
     private data class CountryInfo(
         val title: String,
-        val description: String
+        val description: String,
+        val imageResId: Int? = null
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -163,6 +164,12 @@ class MapActivity : LocalizedActivity() {
                 description = getString(R.string.map_country_info_description_united_kingdom)
             )
 
+            "EGY" -> CountryInfo(
+                title = getString(R.string.map_country_info_title_egypt),
+                description = getString(R.string.map_country_info_description_egypt),
+                imageResId = R.drawable.tutankhamun_mask
+            )
+
             "POL" -> CountryInfo(
                 title = getString(R.string.map_country_info_title_poland),
                 description = getString(R.string.map_country_info_description_poland)
@@ -200,6 +207,12 @@ class MapActivity : LocalizedActivity() {
 
         binding.countryInfoTitle.text = info.title
         binding.countryInfoDescription.text = info.description
+        if (info.imageResId != null) {
+            binding.countryInfoImage.setImageResource(info.imageResId)
+            binding.countryInfoImage.isVisible = true
+        } else {
+            binding.countryInfoImage.isVisible = false
+        }
         binding.countryInfoCard.isVisible = true
     }
 
