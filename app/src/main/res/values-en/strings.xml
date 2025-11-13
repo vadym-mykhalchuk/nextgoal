@@ -108,43 +108,23 @@
     <string name="map_country_info_title_france">France</string>
     <string name="map_country_info_description_france">Discover tailored financial guidance designed for France.</string>
     <string name="map_country_info_title_colombia">San José Galleon</string>
-    <string name="map_country_info_description_colombia">2015 discovery, sank in 1708.
-Cartagena, Colombia.
-Ship carrying 200 tons of gold, silver, and emeralds.
-Recovered by the Colombian Navy.</string>
+    <string name="map_country_info_description_colombia">2015 discovery of a ship that sank in 1708 near Cartagena, Colombia. The vessel carried 200 tons of gold, silver, and emeralds and was recovered by the Colombian Navy.</string>
     <string name="map_country_info_title_united_kingdom">Staffordshire Hoard</string>
-    <string name="map_country_info_description_united_kingdom">2009, Lichfield, England.
-3,500 gold and silver artifacts from the 7th century.
-Unearthed by Terry Herbert.</string>
+    <string name="map_country_info_description_united_kingdom">2009 find near Lichfield, England featuring 3,500 gold and silver artifacts from the 7th century that were unearthed by detectorist Terry Herbert.</string>
     <string name="map_country_info_title_greece">Treasury of Atreus</string>
-    <string name="map_country_info_description_greece">1876, Mycenae, Greece.
-Golden mask and weapons.
-Discovered by Heinrich Schliemann.</string>
-    <string name="map_country_info_title_turkey">Troy (Priam&apos;s Treasure)</string>
-    <string name="map_country_info_description_turkey">1873, Hisarlik, Turkey.
-Gold, silver, and precious ornaments.
-100 remarkable jewels.
-Discovered by Heinrich Schliemann.</string>
+    <string name="map_country_info_description_greece">1876 excavation in Mycenae, Greece that revealed a golden mask and ceremonial weapons discovered by Heinrich Schliemann.</string>
+    <string name="map_country_info_title_turkey">Troy (Priam's Treasure)</string>
+    <string name="map_country_info_description_turkey">1873 discovery in Hisarlik, Turkey where Heinrich Schliemann uncovered gold, silver, precious ornaments, and over 100 remarkable jewels.</string>
     <string name="map_country_info_title_india">Shiva Temple Treasure</string>
-    <string name="map_country_info_description_india">2025, Kovilur, India.
-103 gold coins.
-Unearthed by workers restoring the temple.</string>
+    <string name="map_country_info_description_india">2025 recovery in Kovilur, India where workers restoring the temple unearthed 103 gold coins.</string>
     <string name="map_country_info_title_netherlands">Netherlands Hoard</string>
-    <string name="map_country_info_description_netherlands">2023, Bunnik, Utrecht, Netherlands.
-381 coins.
-Discovered by Gert-Jan Messelaar and Reinier Kelink.</string>
+    <string name="map_country_info_description_netherlands">2023 find in Bunnik, Utrecht, Netherlands that revealed 381 coins discovered by Gert-Jan Messelaar and Reinier Kelink.</string>
     <string name="map_country_info_title_china">Terracotta Army</string>
-    <string name="map_country_info_description_china">1974, Xi&apos;an, China.
-8,000 warrior statues and cavalry.
-Discovered by farmer Yang Zhifa.</string>
+    <string name="map_country_info_description_china">1974 excavation near Xi'an, China where farmer Yang Zhifa uncovered 8,000 warrior statues and cavalry figures.</string>
     <string name="map_country_info_title_sweden">Swedish Treasure</string>
-    <string name="map_country_info_description_sweden">2025, Stockholm, Sweden.
-20,000 coins, rings, and other jewelry.
-Discovered by a local fisherman.</string>
+    <string name="map_country_info_description_sweden">2025 discovery in Stockholm, Sweden of 20,000 coins, rings, and other jewelry pieces found by a local fisherman.</string>
     <string name="map_country_info_title_egypt">Tomb of Tutankhamun</string>
-    <string name="map_country_info_description_egypt">1922, Luxor, Egypt.
-Golden mask, sarcophagus, and jewelry treasures.
-Discovered by archaeologist Howard Carter.</string>
+    <string name="map_country_info_description_egypt">1922 exploration in Luxor, Egypt that revealed the golden mask, sarcophagus, and jewelry treasures discovered by archaeologist Howard Carter.</string>
     <string name="map_country_info_title_poland">Poland</string>
     <string name="map_country_info_description_poland">Explore savings insights and tailored guidance for Poland.</string>
     <string name="map_country_info_title_portugal">Portugal</string>
