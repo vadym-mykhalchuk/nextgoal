@@ -87,6 +87,14 @@ class CountryMapView @JvmOverloads constructor(
     private var lastTouchX = 0f
     private var lastTouchY = 0f
 
+    var interactionsEnabled: Boolean = true
+        set(value) {
+            field = value
+            if (!value) {
+                parent?.requestDisallowInterceptTouchEvent(false)
+            }
+        }
+
     private var featureClickListener: ((Feature?) -> Unit)? = null
 
     init {
@@ -143,6 +151,10 @@ class CountryMapView @JvmOverloads constructor(
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (!interactionsEnabled) {
+            return false
+        }
+
         if (projectedFeatures.isEmpty()) {
             return super.onTouchEvent(event)
         }

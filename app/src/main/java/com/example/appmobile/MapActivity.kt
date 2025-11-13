@@ -263,9 +263,11 @@ class MapActivity : LocalizedActivity() {
             binding.countryInfoImage.isVisible = false
         }
         binding.countryInfoCard.isVisible = true
+        binding.countryMap.interactionsEnabled = false
     }
 
     private fun hideCountryInfo() {
         binding.countryInfoCard.isVisible = false
+        binding.countryMap.interactionsEnabled = true
     }
 }
