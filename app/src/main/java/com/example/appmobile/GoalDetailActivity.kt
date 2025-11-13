@@ -214,7 +214,7 @@ class GoalDetailActivity : LocalizedActivity() {
         options.add(getString(R.string.detail_contribution_custom_option))
 
         val builder = AlertDialog.Builder(this)
-            .setTitle("Вибір внеску")
+            .setTitle(getString(R.string.detail_contribution_dialog_title))
             .setItems(options.toTypedArray()) { _, which ->
                 when (which) {
                     0 -> {
@@ -238,21 +238,21 @@ class GoalDetailActivity : LocalizedActivity() {
 
     private fun showCustomContributionDialog() {
         val input = EditText(this)
-        input.hint = "Введіть суму"
+        input.hint = getString(R.string.detail_contribution_custom_hint)
         input.inputType = android.text.InputType.TYPE_CLASS_NUMBER
 
         val builder = AlertDialog.Builder(this)
-            .setTitle("Введіть суму поповнення")
+            .setTitle(getString(R.string.detail_contribution_custom_title))
             .setView(input)
-            .setPositiveButton("OK") { _, _ ->
+            .setPositiveButton(getString(R.string.action_ok)) { _, _ ->
                 val contributionAmount = input.text.toString().toIntOrNull()
                 if (contributionAmount != null && contributionAmount > 0) {
                     addContribution(contributionAmount, RecentDepositType.EXTRA)
                 } else {
-                    showError("Невірна сума")
+                    showError(getString(R.string.detail_contribution_custom_invalid_amount))
                 }
             }
-            .setNegativeButton("Скасувати", null)
+            .setNegativeButton(getString(R.string.action_cancel), null)
         builder.show()
     }
 
@@ -331,7 +331,7 @@ class GoalDetailActivity : LocalizedActivity() {
                 goal = updatedGoal
                 renderGoalDetails()
                 saveGoalToPreferences()
-                Toast.makeText(this, "Ціль оновлена", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.detail_goal_updated), Toast.LENGTH_SHORT).show()
             }
 
             supportFragmentManager.clearFragmentResultListener(EditGoalDialogFragment.REQUEST_KEY)
@@ -343,9 +343,9 @@ class GoalDetailActivity : LocalizedActivity() {
 
     private fun showError(message: String) {
         val builder = AlertDialog.Builder(this)
-            .setTitle("Помилка")
+            .setTitle(getString(R.string.dialog_error_title))
             .setMessage(message)
-            .setPositiveButton("OK", null)
+            .setPositiveButton(getString(R.string.action_ok), null)
         builder.show()
     }
 
