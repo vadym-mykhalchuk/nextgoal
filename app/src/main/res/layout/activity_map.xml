@@ -103,6 +103,16 @@
                 android:textAppearance="@style/TextAppearance.App.BodySecondary"
                 android:lineSpacingExtra="2dp" />
 
+            <ImageView
+                android:id="@+id/countryInfoImage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/map_country_info_image_content_description"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/countryInfoAction"
                 style="@style/Widget.App.Button.Primary"
