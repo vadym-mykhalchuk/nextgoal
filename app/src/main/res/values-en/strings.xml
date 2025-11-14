@@ -55,6 +55,8 @@
     <string name="action_cancel">Cancel</string>
     <string name="action_close">Close</string>
     <string name="add_goal_currency_hint">Currency</string>
+    <string name="add_goal_save_success_toast">Goal saved!</string>
+    <string name="add_goal_validation_error_toast">Please fill in all fields!</string>
 
     <string name="dialog_error_title">Error</string>
 
