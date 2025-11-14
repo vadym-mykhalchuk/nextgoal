@@ -84,10 +84,18 @@ class GoalAdapter(
         holder.goalProgressBar.setProgressCompat(progress, true)
         val savedFormatted = formatCurrency(goal.savedAmount, currency)
         val targetFormatted = formatCurrency(goal.targetAmount, currency)
-        holder.goalAmount.text = "$savedFormatted з $targetFormatted"
+        holder.goalAmount.text = context.getString(
+            R.string.goal_amount_summary,
+            savedFormatted,
+            targetFormatted
+        )
         holder.goalDailyContribution.text = formatCurrency(goal.dailyContribution, currency)
         holder.goalDaysRemaining.text = if (goal.dailyContribution > 0) {
-            "$daysLeft днів"
+            context.resources.getQuantityString(
+                R.plurals.goal_days_remaining,
+                daysLeft,
+                daysLeft
+            )
         } else {
             "—"
         }
