@@ -95,13 +95,20 @@
                     android:tint="@color/text_secondary" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/countryInfoDescription"
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/countryInfoFactsScroll"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_sm"
-                android:textAppearance="@style/TextAppearance.App.BodySecondary"
-                android:lineSpacingExtra="2dp" />
+                android:fillViewport="true"
+                android:overScrollMode="ifContentScrolls">
+
+                <LinearLayout
+                    android:id="@+id/countryInfoFactsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </androidx.core.widget.NestedScrollView>
 
             <ImageView
                 android:id="@+id/countryInfoImage"

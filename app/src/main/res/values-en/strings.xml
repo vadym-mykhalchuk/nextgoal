@@ -141,6 +141,7 @@
     <string name="map_country_info_description_portugal">Explore financial guidance and tools tailored for Portugal.</string>
     <string name="map_country_info_title_ukraine">Ukraine</string>
     <string name="map_country_info_description_ukraine">Functionality for this country will be added in future updates.</string>
+    <string name="map_country_fact_index_format">%1$d.</string>
     <!-- Localized country names mapped by ISO code -->
     <string name="map_country_name_afg">Afghanistan</string>
     <string name="map_country_name_ago">Angola</string>
