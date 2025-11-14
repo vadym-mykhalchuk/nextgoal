@@ -177,6 +177,7 @@ class MapActivity : LocalizedActivity() {
     private companion object {
         private const val MAP_UNLOCK_PREFS = "map_unlock_prefs"
         private const val MAP_UNLOCK_ORDER_KEY = "country_unlock_order"
+        private const val MAP_COUNTRY_VIEW_COUNT_PREFIX = "country_view_count"
         private const val SMALL_TOTAL_TARGET_THRESHOLD = 100_000
         private const val LIMITED_UNLOCKABLE_COUNTRIES = 30
         private const val MIN_COUNTRY_UNLOCK_REQUIREMENT = 500
@@ -249,6 +250,7 @@ class MapActivity : LocalizedActivity() {
         }
 
         val info = buildCountryInfo(feature, isoCode)
+        registerCountryView(isoCode)
         renderCountryInfo(info)
     }
 
@@ -475,11 +477,20 @@ class MapActivity : LocalizedActivity() {
     private fun updateMapStyles(unlockState: MapUnlockState) {
         val unlockedFill = ContextCompat.getColor(this, R.color.map_unlocked_fill)
         val unlockedStroke = ContextCompat.getColor(this, R.color.map_unlocked_stroke)
-        val styles = unlockState.unlockedCountryIds.associateWith {
-            CountryMapView.FeatureStyle(
-                fillColor = unlockedFill,
-                strokeColor = unlockedStroke
-            )
+        val revisitedFill = ContextCompat.getColor(this, R.color.map_revisited_fill)
+        val revisitedStroke = ContextCompat.getColor(this, R.color.map_revisited_stroke)
+        val styles = unlockState.unlockedCountryIds.associateWith { isoCode ->
+            if (hasCountryBeenRevisited(isoCode)) {
+                CountryMapView.FeatureStyle(
+                    fillColor = revisitedFill,
+                    strokeColor = revisitedStroke
+                )
+            } else {
+                CountryMapView.FeatureStyle(
+                    fillColor = unlockedFill,
+                    strokeColor = unlockedStroke
+                )
+            }
         }
         binding.countryMap.setFeatureStyles(styles)
     }
@@ -534,5 +545,25 @@ class MapActivity : LocalizedActivity() {
     private fun hideCountryInfo() {
         binding.countryInfoCard.isVisible = false
         binding.countryMap.interactionsEnabled = true
+    }
+
+    private fun registerCountryView(isoCode: String?) {
+        if (isoCode.isNullOrBlank()) return
+        val key = getCountryViewCountKey(isoCode)
+        val current = mapUnlockPrefs.getInt(key, 0)
+        mapUnlockPrefs.edit()
+            .putInt(key, current + 1)
+            .apply()
+        currentUnlockState?.let { updateMapStyles(it) }
+    }
+
+    private fun hasCountryBeenRevisited(isoCode: String): Boolean {
+        val key = getCountryViewCountKey(isoCode)
+        return mapUnlockPrefs.getInt(key, 0) >= 2
+    }
+
+    private fun getCountryViewCountKey(isoCode: String): String {
+        val normalized = isoCode.uppercase(Locale.ROOT)
+        return "${MAP_COUNTRY_VIEW_COUNT_PREFIX}_$normalized"
     }
 }
