@@ -53,7 +53,7 @@ class AddGoalActivityTest {
         val storedGoals = GoalStorage.loadGoals(preferences)
         assertTrue(storedGoals.any { it.title == "Нова ціль" && it.savedAmount == 1000 && it.targetAmount == 2500 })
 
-        assertEquals("Ціль збережено!", ShadowToast.getTextOfLatestToast())
+        assertEquals(activity.getString(R.string.add_goal_save_success_toast), ShadowToast.getTextOfLatestToast())
     }
 
     @Test
@@ -91,6 +91,6 @@ class AddGoalActivityTest {
         val storedGoals = GoalStorage.loadGoals(preferences)
         assertTrue(storedGoals.any { it.title == "Коми в числах" && it.savedAmount == 1000 && it.targetAmount == 2500 })
 
-        assertEquals("Ціль збережено!", ShadowToast.getTextOfLatestToast())
+        assertEquals(activity.getString(R.string.add_goal_save_success_toast), ShadowToast.getTextOfLatestToast())
     }
 }

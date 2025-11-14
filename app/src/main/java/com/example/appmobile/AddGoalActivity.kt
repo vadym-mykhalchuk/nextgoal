@@ -94,9 +94,9 @@ class AddGoalActivity : LocalizedActivity() {
             setResult(RESULT_OK, intent)
             finish()
 
-            Toast.makeText(this, "Ціль збережено!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.add_goal_save_success_toast), Toast.LENGTH_SHORT).show()
         } else {
-            Toast.makeText(this, "Будь ласка, заповніть усі поля!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.add_goal_validation_error_toast), Toast.LENGTH_SHORT).show()
         }
     }
 

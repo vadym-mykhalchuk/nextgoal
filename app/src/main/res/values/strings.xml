@@ -52,6 +52,8 @@
     <string name="action_cancel">Скасувати</string>
     <string name="action_close">Закрити</string>
     <string name="add_goal_currency_hint">Валюта</string>
+    <string name="add_goal_save_success_toast">Ціль збережено!</string>
+    <string name="add_goal_validation_error_toast">Будь ласка, заповніть усі поля!</string>
 
     <string name="dialog_error_title">Помилка</string>
 
