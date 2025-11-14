@@ -36,9 +36,11 @@
     <string name="detail_recent_deposit_title">Goal deposit</string>
     <string name="detail_goal_missing">Unable to find the selected goal</string>
     <string name="detail_contribution_custom_option">Enter amount manually</string>
+    <string name="detail_contribution_option_unavailable">Daily contribution unavailable</string>
     <string name="detail_contribution_dialog_title">Select contribution</string>
     <string name="detail_contribution_custom_hint">Enter amount</string>
     <string name="detail_contribution_custom_title">Enter deposit amount</string>
+    <string name="detail_contribution_invalid_amount">Contribution amount must be greater than 0</string>
     <string name="detail_contribution_custom_invalid_amount">Invalid amount</string>
     <string name="detail_goal_updated">Goal updated</string>
 
