@@ -34,4 +34,6 @@
     <color name="map_locked_stroke">#FF3A3F46</color>
     <color name="map_unlocked_fill">#66FFD600</color>
     <color name="map_unlocked_stroke">#FFFFD600</color>
+    <color name="map_revisited_fill">#99A67C00</color>
+    <color name="map_revisited_stroke">#FFA67C00</color>
 </resources>
