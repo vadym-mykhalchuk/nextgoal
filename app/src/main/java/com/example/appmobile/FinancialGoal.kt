@@ -27,31 +27,32 @@ data class FinancialGoal(
     companion object {
         fun fromString(goalString: String): FinancialGoal {
             val delimiter = if (goalString.contains("|")) "|" else ","
-            val parts = goalString.split(delimiter)
-            val currencyCode = parts.getOrNull(7) ?: GoalCurrency.UAH.code
+            val rawParts = goalString.split(delimiter)
+            val parts = rawParts.map { it.trim() }
+            val currencyCode = parts.getOrNull(7)?.takeIf { it.isNotBlank() } ?: GoalCurrency.UAH.code
             val id = parts.getOrNull(8)?.takeIf { it.isNotBlank() } ?: UUID.randomUUID().toString()
             return if (parts.size >= 7) {
                 FinancialGoal(
                     id = id,
-                    title = parts[0],
-                    description = parts[1],
-                    savedAmount = parts[2].toInt(),
-                    targetAmount = parts[3].toInt(),
-                    progress = parts[4].toInt(),
-                    dailyContribution = parts[5].toInt(),
-                    expectedDate = parts[6],
+                    title = parts.getOrNull(0).orEmpty(),
+                    description = parts.getOrNull(1).orEmpty(),
+                    savedAmount = parts.getOrNull(2)?.toIntOrNull() ?: 0,
+                    targetAmount = parts.getOrNull(3)?.toIntOrNull() ?: 0,
+                    progress = parts.getOrNull(4)?.toIntOrNull() ?: 0,
+                    dailyContribution = parts.getOrNull(5)?.toIntOrNull() ?: 0,
+                    expectedDate = parts.getOrNull(6).orEmpty(),
                     currencyCode = currencyCode
                 )
             } else {
                 FinancialGoal(
                     id = id,
-                    title = parts[0],
+                    title = parts.getOrNull(0).orEmpty(),
                     description = "",
                     savedAmount = parts.getOrNull(1)?.toIntOrNull() ?: 0,
                     targetAmount = parts.getOrNull(2)?.toIntOrNull() ?: 0,
                     progress = parts.getOrNull(3)?.toIntOrNull() ?: 0,
                     dailyContribution = parts.getOrNull(4)?.toIntOrNull() ?: 0,
-                    expectedDate = parts.getOrNull(5) ?: "",
+                    expectedDate = parts.getOrNull(5).orEmpty(),
                     currencyCode = currencyCode
                 )
             }
