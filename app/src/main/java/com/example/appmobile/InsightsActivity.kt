@@ -344,20 +344,14 @@ class InsightsActivity : LocalizedActivity() {
             add(Calendar.DAY_OF_YEAR, -(rangeDays - 1))
         }
 
-        val dayNames = mapOf(
-            Calendar.MONDAY to "пон",
-            Calendar.TUESDAY to "вт",
-            Calendar.WEDNESDAY to "ср",
-            Calendar.THURSDAY to "чт",
-            Calendar.FRIDAY to "пт",
-            Calendar.SATURDAY to "сб",
-            Calendar.SUNDAY to "нд"
-        )
+        val currentLocale = resources.configuration.locales.get(0)
+        val dayFormatter = SimpleDateFormat("EE", currentLocale).apply {
+            isLenient = false
+        }
 
         return buildList(rangeDays) {
             repeat(rangeDays) {
-                val dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK)
-                add(dayNames[dayOfWeek] ?: "")
+                add(dayFormatter.format(calendar.time))
                 calendar.add(Calendar.DAY_OF_YEAR, 1)
             }
         }
