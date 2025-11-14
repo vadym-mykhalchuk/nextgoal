@@ -47,6 +47,7 @@
     <string name="detail_goal_updated">Ціль оновлена</string>
 
     <string name="add_goal_title">Нова мета</string>
+    <string name="add_goal_subtitle">Заплануйте свою наступну мету</string>
     <string name="add_goal_name_hint">Наприклад: Квартира у Львові</string>
     <string name="add_goal_description_hint">Коротко опишіть вашу мету…</string>
     <string name="add_goal_target_hint">Цільова сума</string>

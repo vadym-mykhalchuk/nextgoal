@@ -76,7 +76,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xs"
-                    android:text="Заплануйте свою наступну мету"
+                    android:text="@string/add_goal_subtitle"
                     android:textAppearance="@style/TextAppearance.App.BodySecondary" />
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -84,7 +84,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_md"
-                    android:hint="Назва мети"
+                    android:hint="@string/add_goal_name_hint"
                     app:boxBackgroundColor="@color/bg_surface"
                     app:boxCornerRadiusBottomEnd="@dimen/corner_card"
                     app:boxCornerRadiusBottomStart="@dimen/corner_card"
