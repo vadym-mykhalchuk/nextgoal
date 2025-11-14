@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import com.example.appmobile.databinding.ActivityMapBinding
+import com.example.appmobile.databinding.ItemCountryFactBinding
 import com.example.appmobile.storage.GoalStorage
 import com.example.appmobile.ui.CountryMapView
 import java.text.NumberFormat
@@ -25,7 +26,7 @@ class MapActivity : LocalizedActivity() {
 
     private data class CountryInfo(
         val title: String,
-        val description: String,
+        val facts: List<String>,
         val imageResId: Int? = null
     )
 
@@ -253,7 +254,7 @@ class MapActivity : LocalizedActivity() {
 
     private fun renderCountryInfo(info: CountryInfo) {
         binding.countryInfoTitle.text = info.title
-        binding.countryInfoDescription.text = info.description
+        renderCountryFacts(info.facts)
         if (info.imageResId != null) {
             binding.countryInfoImage.setImageResource(info.imageResId)
             binding.countryInfoImage.isVisible = true
@@ -292,7 +293,7 @@ class MapActivity : LocalizedActivity() {
         }
 
         binding.countryInfoTitle.text = getString(R.string.map_locked_country_title, countryName)
-        binding.countryInfoDescription.text = description
+        renderCountryFacts(listOf(description))
         binding.countryInfoImage.isVisible = false
         binding.countryInfoAction.setText(R.string.map_locked_country_action)
         binding.countryInfoAction.setOnClickListener {
@@ -313,7 +314,7 @@ class MapActivity : LocalizedActivity() {
         if (definition != null) {
             return CountryInfo(
                 title = getString(definition.titleRes),
-                description = getString(definition.descriptionRes),
+                facts = parseFacts(getString(definition.descriptionRes)),
                 imageResId = definition.imageRes
             )
         }
@@ -324,8 +325,32 @@ class MapActivity : LocalizedActivity() {
 
         return CountryInfo(
             title = title,
-            description = getString(R.string.map_country_info_description_generic)
+            facts = parseFacts(getString(R.string.map_country_info_description_generic))
         )
+    }
+
+    private fun renderCountryFacts(facts: List<String>) {
+        val container = binding.countryInfoFactsContainer
+        container.removeAllViews()
+        val entries = facts.ifEmpty {
+            listOf(getString(R.string.map_country_info_description_generic))
+        }
+        entries.forEachIndexed { index, fact ->
+            val factBinding = ItemCountryFactBinding.inflate(layoutInflater, container, false)
+            factBinding.factIndex.text = getString(R.string.map_country_fact_index_format, index + 1)
+            factBinding.factText.text = fact
+            container.addView(factBinding.root)
+        }
+        binding.countryInfoFactsScroll.post {
+            binding.countryInfoFactsScroll.scrollTo(0, 0)
+        }
+    }
+
+    private fun parseFacts(rawText: String): List<String> {
+        return rawText
+            .split("\n")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
     }
 
     private fun getCountryDisplayName(isoCode: String): String {
