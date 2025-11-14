@@ -73,8 +73,18 @@
     <string name="nav_coming_soon">Розділ незабаром доступний</string>
 
     <string name="map_title">Карта</string>
-    <string name="map_placeholder_description">Інтерактивна карта світу, нажміть щоб побачити детальніше.</string>
+    <string name="map_placeholder_description">Відкривайте факти про країни, відкладаючи гроші у вкладці «Планер».</string>
     <string name="map_ukraine_content_description">Контури Польщі та України, накреслені на темному тлі.</string>
+    <string name="map_progress_empty">Додайте цілі у планері, щоб почати розблоковувати карту.</string>
+    <string name="map_progress_summary_locked">Відкрито %1$d з %2$d країн. Відкладіть ще %3$s, щоб відкрити наступну.</string>
+    <string name="map_progress_summary_locked_limited">Відкрито %1$d з %2$d доступних країн. До наступної залишилось %3$s. Додайте нові цілі, щоб розширити карту.</string>
+    <string name="map_progress_all_unlocked">Усі %1$d країни відкриті. Продовжуйте накопичувати!</string>
+    <string name="map_progress_all_unlocked_limited">Ви відкрили всі %1$d доступні країни з %2$d можливих. Додайте нові цілі, щоб розблокувати більше.</string>
+    <string name="map_locked_country_title">%1$s заблокована</string>
+    <string name="map_locked_country_message_amount">Щоб відкрити факт, відкладіть ще %1$s.</string>
+    <string name="map_locked_country_message_limit">Цю країну можна буде відкрити після збільшення загальної суми цілей.</string>
+    <string name="map_locked_country_message_no_goals">Створіть хоча б одну ціль, щоб почати розблоковувати карту.</string>
+    <string name="map_locked_country_action">Відкрити планер</string>
     <string name="map_country_info_title_afghanistan">Афганістан</string>
     <string name="map_country_info_description_afghanistan">Отримуйте персоналізовані фінансові поради для Афганістану.</string>
     <string name="map_country_info_title_angola">Ангола</string>
