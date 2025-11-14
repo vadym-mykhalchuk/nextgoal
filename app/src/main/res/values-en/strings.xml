@@ -43,6 +43,7 @@
     <string name="detail_goal_updated">Goal updated</string>
 
     <string name="add_goal_title">New goal</string>
+    <string name="add_goal_subtitle">Plan your next goal</string>
     <string name="add_goal_name_hint">For example: Apartment in Lviv</string>
     <string name="add_goal_description_hint">Briefly describe your goal…</string>
     <string name="add_goal_target_hint">Target amount</string>
