@@ -2,7 +2,6 @@ package com.example.appmobile.ui
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
@@ -15,6 +14,7 @@ import android.view.View
 import android.view.ScaleGestureDetector
 import android.view.ViewConfiguration
 import androidx.annotation.RawRes
+import androidx.core.content.ContextCompat
 import com.example.appmobile.R
 import org.json.JSONArray
 import org.json.JSONObject
@@ -33,6 +33,11 @@ class CountryMapView @JvmOverloads constructor(
         val id: String?,
         val name: String?,
         val properties: Map<String, String>
+    )
+
+    data class FeatureStyle(
+        val fillColor: Int,
+        val strokeColor: Int
     )
 
     private data class GeoPoint(val lon: Double, val lat: Double)
@@ -56,19 +61,23 @@ class CountryMapView @JvmOverloads constructor(
         private const val MAX_SCALE = 30f
     }
 
+    private val defaultFillColor = ContextCompat.getColor(context, R.color.map_locked_fill)
+    private val defaultStrokeColor = ContextCompat.getColor(context, R.color.map_locked_stroke)
+
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.argb(70, 0, 132, 255)
+        color = defaultFillColor
     }
 
     private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        color = Color.argb(200, 0, 122, 255)
+        color = defaultStrokeColor
         strokeWidth = resources.getDimension(R.dimen.map_outline_width)
     }
 
     private var geoFeatures: List<GeoFeature> = emptyList()
     private var projectedFeatures: List<ProjectedFeature> = emptyList()
+    private var featureStyles: Map<String, FeatureStyle> = emptyMap()
 
     private val contentBounds = RectF()
     private val transformedBounds = RectF()
@@ -99,6 +108,13 @@ class CountryMapView @JvmOverloads constructor(
 
     init {
         isClickable = true
+    }
+
+    fun setFeatureStyles(styles: Map<String, FeatureStyle>) {
+        featureStyles = styles.mapKeys { entry ->
+            entry.key.uppercase(Locale.ROOT)
+        }
+        invalidate()
     }
 
     fun loadCountryFromGeoJson(
@@ -137,8 +153,15 @@ class CountryMapView @JvmOverloads constructor(
 
         canvas.save()
         canvas.concat(drawMatrix)
-        projectedFeatures.forEach { feature ->
-            feature.paths.forEach { path ->
+        projectedFeatures.forEach { projected ->
+            val style = projected.feature.id
+                ?.uppercase(Locale.ROOT)
+                ?.let { featureStyles[it] }
+
+            fillPaint.color = style?.fillColor ?: defaultFillColor
+            strokePaint.color = style?.strokeColor ?: defaultStrokeColor
+
+            projected.paths.forEach { path ->
                 canvas.drawPath(path, fillPaint)
                 canvas.drawPath(path, strokePaint)
             }

@@ -71,8 +71,18 @@
     <string name="nav_coming_soon">This section will be available soon</string>
 
     <string name="map_title">Map</string>
-    <string name="map_placeholder_description">Interactive world map, tap to see more details.</string>
+    <string name="map_placeholder_description">Unlock country facts by saving money in the Planner tab.</string>
     <string name="map_ukraine_content_description">Outlines of Poland and Ukraine drawn on a dark background.</string>
+    <string name="map_progress_empty">Add goals in the planner to start unlocking the map.</string>
+    <string name="map_progress_summary_locked">Unlocked %1$d of %2$d countries. Save %3$s more to reveal the next one.</string>
+    <string name="map_progress_summary_locked_limited">Unlocked %1$d of %2$d available countries. Save %3$s more for the next one and add new goals to expand the map.</string>
+    <string name="map_progress_all_unlocked">All %1$d countries are unlocked. Keep saving!</string>
+    <string name="map_progress_all_unlocked_limited">You've opened all %1$d available countries out of %2$d. Add new goals to unlock even more.</string>
+    <string name="map_locked_country_title">%1$s is locked</string>
+    <string name="map_locked_country_message_amount">Save %1$s more to unlock this fact.</string>
+    <string name="map_locked_country_message_limit">Increase the total amount of your goals to unlock this country.</string>
+    <string name="map_locked_country_message_no_goals">Create at least one goal to start unlocking countries.</string>
+    <string name="map_locked_country_action">Open planner</string>
     <string name="map_country_info_title_afghanistan">Afghanistan</string>
     <string name="map_country_info_description_afghanistan">Receive personalized financial guidance tailored for Afghanistan.</string>
     <string name="map_country_info_title_angola">Angola</string>
