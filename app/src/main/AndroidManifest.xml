@@ -4,6 +4,10 @@
     tools:ignore="ExtraText">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS"
+        tools:targetApi="33" />
 
     <application
         android:name=".AppMobileApplication"
@@ -41,6 +45,19 @@
         <activity
             android:name=".SettingsActivity"
             android:theme="@style/Theme.Appmobile" />
+
+        <receiver
+            android:name=".DailyContributionReminderReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".DailyContributionReminderBootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
     </application>
 </manifest>
