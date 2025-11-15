@@ -15,9 +15,6 @@ class MapUnlockManagerTest {
         prefs.edit().clear().apply()
 
         val availableCountries = MapUnlockManager.getAvailableCountryIds(context)
-        prefs.edit()
-            .putString(MapUnlockManager.MAP_UNLOCK_ORDER_KEY, availableCountries.joinToString(","))
-            .apply()
 
         val goals = List(3) { index ->
             FinancialGoal(
@@ -42,12 +39,15 @@ class MapUnlockManagerTest {
         val totalAvailable = availableCountries.size
         val perCountryRequirement = 500L
         val expectedLastThreshold = perCountryRequirement * totalAvailable.toLong()
+        val prioritizedCountries = listOf("UKR")
+            .filter { availableCountries.contains(it) }
 
         assertEquals(expectedTotalTarget, unlockState.totalTarget)
         assertEquals(expectedTotalSaved, unlockState.totalSaved)
         assertEquals(totalAvailable, unlockState.unlockableCountryIds.size)
-        assertEquals(perCountryRequirement, unlockState.thresholdsByCountry.getValue(availableCountries.first()))
-        assertEquals(expectedLastThreshold, unlockState.thresholdsByCountry.getValue(availableCountries.last()))
+        assertEquals(prioritizedCountries, unlockState.unlockableCountryIds.take(prioritizedCountries.size))
+        assertEquals(perCountryRequirement, unlockState.thresholdsByCountry.getValue(unlockState.unlockableCountryIds.first()))
+        assertEquals(expectedLastThreshold, unlockState.thresholdsByCountry.getValue(unlockState.unlockableCountryIds.last()))
         assertEquals(totalAvailable, unlockState.unlockedCountryIds.size)
         assertTrue(unlockState.nextUnlockRemaining == null)
         assertEquals(false, unlockState.limitedAccess)

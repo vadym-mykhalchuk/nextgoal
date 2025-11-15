@@ -14,6 +14,49 @@ object MapUnlockManager {
     const val MAP_COUNTRY_VIEW_COUNT_PREFIX = "country_view_count"
 
     private const val STATIC_COUNTRY_UNLOCK_REQUIREMENT = 500L
+    private val PRIORITY_COUNTRY_CODES = listOf(
+        "UKR",
+        "USA",
+        "CAN",
+        "GBR",
+        "DEU",
+        "FRA",
+        "ESP",
+        "ITA",
+        "NLD",
+        "BEL",
+        "LUX",
+        "CHE",
+        "AUT",
+        "IRL",
+        "PRT",
+        "GRC",
+        "SWE",
+        "NOR",
+        "DNK",
+        "FIN",
+        "ISL",
+        "POL",
+        "CZE",
+        "SVK",
+        "SVN",
+        "HUN",
+        "ROU",
+        "BGR",
+        "HRV",
+        "EST",
+        "LVA",
+        "LTU",
+        "MLT",
+        "CYP",
+        "AUS",
+        "NZL",
+        "JPN",
+        "KOR",
+        "SGP",
+        "HKG",
+        "ARE"
+    )
     @Volatile
     private var cachedCountryIds: List<String>? = null
 
@@ -105,20 +148,31 @@ object MapUnlockManager {
     ): List<String> {
         val prefs = getUnlockPrefs(context)
         val stored = prefs.getString(MAP_UNLOCK_ORDER_KEY, null)
+        val prioritizedCountries = buildPrioritizedCountryList(availableCountries)
         if (!stored.isNullOrBlank()) {
             val parsed = stored.split(",")
                 .mapNotNull { it.trim().takeIf { trimmed -> trimmed.isNotEmpty() } }
                 .map { it.uppercase(Locale.ROOT) }
-            if (parsed.size == availableCountries.size && parsed.containsAll(availableCountries)) {
+            if (
+                parsed.size == availableCountries.size &&
+                parsed.containsAll(availableCountries) &&
+                parsed.take(prioritizedCountries.size) == prioritizedCountries
+            ) {
                 return parsed
             }
         }
 
-        val newOrder = availableCountries.shuffled()
+        val remainingCountries = availableCountries.filterNot { prioritizedCountries.contains(it) }
+        val newOrder = prioritizedCountries + remainingCountries.shuffled()
         prefs.edit()
             .putString(MAP_UNLOCK_ORDER_KEY, newOrder.joinToString(","))
             .apply()
         return newOrder
+    }
+
+    private fun buildPrioritizedCountryList(availableCountries: List<String>): List<String> {
+        val availableSet = availableCountries.toSet()
+        return PRIORITY_COUNTRY_CODES.filter { availableSet.contains(it) }
     }
 
     internal fun getAvailableCountryIds(context: Context): List<String> {
