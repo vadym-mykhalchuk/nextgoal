@@ -8,5 +8,6 @@ class AppMobileApplication : Application() {
         super.onCreate()
         LanguageManager.applySavedLocale(this)
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+        DailyContributionReminderScheduler.scheduleDailyReminders(this)
     }
 }
