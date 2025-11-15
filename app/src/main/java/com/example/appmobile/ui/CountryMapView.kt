@@ -1,5 +1,8 @@
 package com.example.appmobile.ui
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Matrix
@@ -13,6 +16,7 @@ import android.view.SoundEffectConstants
 import android.view.View
 import android.view.ScaleGestureDetector
 import android.view.ViewConfiguration
+import android.view.animation.DecelerateInterpolator
 import androidx.annotation.RawRes
 import androidx.core.content.ContextCompat
 import com.example.appmobile.R
@@ -52,13 +56,16 @@ class CountryMapView @JvmOverloads constructor(
     private data class ProjectedFeature(
         val feature: Feature,
         val paths: List<Path>,
-        val regions: List<Region>
+        val regions: List<Region>,
+        val bounds: RectF
     )
 
     private companion object {
         private const val INITIAL_SCALE = 5f
         private const val MIN_SCALE = 2.5f
         private const val MAX_SCALE = 30f
+        private const val FOCUS_ANIMATION_DURATION = 800L
+        private const val FOCUS_SAFE_SCALE_FACTOR = 0.9f
     }
 
     private val defaultFillColor = ContextCompat.getColor(context, R.color.map_locked_fill)
@@ -90,11 +97,16 @@ class CountryMapView @JvmOverloads constructor(
     private val drawMatrix = Matrix()
     private val inverseMatrix = Matrix()
     private var currentScale = INITIAL_SCALE
+    private var focusAnimator: ValueAnimator? = null
     private val scaleGestureDetector = ScaleGestureDetector(context, ScaleListener())
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
     private var isDragging = false
     private var lastTouchX = 0f
     private var lastTouchY = 0f
+
+    private val startMatrixValues = FloatArray(9)
+    private val endMatrixValues = FloatArray(9)
+    private val animatedMatrixValues = FloatArray(9)
 
     var interactionsEnabled: Boolean = true
         set(value) {
@@ -446,6 +458,18 @@ class CountryMapView @JvmOverloads constructor(
             }
 
             if (paths.isNotEmpty()) {
+                val featureBounds = RectF()
+                paths.forEach { path ->
+                    val pathBounds = RectF()
+                    path.computeBounds(pathBounds, true)
+                    if (!pathBounds.isEmpty) {
+                        if (featureBounds.isEmpty) {
+                            featureBounds.set(pathBounds)
+                        } else {
+                            featureBounds.union(pathBounds)
+                        }
+                    }
+                }
                 projected += ProjectedFeature(
                     feature = Feature(
                         id = geoFeature.id,
@@ -453,7 +477,8 @@ class CountryMapView @JvmOverloads constructor(
                         properties = geoFeature.properties
                     ),
                     paths = paths,
-                    regions = regions
+                    regions = regions,
+                    bounds = RectF(featureBounds)
                 )
             }
         }
@@ -549,6 +574,109 @@ class CountryMapView @JvmOverloads constructor(
         }
 
         drawMatrix.invert(inverseMatrix)
+    }
+
+    fun focusOnCountry(isoCode: String, animate: Boolean = true) {
+        val normalizedIso = isoCode.trim().uppercase(Locale.ROOT)
+        if (normalizedIso.isEmpty()) return
+        if (!isReadyForFocus()) {
+            post { focusOnCountry(normalizedIso, animate) }
+            return
+        }
+        val feature = projectedFeatures.firstOrNull { projected ->
+            projected.feature.id?.uppercase(Locale.ROOT) == normalizedIso
+        } ?: return
+        val bounds = feature.bounds
+        if (bounds.isEmpty) return
+        val viewWidth = width.toFloat()
+        val viewHeight = height.toFloat()
+        if (viewWidth <= 0f || viewHeight <= 0f) return
+
+        val padding = resources.getDimension(R.dimen.map_focus_padding)
+        val availableWidth = (viewWidth - padding * 2f).coerceAtLeast(1f)
+        val availableHeight = (viewHeight - padding * 2f).coerceAtLeast(1f)
+        val featureWidth = bounds.width().coerceAtLeast(1f)
+        val featureHeight = bounds.height().coerceAtLeast(1f)
+        val scale = min(availableWidth / featureWidth, availableHeight / featureHeight)
+        val targetScale = (scale * FOCUS_SAFE_SCALE_FACTOR).coerceIn(MIN_SCALE, MAX_SCALE)
+
+        animateToBounds(bounds, targetScale, animate)
+    }
+
+    private fun isReadyForFocus(): Boolean {
+        return width > 0 && height > 0 && projectedFeatures.isNotEmpty()
+    }
+
+    private fun animateToBounds(bounds: RectF, targetScale: Float, animate: Boolean) {
+        val startScale = currentScale
+        val endMatrix = buildFocusedMatrix(bounds, targetScale, startScale)
+        focusAnimator?.cancel()
+        if (!animate) {
+            drawMatrix.set(endMatrix)
+            currentScale = targetScale
+            constrainTranslation()
+            invalidate()
+            return
+        }
+
+        val startMatrix = Matrix(drawMatrix)
+        focusAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = FOCUS_ANIMATION_DURATION
+            interpolator = DecelerateInterpolator()
+            addUpdateListener { animator ->
+                val fraction = animator.animatedFraction
+                interpolateMatrix(startMatrix, endMatrix, fraction)
+                currentScale = startScale + (targetScale - startScale) * fraction
+                updateInverseMatrixOnly()
+                invalidate()
+            }
+            addListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    drawMatrix.set(endMatrix)
+                    currentScale = targetScale
+                    constrainTranslation()
+                    invalidate()
+                }
+
+                override fun onAnimationCancel(animation: Animator) {
+                    constrainTranslation()
+                }
+            })
+            start()
+        }
+    }
+
+    private fun buildFocusedMatrix(bounds: RectF, targetScale: Float, startScale: Float): Matrix {
+        val matrix = Matrix(drawMatrix)
+        val scaleFactor = (targetScale / startScale).takeIf { it.isFinite() && it > 0f } ?: 1f
+        val pivotX = bounds.centerX()
+        val pivotY = bounds.centerY()
+        matrix.postScale(scaleFactor, scaleFactor, pivotX, pivotY)
+        val mappedCenter = floatArrayOf(pivotX, pivotY)
+        matrix.mapPoints(mappedCenter)
+        val dx = width / 2f - mappedCenter[0]
+        val dy = height / 2f - mappedCenter[1]
+        matrix.postTranslate(dx, dy)
+        return matrix
+    }
+
+    private fun interpolateMatrix(start: Matrix, end: Matrix, fraction: Float) {
+        start.getValues(startMatrixValues)
+        end.getValues(endMatrixValues)
+        for (i in 0 until 9) {
+            animatedMatrixValues[i] = startMatrixValues[i] +
+                (endMatrixValues[i] - startMatrixValues[i]) * fraction
+        }
+        drawMatrix.setValues(animatedMatrixValues)
+    }
+
+    private fun updateInverseMatrixOnly() {
+        drawMatrix.invert(inverseMatrix)
+    }
+
+    override fun onDetachedFromWindow() {
+        focusAnimator?.cancel()
+        super.onDetachedFromWindow()
     }
 
     private inner class ScaleListener : ScaleGestureDetector.SimpleOnScaleGestureListener() {

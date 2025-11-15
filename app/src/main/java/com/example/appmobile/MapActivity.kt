@@ -353,7 +353,7 @@ class MapActivity : LocalizedActivity() {
         intent?.removeExtra(MapUnlockManager.EXTRA_HIGHLIGHT_COUNTRY)
         val unlockState = currentUnlockState
         if (unlockState?.unlockedCountryIds?.contains(isoCode) == true) {
-            showCountryInfoForIso(isoCode)
+            binding.countryMap.focusOnCountry(isoCode, animate = true)
         }
     }
 
