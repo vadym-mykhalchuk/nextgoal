@@ -31,7 +31,7 @@ class MapActivity : LocalizedActivity() {
 
     private companion object {
         private const val MAP_COUNTRY_VIEW_COUNT_PREFIX = MapUnlockManager.MAP_COUNTRY_VIEW_COUNT_PREFIX
-        private const val REVISIT_COLOR_THRESHOLD = 2
+        private const val REVISIT_COLOR_THRESHOLD = 1
         private const val GOAL_PREFS_NAME = "goal_prefs"
     }
 
