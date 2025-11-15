@@ -64,6 +64,7 @@ dependencies {
     testImplementation(libs.junit) // Тестування
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
+    testImplementation("io.mockk:mockk:1.13.12")
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 }
