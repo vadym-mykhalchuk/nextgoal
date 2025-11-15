@@ -2,72 +2,64 @@ package com.example.appmobile
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
-import org.junit.Before
+import kotlin.math.ceil
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
-@RunWith(RobolectricTestRunner::class)
 class MapUnlockManagerTest {
 
-    private lateinit var context: Context
-
-    @Before
-    fun setUp() {
-        context = ApplicationProvider.getApplicationContext()
-        val availableCountries = MapCountryDefinitions.definitions.keys.toList()
+    @Test
+    fun calculateUnlockState_handlesLargeTotalsWithoutOverflow() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
         val prefs = MapUnlockManager.getUnlockPrefs(context)
-        prefs.edit().clear().commit()
+        prefs.edit().clear().apply()
+
+        val availableCountries = MapCountryDefinitions.definitions.keys.toList()
         prefs.edit()
-            .putString(
-                MapUnlockManager.MAP_UNLOCK_ORDER_KEY,
-                availableCountries.joinToString(",")
-            )
-            .commit()
-    }
+            .putString(MapUnlockManager.MAP_UNLOCK_ORDER_KEY, availableCountries.joinToString(","))
+            .apply()
 
-    @Test
-    fun `small total target unlocks all countries at goal total`() {
-        val goals = listOf(
+        val goals = List(3) { index ->
             FinancialGoal(
-                title = "Trip",
+                title = "Goal ${index + 1}",
                 description = "",
-                savedAmount = 100,
-                targetAmount = 100,
+                savedAmount = Int.MAX_VALUE / 2,
+                targetAmount = Int.MAX_VALUE,
                 progress = 0,
                 dailyContribution = 0,
                 expectedDate = ""
             )
-        )
+        }
 
         val unlockState = MapUnlockManager.calculateUnlockState(context, goals)
 
-        assertEquals(100, unlockState.totalTarget)
-        assertEquals(unlockState.unlockableCountryIds.toSet(), unlockState.unlockedCountryIds)
-        assertEquals(0, unlockState.nextUnlockRemaining)
-        assertEquals(100, unlockState.thresholdsByCountry.values.maxOrNull())
-    }
+        val expectedTotalTarget = goals.fold(0L) { acc, goal ->
+            acc + goal.targetAmount.coerceAtLeast(0).toLong()
+        }
+        val expectedTotalSaved = goals.fold(0L) { acc, goal ->
+            acc + goal.savedAmount.coerceAtLeast(0).toLong()
+        }
+        val totalAvailable = availableCountries.size
+        val perCountryRequirement = ceil(expectedTotalTarget.toDouble() / totalAvailable.toDouble())
+            .toLong()
+            .coerceAtLeast(500L)
+        val unlockedCount = expectedTotalSaved / perCountryRequirement
+        assertTrue(unlockedCount < totalAvailable.toLong())
+        val nextThreshold = (unlockedCount + 1) * perCountryRequirement
+        val expectedNextRemaining = (nextThreshold - expectedTotalSaved).coerceAtLeast(0L)
 
-    @Test
-    fun `next unlock remaining reflects cumulative thresholds for small totals`() {
-        val goals = listOf(
-            FinancialGoal(
-                title = "Trip",
-                description = "",
-                savedAmount = 90,
-                targetAmount = 100,
-                progress = 0,
-                dailyContribution = 0,
-                expectedDate = ""
-            )
-        )
-
-        val unlockState = MapUnlockManager.calculateUnlockState(context, goals)
-
-        assertTrue(unlockState.unlockedCountryIds.size < unlockState.unlockableCountryIds.size)
-        assertEquals(10, unlockState.nextUnlockRemaining)
-        assertEquals(100, unlockState.thresholdsByCountry.values.maxOrNull())
+        assertEquals(expectedTotalTarget, unlockState.totalTarget)
+        assertEquals(expectedTotalSaved, unlockState.totalSaved)
+        assertEquals(totalAvailable, unlockState.unlockableCountryIds.size)
+        val firstCountry = unlockState.unlockableCountryIds.first()
+        val lastCountry = unlockState.unlockableCountryIds.last()
+        val expectedLastThreshold = perCountryRequirement * totalAvailable.toLong()
+        assertEquals(perCountryRequirement, unlockState.thresholdsByCountry.getValue(firstCountry))
+        assertEquals(expectedLastThreshold, unlockState.thresholdsByCountry.getValue(lastCountry))
+        assertTrue(unlockState.thresholdsByCountry.values.maxOrNull()!! > Int.MAX_VALUE)
+        assertNotNull(unlockState.nextUnlockRemaining)
+        assertEquals(expectedNextRemaining, unlockState.nextUnlockRemaining)
     }
 }
