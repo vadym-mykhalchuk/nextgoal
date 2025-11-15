@@ -6,8 +6,10 @@ import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PointF
+import android.graphics.RectF
 import android.graphics.Shader
 import android.util.AttributeSet
+import android.view.MotionEvent
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.example.appmobile.R
@@ -24,6 +26,14 @@ open class SavingsTrendChartView @JvmOverloads constructor(
 ) : View(context, attrs, defStyleAttr) {
 
     var dataPoints: List<Float> = emptyList()
+        set(value) {
+            field = value
+            clearHighlight()
+            renderedPoints = emptyList()
+            invalidate()
+        }
+
+    var valueFormatter: ((Float) -> String)? = null
         set(value) {
             field = value
             invalidate()
@@ -73,6 +83,11 @@ open class SavingsTrendChartView @JvmOverloads constructor(
     }
 
     private val axisLabelPadding = resources.displayMetrics.density * 4f
+    private val highlightCircleRadius = resources.displayMetrics.density * 4.5f
+    private val highlightBubblePadding = resources.displayMetrics.density * 6f
+    private val highlightBubbleRadius = resources.displayMetrics.density * 8f
+    private val highlightBubbleSpacing = resources.displayMetrics.density * 8f
+    private val highlightLineSpacing = resources.displayMetrics.density * 2f
 
     private val path = Path()
     private val fillPath = Path()
@@ -83,6 +98,35 @@ open class SavingsTrendChartView @JvmOverloads constructor(
     private var chartLeft = 0f
     private var chartRight = 0f
     private var yAxisLabelMaxWidth = 0f
+    private var renderedPoints: List<PointF> = emptyList()
+    private var highlightedIndex: Int? = null
+
+    private val highlightOuterPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = ContextCompat.getColor(context, R.color.bg_surface)
+        style = Paint.Style.FILL
+    }
+
+    private val highlightInnerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = ContextCompat.getColor(context, R.color.accent_yellow)
+        style = Paint.Style.FILL
+    }
+
+    private val highlightTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = ContextCompat.getColor(context, R.color.text_primary)
+        textSize = resources.displayMetrics.scaledDensity * 12f
+        textAlign = Paint.Align.CENTER
+    }
+
+    private val highlightBackgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = ContextCompat.getColor(context, R.color.bg_surface)
+        style = Paint.Style.FILL
+    }
+
+    private val highlightBackgroundRect = RectF()
+
+    init {
+        isClickable = true
+    }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
@@ -172,9 +216,11 @@ open class SavingsTrendChartView @JvmOverloads constructor(
             fillPath.reset()
             chartStartX = chartLeft
             chartEndX = chartRight
+            renderedPoints = emptyList()
         }
 
         drawXAxisLabels(canvas)
+        drawHighlight(canvas)
     }
 
     private fun drawGrid(canvas: Canvas, segments: Int) {
@@ -218,6 +264,7 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         }
 
         if (points.isEmpty()) return
+        renderedPoints = points
 
         path.reset()
         fillPath.reset()
@@ -257,6 +304,130 @@ open class SavingsTrendChartView @JvmOverloads constructor(
 
         canvas.drawPath(fillPath, fillPaint)
         canvas.drawPath(path, linePaint)
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (renderedPoints.isEmpty()) {
+            return super.onTouchEvent(event)
+        }
+
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                parent?.requestDisallowInterceptTouchEvent(true)
+                updateHighlight(event.x)
+                return true
+            }
+
+            MotionEvent.ACTION_MOVE -> {
+                updateHighlight(event.x)
+                return true
+            }
+
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                parent?.requestDisallowInterceptTouchEvent(false)
+                clearHighlight()
+                return true
+            }
+        }
+
+        return super.onTouchEvent(event)
+    }
+
+    override fun performClick(): Boolean {
+        super.performClick()
+        return true
+    }
+
+    private fun updateHighlight(touchX: Float) {
+        if (renderedPoints.isEmpty()) return
+        val clampedX = touchX.coerceIn(chartStartX, chartEndX)
+        var nearestIndex = 0
+        var minDistance = Float.MAX_VALUE
+        renderedPoints.forEachIndexed { index, point ->
+            val distance = abs(point.x - clampedX)
+            if (distance < minDistance) {
+                minDistance = distance
+                nearestIndex = index
+            }
+        }
+        if (highlightedIndex != nearestIndex) {
+            highlightedIndex = nearestIndex
+            invalidate()
+        } else {
+            // ensure redraw to move tooltip vertically when finger moves within same point
+            invalidate()
+        }
+    }
+
+    private fun clearHighlight() {
+        if (highlightedIndex != null) {
+            highlightedIndex = null
+            invalidate()
+        }
+    }
+
+    private fun drawHighlight(canvas: Canvas) {
+        val index = highlightedIndex ?: return
+        val point = renderedPoints.getOrNull(index) ?: return
+        val dayLabel = _xAxisLabels.getOrNull(index) ?: return
+        val value = dataPoints.getOrNull(index) ?: return
+
+        val valueLabel = formatValue(value)
+        val lines = listOf(dayLabel, valueLabel)
+        val metrics = highlightTextPaint.fontMetrics
+        val lineHeight = metrics.bottom - metrics.top
+        val textHeight = lines.size * lineHeight + (lines.size - 1) * highlightLineSpacing
+        val textWidth = lines.maxOfOrNull { highlightTextPaint.measureText(it) } ?: 0f
+        val bubbleWidth = textWidth + highlightBubblePadding * 2f
+        val bubbleHeight = textHeight + highlightBubblePadding * 2f
+
+        val minLeft = paddingLeft.toFloat() + axisLabelPadding
+        val maxRight = width - paddingRight.toFloat() - axisLabelPadding
+
+        var left = point.x - bubbleWidth / 2f
+        var right = left + bubbleWidth
+        if (left < minLeft) {
+            left = minLeft
+            right = left + bubbleWidth
+        } else if (right > maxRight) {
+            right = maxRight
+            left = right - bubbleWidth
+        }
+
+        var top = point.y - highlightCircleRadius - highlightBubbleSpacing - bubbleHeight
+        var bottom = top + bubbleHeight
+        val minimumTop = paddingTop.toFloat() + axisLabelPadding
+        if (top < minimumTop) {
+            top = point.y + highlightCircleRadius + highlightBubbleSpacing
+            bottom = top + bubbleHeight
+        }
+
+        highlightBackgroundRect.set(left, top, right, bottom)
+        canvas.drawRoundRect(
+            highlightBackgroundRect,
+            highlightBubbleRadius,
+            highlightBubbleRadius,
+            highlightBackgroundPaint
+        )
+
+        var textY = top + highlightBubblePadding - metrics.top
+        lines.forEach { line ->
+            canvas.drawText(line, (left + right) / 2f, textY, highlightTextPaint)
+            textY += lineHeight + highlightLineSpacing
+        }
+
+        canvas.drawCircle(point.x, point.y, highlightCircleRadius * 1.8f, highlightOuterPaint)
+        canvas.drawCircle(point.x, point.y, highlightCircleRadius, highlightInnerPaint)
+    }
+
+    private fun formatValue(value: Float): String {
+        valueFormatter?.invoke(value)?.let { return it }
+        val rounded = value.roundToInt()
+        return if (abs(value - rounded) < 0.01f) {
+            rounded.toString()
+        } else {
+            String.format(Locale.getDefault(), "%.1f", value)
+        }
     }
 
     private fun drawYAxisLabels(canvas: Canvas, segments: Int) {

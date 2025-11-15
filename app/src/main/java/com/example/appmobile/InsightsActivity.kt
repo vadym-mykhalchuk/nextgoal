@@ -13,6 +13,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import kotlin.math.roundToInt
 
 private enum class ChartRange { LAST_7_DAYS, LAST_30_DAYS }
 
@@ -44,6 +45,15 @@ class InsightsActivity : LocalizedActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityInsightsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        binding.savingsTrendChart.valueFormatter = { value ->
+            val currency = selectedCurrency ?: GoalCurrency.UAH
+            getString(
+                R.string.insights_amount_with_currency,
+                formatNumber(value.roundToInt()),
+                currency.shortLabel
+            )
+        }
 
         setupCurrencyFilter()
         setupRecentDepositsList()
