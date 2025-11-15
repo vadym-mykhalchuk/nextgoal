@@ -87,7 +87,7 @@
     <string name="map_progress_summary_locked">Unlocked %1$d of %2$d countries. Save %3$s more to reveal the next one.</string>
     <string name="map_progress_summary_locked_limited">Unlocked %1$d of %2$d available countries. Save %3$s more for the next one and add new goals to expand the map.</string>
     <string name="map_progress_all_unlocked">All %1$d countries are unlocked. Keep saving!</string>
-    <string name="map_progress_all_unlocked_limited">You've opened all %1$d available countries out of %2$d. Add new goals to unlock even more.</string>
+    <string name="map_progress_all_unlocked_limited">You\'ve opened all %1$d available countries out of %2$d. Add new goals to unlock even more.</string>
     <string name="map_locked_country_title">%1$s is locked</string>
     <string name="map_locked_country_message_amount">Save %1$s more to unlock this fact.</string>
     <string name="map_locked_country_message_limit">Increase the total amount of your goals to unlock this country.</string>
@@ -133,14 +133,14 @@
     <string name="map_country_info_description_united_kingdom">2009 find near Lichfield, England featuring 3,500 gold and silver artifacts from the 7th century that were unearthed by detectorist Terry Herbert.</string>
     <string name="map_country_info_title_greece">Treasury of Atreus</string>
     <string name="map_country_info_description_greece">1876 excavation in Mycenae, Greece that revealed a golden mask and ceremonial weapons discovered by Heinrich Schliemann.</string>
-    <string name="map_country_info_title_turkey">Troy (Priam's Treasure)</string>
+    <string name="map_country_info_title_turkey">Troy (Priam\'s Treasure)</string>
     <string name="map_country_info_description_turkey">1873 discovery in Hisarlik, Turkey where Heinrich Schliemann uncovered gold, silver, precious ornaments, and over 100 remarkable jewels.</string>
     <string name="map_country_info_title_india">Shiva Temple Treasure</string>
     <string name="map_country_info_description_india">2025 recovery in Kovilur, India where workers restoring the temple unearthed 103 gold coins.</string>
     <string name="map_country_info_title_netherlands">Netherlands Hoard</string>
     <string name="map_country_info_description_netherlands">2023 find in Bunnik, Utrecht, Netherlands that revealed 381 coins discovered by Gert-Jan Messelaar and Reinier Kelink.</string>
     <string name="map_country_info_title_china">Terracotta Army</string>
-    <string name="map_country_info_description_china">1974 excavation near Xi'an, China where farmer Yang Zhifa uncovered 8,000 warrior statues and cavalry figures.</string>
+    <string name="map_country_info_description_china">1974 excavation near Xi\'an, China where farmer Yang Zhifa uncovered 8,000 warrior statues and cavalry figures.</string>
     <string name="map_country_info_title_sweden">Swedish Treasure</string>
     <string name="map_country_info_description_sweden">2025 discovery in Stockholm, Sweden of 20,000 coins, rings, and other jewelry pieces found by a local fisherman.</string>
     <string name="map_country_info_title_egypt">Tomb of Tutankhamun</string>
