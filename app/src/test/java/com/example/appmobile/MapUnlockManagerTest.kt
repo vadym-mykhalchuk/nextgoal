@@ -2,24 +2,19 @@ package com.example.appmobile
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
-import kotlin.math.ceil
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MapUnlockManagerTest {
 
     @Test
-    fun calculateUnlockState_handlesLargeTotalsWithoutOverflow() {
+    fun calculateUnlockState_usesStaticPerCountryRequirement() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val prefs = MapUnlockManager.getUnlockPrefs(context)
         prefs.edit().clear().apply()
 
-        val availableCountries = MapCountryDefinitions.definitions.keys.toList()
-        prefs.edit()
-            .putString(MapUnlockManager.MAP_UNLOCK_ORDER_KEY, availableCountries.joinToString(","))
-            .apply()
+        val availableCountries = MapUnlockManager.getAvailableCountryIds(context)
 
         val goals = List(3) { index ->
             FinancialGoal(
@@ -42,24 +37,20 @@ class MapUnlockManagerTest {
             acc + goal.savedAmount.coerceAtLeast(0).toLong()
         }
         val totalAvailable = availableCountries.size
-        val perCountryRequirement = ceil(expectedTotalTarget.toDouble() / totalAvailable.toDouble())
-            .toLong()
-            .coerceAtLeast(500L)
-        val unlockedCount = expectedTotalSaved / perCountryRequirement
-        assertTrue(unlockedCount < totalAvailable.toLong())
-        val nextThreshold = (unlockedCount + 1) * perCountryRequirement
-        val expectedNextRemaining = (nextThreshold - expectedTotalSaved).coerceAtLeast(0L)
+        val perCountryRequirement = 500L
+        val expectedLastThreshold = perCountryRequirement * totalAvailable.toLong()
+        val prioritizedCountries = listOf("UKR")
+            .filter { availableCountries.contains(it) }
 
         assertEquals(expectedTotalTarget, unlockState.totalTarget)
         assertEquals(expectedTotalSaved, unlockState.totalSaved)
         assertEquals(totalAvailable, unlockState.unlockableCountryIds.size)
-        val firstCountry = unlockState.unlockableCountryIds.first()
-        val lastCountry = unlockState.unlockableCountryIds.last()
-        val expectedLastThreshold = perCountryRequirement * totalAvailable.toLong()
-        assertEquals(perCountryRequirement, unlockState.thresholdsByCountry.getValue(firstCountry))
-        assertEquals(expectedLastThreshold, unlockState.thresholdsByCountry.getValue(lastCountry))
-        assertTrue(unlockState.thresholdsByCountry.values.maxOrNull()!! > Int.MAX_VALUE)
-        assertNotNull(unlockState.nextUnlockRemaining)
-        assertEquals(expectedNextRemaining, unlockState.nextUnlockRemaining)
+        assertEquals(prioritizedCountries, unlockState.unlockableCountryIds.take(prioritizedCountries.size))
+        assertEquals(perCountryRequirement, unlockState.thresholdsByCountry.getValue(unlockState.unlockableCountryIds.first()))
+        assertEquals(expectedLastThreshold, unlockState.thresholdsByCountry.getValue(unlockState.unlockableCountryIds.last()))
+        assertEquals(totalAvailable, unlockState.unlockedCountryIds.size)
+        assertTrue(unlockState.nextUnlockRemaining == null)
+        assertEquals(false, unlockState.limitedAccess)
+        assertEquals(true, unlockState.hasGoals)
     }
 }
