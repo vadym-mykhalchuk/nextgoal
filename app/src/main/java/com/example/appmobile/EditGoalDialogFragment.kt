@@ -4,9 +4,10 @@ import android.app.Dialog
 import android.os.Build
 import android.os.Bundle
 import android.view.ViewGroup
-import androidx.fragment.app.DialogFragment
-import androidx.core.widget.doAfterTextChanged
+import android.view.WindowManager
 import androidx.core.os.bundleOf
+import androidx.core.widget.doAfterTextChanged
+import androidx.fragment.app.DialogFragment
 import com.example.appmobile.databinding.DialogEditGoalBinding
 import java.text.NumberFormat
 import kotlin.math.roundToInt
@@ -33,7 +34,11 @@ class EditGoalDialogFragment : DialogFragment() {
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
-        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialog.window?.apply {
+            setBackgroundDrawableResource(android.R.color.transparent)
+            addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            setDimAmount(0.75f)
+        }
 
         // Встановлюємо початкові значення в поля вводу
         binding.goalTitleInput.setText(goal.title)
