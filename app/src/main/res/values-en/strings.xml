@@ -347,7 +347,6 @@
     <string name="settings_language_option_english">English</string>
     <string name="settings_language_dialog_title">Choose language</string>
     <string name="settings_theme_label">Theme</string>
-    <string name="settings_theme_value">Dark</string>
     <string name="insights_title">Insights</string>
     <string name="insights_subtitle">Insights into your savings</string>
     <string name="insights_total_label">Total</string>
