@@ -14,7 +14,7 @@ class MapUnlockManagerTest {
         val prefs = MapUnlockManager.getUnlockPrefs(context)
         prefs.edit().clear().apply()
 
-        val availableCountries = MapCountryDefinitions.definitions.keys.toList()
+        val availableCountries = MapUnlockManager.getAvailableCountryIds(context)
         prefs.edit()
             .putString(MapUnlockManager.MAP_UNLOCK_ORDER_KEY, availableCountries.joinToString(","))
             .apply()

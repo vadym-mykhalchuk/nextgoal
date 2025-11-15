@@ -282,7 +282,7 @@ class MapActivity : LocalizedActivity() {
                     getString(
                         R.string.map_progress_all_unlocked_limited,
                         unlocked,
-                        MapCountryDefinitions.definitions.size
+                        unlockable
                     )
                 } else {
                     getString(R.string.map_progress_all_unlocked, unlocked)
