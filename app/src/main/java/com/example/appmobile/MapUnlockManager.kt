@@ -3,7 +3,6 @@ package com.example.appmobile
 import android.content.Context
 import android.content.SharedPreferences
 import java.util.Locale
-import kotlin.math.ceil
 import kotlin.math.min
 
 object MapUnlockManager {
@@ -62,13 +61,19 @@ object MapUnlockManager {
             )
         }
 
-        val perCountryRequirement = ceil(totalTarget.toDouble() / maxUnlockable.toDouble())
-            .toInt()
-            .coerceAtLeast(MIN_COUNTRY_UNLOCK_REQUIREMENT)
-
         val thresholds = mutableMapOf<String, Int>()
+        var previousThreshold = 0
         unlockableIds.forEachIndexed { index, countryId ->
-            thresholds[countryId] = perCountryRequirement * (index + 1)
+            val baseThreshold = ((index + 1) * totalTarget + maxUnlockable - 1) / maxUnlockable
+            val minStepThresholdCandidate = previousThreshold + MIN_COUNTRY_UNLOCK_REQUIREMENT
+            val enforceableThreshold = if (minStepThresholdCandidate <= totalTarget) {
+                minStepThresholdCandidate
+            } else {
+                previousThreshold
+            }
+            val threshold = maxOf(baseThreshold, enforceableThreshold, previousThreshold)
+            thresholds[countryId] = threshold
+            previousThreshold = threshold
         }
 
         val unlockedCountryIds = thresholds
@@ -89,7 +94,11 @@ object MapUnlockManager {
             unlockableCountryIds = unlockableIds,
             unlockedCountryIds = unlockedCountryIds,
             thresholdsByCountry = thresholds,
-            nextUnlockRemaining = nextThreshold?.minus(totalSaved)?.coerceAtLeast(0),
+            nextUnlockRemaining = when {
+                thresholds.isEmpty() -> null
+                nextThreshold != null -> nextThreshold.minus(totalSaved).coerceAtLeast(0)
+                else -> 0
+            },
             limitedAccess = limitedAccess
         )
     }
