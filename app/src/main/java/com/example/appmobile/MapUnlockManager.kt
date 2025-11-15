@@ -3,7 +3,6 @@ package com.example.appmobile
 import android.content.Context
 import android.content.SharedPreferences
 import java.util.Locale
-import kotlin.math.ceil
 import kotlin.math.min
 
 object MapUnlockManager {
