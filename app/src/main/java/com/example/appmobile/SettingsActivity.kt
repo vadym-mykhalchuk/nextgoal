@@ -129,6 +129,7 @@ class SettingsActivity : LocalizedActivity() {
     private fun enableNotifications() {
         NotificationPreferences.setDailyRemindersEnabled(this, true)
         DailyContributionReminderScheduler.scheduleDailyReminders(this)
+        DailyContributionReminderNotifier.updateReminderNotification(this)
         updateNotificationSwitchState(true)
         Toast.makeText(this, R.string.settings_notifications_enabled_toast, Toast.LENGTH_SHORT).show()
     }
@@ -136,6 +137,7 @@ class SettingsActivity : LocalizedActivity() {
     private fun disableNotifications() {
         NotificationPreferences.setDailyRemindersEnabled(this, false)
         DailyContributionReminderScheduler.cancelDailyReminders(this)
+        DailyContributionReminderNotifier.cancelDisplayedReminder(this)
         updateNotificationSwitchState(false)
         Toast.makeText(this, R.string.settings_notifications_disabled_toast, Toast.LENGTH_SHORT).show()
     }

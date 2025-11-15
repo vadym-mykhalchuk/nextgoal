@@ -298,6 +298,8 @@ class GoalDetailActivity : LocalizedActivity() {
             if (newlyUnlockedCountry != null) {
                 showCountryUnlockedDialog(newlyUnlockedCountry)
             }
+
+            DailyContributionReminderNotifier.updateReminderNotification(this)
         }
     }
 
