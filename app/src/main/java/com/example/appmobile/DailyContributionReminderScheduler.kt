@@ -13,6 +13,7 @@ object DailyContributionReminderScheduler {
 
     fun scheduleDailyReminders(context: Context) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
+        cancelReminders(alarmManager, context)
         REMINDER_HOURS.forEachIndexed { index, hour ->
             val pendingIntent = createPendingIntent(context, index)
             val triggerTime = calculateTriggerTime(hour)
@@ -25,11 +26,23 @@ object DailyContributionReminderScheduler {
         }
     }
 
+    fun cancelDailyReminders(context: Context) {
+        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
+        cancelReminders(alarmManager, context)
+    }
+
     private fun createPendingIntent(context: Context, index: Int): PendingIntent {
         val intent = Intent(context, DailyContributionReminderReceiver::class.java)
         val requestCode = REQUEST_CODE_BASE + index
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         return PendingIntent.getBroadcast(context, requestCode, intent, flags)
+    }
+
+    private fun cancelReminders(alarmManager: AlarmManager, context: Context) {
+        REMINDER_HOURS.forEachIndexed { index, _ ->
+            val pendingIntent = createPendingIntent(context, index)
+            alarmManager.cancel(pendingIntent)
+        }
     }
 
     private fun calculateTriggerTime(hour: Int): Long {

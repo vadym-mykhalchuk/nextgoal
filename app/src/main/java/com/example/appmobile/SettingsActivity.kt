@@ -1,13 +1,29 @@
 package com.example.appmobile
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import com.example.appmobile.databinding.ActivitySettingsBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class SettingsActivity : LocalizedActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
+    private var isUpdatingNotificationSwitch = false
+
+    private val notificationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                enableNotifications()
+            } else {
+                showPermissionDeniedMessage()
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -15,6 +31,7 @@ class SettingsActivity : LocalizedActivity() {
         setContentView(binding.root)
 
         setupLanguageRow()
+        setupNotificationRow()
         setupBottomNavigation()
     }
 
@@ -59,6 +76,64 @@ class SettingsActivity : LocalizedActivity() {
         binding.languageRow.setOnClickListener {
             showLanguageSelectionDialog()
         }
+    }
+
+    private fun setupNotificationRow() {
+        updateNotificationSwitchState(NotificationPreferences.isDailyRemindersEnabled(this))
+        binding.notificationsRow.setOnClickListener {
+            binding.notificationSwitch.toggle()
+        }
+        binding.notificationSwitch.setOnCheckedChangeListener { _, isChecked ->
+            if (isUpdatingNotificationSwitch) return@setOnCheckedChangeListener
+            if (isChecked) {
+                requestPermissionAndEnableNotifications()
+            } else {
+                disableNotifications()
+            }
+        }
+    }
+
+    private fun requestPermissionAndEnableNotifications() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val granted = ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                return
+            }
+        }
+        enableNotifications()
+    }
+
+    private fun enableNotifications() {
+        NotificationPreferences.setDailyRemindersEnabled(this, true)
+        DailyContributionReminderScheduler.scheduleDailyReminders(this)
+        updateNotificationSwitchState(true)
+        Toast.makeText(this, R.string.settings_notifications_enabled_toast, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun disableNotifications() {
+        NotificationPreferences.setDailyRemindersEnabled(this, false)
+        DailyContributionReminderScheduler.cancelDailyReminders(this)
+        updateNotificationSwitchState(false)
+        Toast.makeText(this, R.string.settings_notifications_disabled_toast, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun showPermissionDeniedMessage() {
+        updateNotificationSwitchState(false)
+        Toast.makeText(this, R.string.settings_notifications_permission_denied, Toast.LENGTH_SHORT)
+            .show()
+    }
+
+    private fun updateNotificationSwitchState(enabled: Boolean) {
+        if (binding.notificationSwitch.isChecked == enabled) {
+            return
+        }
+        isUpdatingNotificationSwitch = true
+        binding.notificationSwitch.isChecked = enabled
+        isUpdatingNotificationSwitch = false
     }
 
     private fun showLanguageSelectionDialog() {

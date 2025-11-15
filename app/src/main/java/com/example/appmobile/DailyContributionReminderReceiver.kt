@@ -19,7 +19,8 @@ import java.util.concurrent.TimeUnit
 class DailyContributionReminderReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent?) {
-        if (!shouldShowReminder(context)) {
+        if (!NotificationPreferences.isDailyRemindersEnabled(context) ||
+            !shouldShowReminder(context)) {
             return
         }
         showNotification(context)
