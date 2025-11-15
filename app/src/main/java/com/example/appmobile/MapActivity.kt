@@ -480,7 +480,7 @@ class MapActivity : LocalizedActivity() {
         val revisitedFill = ContextCompat.getColor(this, R.color.map_revisited_fill)
         val revisitedStroke = ContextCompat.getColor(this, R.color.map_revisited_stroke)
         val styles = unlockState.unlockedCountryIds.associateWith { isoCode ->
-            if (hasCountryBeenRevisited(isoCode)) {
+            if (hasCountryBeenViewed(isoCode)) {
                 CountryMapView.FeatureStyle(
                     fillColor = revisitedFill,
                     strokeColor = revisitedStroke
@@ -557,9 +557,9 @@ class MapActivity : LocalizedActivity() {
         currentUnlockState?.let { updateMapStyles(it) }
     }
 
-    private fun hasCountryBeenRevisited(isoCode: String): Boolean {
+    private fun hasCountryBeenViewed(isoCode: String): Boolean {
         val key = getCountryViewCountKey(isoCode)
-        return mapUnlockPrefs.getInt(key, 0) >= 2
+        return mapUnlockPrefs.getInt(key, 0) > 0
     }
 
     private fun getCountryViewCountKey(isoCode: String): String {
