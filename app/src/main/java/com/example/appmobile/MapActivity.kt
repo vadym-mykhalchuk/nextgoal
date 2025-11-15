@@ -136,7 +136,7 @@ class MapActivity : LocalizedActivity() {
         val countryName = isoCode?.let { MapCountryDefinitions.getCountryDisplayName(this, it) }
             ?: getString(R.string.map_country_info_unknown_title)
         val description = when {
-            unlockState == null || unlockState.totalTarget <= 0L -> {
+            unlockState == null || !unlockState.hasGoals -> {
                 getString(R.string.map_locked_country_message_no_goals)
             }
 
@@ -273,7 +273,7 @@ class MapActivity : LocalizedActivity() {
         val unlocked = unlockState.unlockedCountryIds.size
         val unlockable = unlockState.unlockableCountryIds.size
         val subtitle = when {
-            unlockState.totalTarget <= 0L || unlockable == 0 -> {
+            !unlockState.hasGoals || unlockable == 0 -> {
                 getString(R.string.map_progress_empty)
             }
 
