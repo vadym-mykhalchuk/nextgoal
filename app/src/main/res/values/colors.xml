@@ -7,7 +7,7 @@
     <color name="bg_surface">#FFFFFFFF</color>
     <color name="bg_surface_alt">#FFFFFFFF</color>
     <color name="bg_surface_elevated">#0A000000</color>
-    <color name="black_10">#1A000000</color>
+    <color name="black_05">#00D00000</color>
 
     <color name="text_primary">#1C1C1E</color>
     <color name="text_secondary">#6C6C70</color>
