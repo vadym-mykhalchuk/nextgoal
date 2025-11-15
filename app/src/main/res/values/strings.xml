@@ -45,6 +45,9 @@
     <string name="detail_contribution_invalid_amount">Сума внеску має бути більшою за 0</string>
     <string name="detail_contribution_custom_invalid_amount">Невірна сума</string>
     <string name="detail_goal_updated">Ціль оновлена</string>
+    <string name="goal_country_unlocked_title">Ви відкрили нову країну!</string>
+    <string name="goal_country_unlocked_message">Ваша дисципліна допомогла розблокувати %1$s на карті.</string>
+    <string name="goal_country_unlocked_action">Переглянути</string>
 
     <string name="add_goal_title">Нова мета</string>
     <string name="add_goal_subtitle">Заплануйте свою наступну мету</string>
