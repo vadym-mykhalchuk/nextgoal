@@ -380,6 +380,11 @@
     <string name="settings_language_dialog_title">Виберіть мову</string>
     <string name="settings_theme_label">Тема</string>
     <string name="settings_theme_value">Темна</string>
+    <string name="settings_notifications_label">Сповіщення</string>
+    <string name="settings_notifications_description">Увімкніть нагадування про щоденні внески</string>
+    <string name="settings_notifications_enabled_toast">Сповіщення увімкнено</string>
+    <string name="settings_notifications_disabled_toast">Сповіщення вимкнено</string>
+    <string name="settings_notifications_permission_denied">Нам потрібен дозвіл, щоб показувати сповіщення</string>
     <string name="insights_title">Insights</string>
     <string name="insights_subtitle">Аналітика ваших заощаджень</string>
     <string name="insights_total_label">Всього</string>
