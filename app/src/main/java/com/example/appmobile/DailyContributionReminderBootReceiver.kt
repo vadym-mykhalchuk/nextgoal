@@ -9,6 +9,9 @@ class DailyContributionReminderBootReceiver : BroadcastReceiver() {
         if (intent?.action == Intent.ACTION_BOOT_COMPLETED &&
             NotificationPreferences.isDailyRemindersEnabled(context)) {
             DailyContributionReminderScheduler.scheduleDailyReminders(context)
+            DailyContributionReminderNotifier.updateReminderNotification(context)
+        } else if (intent?.action == Intent.ACTION_BOOT_COMPLETED) {
+            DailyContributionReminderNotifier.cancelDisplayedReminder(context)
         }
     }
 }
