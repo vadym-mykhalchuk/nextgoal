@@ -3,8 +3,6 @@ package com.example.appmobile
 import android.content.Context
 import android.content.SharedPreferences
 import java.util.Locale
-import kotlin.math.ceil
-import kotlin.math.min
 
 object MapUnlockManager {
 
@@ -13,9 +11,7 @@ object MapUnlockManager {
     const val MAP_UNLOCK_ORDER_KEY = "country_unlock_order"
     const val MAP_COUNTRY_VIEW_COUNT_PREFIX = "country_view_count"
 
-    private const val SMALL_TOTAL_TARGET_THRESHOLD = 100_000L
-    private const val LIMITED_UNLOCKABLE_COUNTRIES = 30
-    private const val MIN_COUNTRY_UNLOCK_REQUIREMENT = 500L
+    private const val STATIC_COUNTRY_UNLOCK_REQUIREMENT = 500L
 
     data class MapUnlockState(
         val totalSaved: Long,
@@ -24,7 +20,8 @@ object MapUnlockManager {
         val unlockedCountryIds: Set<String>,
         val thresholdsByCountry: Map<String, Long>,
         val nextUnlockRemaining: Long?,
-        val limitedAccess: Boolean
+        val limitedAccess: Boolean,
+        val hasGoals: Boolean
     )
 
     fun getUnlockPrefs(context: Context): SharedPreferences {
@@ -38,8 +35,9 @@ object MapUnlockManager {
         val totalSaved = goals.fold(0L) { acc, goal ->
             acc + goal.savedAmount.coerceAtLeast(0).toLong()
         }
+        val hasGoals = goals.isNotEmpty()
         val availableCountries = MapCountryDefinitions.definitions.keys.toList()
-        if (totalTarget <= 0L || availableCountries.isEmpty()) {
+        if (availableCountries.isEmpty()) {
             return MapUnlockState(
                 totalSaved = totalSaved,
                 totalTarget = totalTarget,
@@ -47,12 +45,13 @@ object MapUnlockManager {
                 unlockedCountryIds = emptySet(),
                 thresholdsByCountry = emptyMap(),
                 nextUnlockRemaining = null,
-                limitedAccess = false
+                limitedAccess = false,
+                hasGoals = hasGoals
             )
         }
 
         val unlockOrder = getCountryUnlockOrder(context, availableCountries)
-        val maxUnlockable = determineMaxUnlockableCountries(totalTarget, availableCountries.size)
+        val maxUnlockable = availableCountries.size
         val unlockableIds = unlockOrder.take(maxUnlockable)
         if (unlockableIds.isEmpty()) {
             return MapUnlockState(
@@ -62,13 +61,12 @@ object MapUnlockManager {
                 unlockedCountryIds = emptySet(),
                 thresholdsByCountry = emptyMap(),
                 nextUnlockRemaining = null,
-                limitedAccess = maxUnlockable < availableCountries.size
+                limitedAccess = false,
+                hasGoals = hasGoals
             )
         }
 
-        val perCountryRequirement = ceil(totalTarget.toDouble() / maxUnlockable.toDouble())
-            .toLong()
-            .coerceAtLeast(MIN_COUNTRY_UNLOCK_REQUIREMENT)
+        val perCountryRequirement = STATIC_COUNTRY_UNLOCK_REQUIREMENT
 
         val thresholds = mutableMapOf<String, Long>()
         unlockableIds.forEachIndexed { index, countryId ->
@@ -85,8 +83,6 @@ object MapUnlockManager {
             .filter { it > totalSaved }
             .minOrNull()
 
-        val limitedAccess = maxUnlockable < availableCountries.size
-
         return MapUnlockState(
             totalSaved = totalSaved,
             totalTarget = totalTarget,
@@ -94,17 +90,9 @@ object MapUnlockManager {
             unlockedCountryIds = unlockedCountryIds,
             thresholdsByCountry = thresholds,
             nextUnlockRemaining = nextThreshold?.minus(totalSaved)?.coerceAtLeast(0L),
-            limitedAccess = limitedAccess
+            limitedAccess = false,
+            hasGoals = hasGoals
         )
-    }
-
-    private fun determineMaxUnlockableCountries(totalTarget: Long, totalAvailable: Int): Int {
-        if (totalTarget <= 0L || totalAvailable <= 0) return 0
-        return if (totalTarget < SMALL_TOTAL_TARGET_THRESHOLD) {
-            min(LIMITED_UNLOCKABLE_COUNTRIES, totalAvailable)
-        } else {
-            totalAvailable
-        }
     }
 
     private fun getCountryUnlockOrder(
