@@ -1,5 +1,6 @@
 package com.example.appmobile
 
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Build
 import android.os.Bundle
@@ -266,6 +267,9 @@ class GoalDetailActivity : LocalizedActivity() {
                 Toast.makeText(this, getString(R.string.detail_goal_completed_message), Toast.LENGTH_SHORT).show()
                 return
             }
+            val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
+            val goalsBefore = GoalStorage.loadGoals(sharedPreferences)
+            val previousUnlockState = MapUnlockManager.calculateUnlockState(this, goalsBefore)
             it.savedAmount += amount
             it.progress = if (it.targetAmount > 0) {
                 ((it.savedAmount.toDouble() / it.targetAmount.toDouble()) * 100).roundToInt().coerceIn(0, 100)
@@ -287,6 +291,13 @@ class GoalDetailActivity : LocalizedActivity() {
             renderGoalDetails()
             saveGoalToPreferences()
             recentDepositsAdapter.notifyDataSetChanged()
+
+            val updatedGoals = GoalStorage.loadGoals(sharedPreferences)
+            val newUnlockState = MapUnlockManager.calculateUnlockState(this, updatedGoals)
+            val newlyUnlockedCountry = MapUnlockManager.findNewlyUnlockedCountry(previousUnlockState, newUnlockState)
+            if (newlyUnlockedCountry != null) {
+                showCountryUnlockedDialog(newlyUnlockedCountry)
+            }
         }
     }
 
@@ -347,6 +358,24 @@ class GoalDetailActivity : LocalizedActivity() {
             .setMessage(message)
             .setPositiveButton(getString(R.string.action_ok), null)
         builder.show()
+    }
+
+    private fun showCountryUnlockedDialog(countryCode: String) {
+        val countryName = MapCountryDefinitions.getCountryDisplayName(this, countryCode)
+        AlertDialog.Builder(this)
+            .setTitle(R.string.goal_country_unlocked_title)
+            .setMessage(getString(R.string.goal_country_unlocked_message, countryName))
+            .setPositiveButton(R.string.goal_country_unlocked_action) { _, _ ->
+                openMapForCountry(countryCode)
+            }
+            .setNegativeButton(R.string.action_close, null)
+            .show()
+    }
+
+    private fun openMapForCountry(countryCode: String) {
+        val intent = Intent(this, MapActivity::class.java)
+            .putExtra(MapUnlockManager.EXTRA_HIGHLIGHT_COUNTRY, countryCode.uppercase(Locale.ROOT))
+        startActivity(intent)
     }
 
     private fun formatNumber(value: Int): String = numberFormatter.format(value)

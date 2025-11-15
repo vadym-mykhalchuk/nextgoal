@@ -10,8 +10,6 @@ import com.example.appmobile.storage.GoalStorage
 import com.example.appmobile.ui.CountryMapView
 import java.text.NumberFormat
 import java.util.Locale
-import kotlin.math.ceil
-import kotlin.math.min
 
 class MapActivity : LocalizedActivity() {
 
@@ -20,9 +18,10 @@ class MapActivity : LocalizedActivity() {
         NumberFormat.getIntegerInstance(Locale.getDefault())
     }
     private val mapUnlockPrefs by lazy {
-        getSharedPreferences(MAP_UNLOCK_PREFS, MODE_PRIVATE)
+        MapUnlockManager.getUnlockPrefs(this)
     }
-    private var currentUnlockState: MapUnlockState? = null
+    private var currentUnlockState: MapUnlockManager.MapUnlockState? = null
+    private var pendingHighlightCountry: String? = null
 
     private data class CountryInfo(
         val title: String,
@@ -30,163 +29,15 @@ class MapActivity : LocalizedActivity() {
         val imageResId: Int? = null
     )
 
-    private data class CountryInfoDefinition(
-        val titleRes: Int,
-        val descriptionRes: Int,
-        val imageRes: Int? = null
-    )
-
-    private data class MapUnlockState(
-        val totalSaved: Int,
-        val totalTarget: Int,
-        val unlockableCountryIds: List<String>,
-        val unlockedCountryIds: Set<String>,
-        val thresholdsByCountry: Map<String, Int>,
-        val nextUnlockRemaining: Int?,
-        val limitedAccess: Boolean
-    )
-
-    private val countryInfoDefinitions = mapOf(
-        "AFG" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_afghanistan,
-            descriptionRes = R.string.map_country_info_description_afghanistan
-        ),
-        "AGO" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_angola,
-            descriptionRes = R.string.map_country_info_description_angola
-        ),
-        "ALB" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_albania,
-            descriptionRes = R.string.map_country_info_description_albania
-        ),
-        "ARE" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_united_arab_emirates,
-            descriptionRes = R.string.map_country_info_description_united_arab_emirates
-        ),
-        "ARG" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_argentina,
-            descriptionRes = R.string.map_country_info_description_argentina
-        ),
-        "ARM" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_armenia,
-            descriptionRes = R.string.map_country_info_description_armenia
-        ),
-        "ATA" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_antarctica,
-            descriptionRes = R.string.map_country_info_description_antarctica
-        ),
-        "ATF" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_french_southern_and_antarctic_lands,
-            descriptionRes = R.string.map_country_info_description_french_southern_and_antarctic_lands
-        ),
-        "AUS" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_australia,
-            descriptionRes = R.string.map_country_info_description_australia
-        ),
-        "AUT" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_austria,
-            descriptionRes = R.string.map_country_info_description_austria
-        ),
-        "AZE" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_azerbaijan,
-            descriptionRes = R.string.map_country_info_description_azerbaijan
-        ),
-        "BDI" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_burundi,
-            descriptionRes = R.string.map_country_info_description_burundi
-        ),
-        "BEL" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_belgium,
-            descriptionRes = R.string.map_country_info_description_belgium
-        ),
-        "BEN" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_benin,
-            descriptionRes = R.string.map_country_info_description_benin
-        ),
-        "BFA" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_burkina_faso,
-            descriptionRes = R.string.map_country_info_description_burkina_faso
-        ),
-        "BGR" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_bulgaria,
-            descriptionRes = R.string.map_country_info_description_bulgaria
-        ),
-        "COL" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_colombia,
-            descriptionRes = R.string.map_country_info_description_colombia,
-            imageRes = R.drawable.san_jose_galleon
-        ),
-        "CHN" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_china,
-            descriptionRes = R.string.map_country_info_description_china,
-            imageRes = R.drawable.terracotta_army
-        ),
-        "FRA" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_france,
-            descriptionRes = R.string.map_country_info_description_france
-        ),
-        "GBR" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_united_kingdom,
-            descriptionRes = R.string.map_country_info_description_united_kingdom,
-            imageRes = R.drawable.staffordshire_hoard
-        ),
-        "GRC" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_greece,
-            descriptionRes = R.string.map_country_info_description_greece,
-            imageRes = R.drawable.atreus_treasury
-        ),
-        "EGY" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_egypt,
-            descriptionRes = R.string.map_country_info_description_egypt,
-            imageRes = R.drawable.tutankhamun_mask
-        ),
-        "IND" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_india,
-            descriptionRes = R.string.map_country_info_description_india,
-            imageRes = R.drawable.shiva_temple_treasure
-        ),
-        "NLD" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_netherlands,
-            descriptionRes = R.string.map_country_info_description_netherlands,
-            imageRes = R.drawable.dutch_treasure
-        ),
-        "POL" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_poland,
-            descriptionRes = R.string.map_country_info_description_poland
-        ),
-        "PRT" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_portugal,
-            descriptionRes = R.string.map_country_info_description_portugal
-        ),
-        "SWE" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_sweden,
-            descriptionRes = R.string.map_country_info_description_sweden,
-            imageRes = R.drawable.swedish_treasure
-        ),
-        "TUR" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_turkey,
-            descriptionRes = R.string.map_country_info_description_turkey,
-            imageRes = R.drawable.troy_priams_treasure
-        ),
-        "UKR" to CountryInfoDefinition(
-            titleRes = R.string.map_country_info_title_ukraine,
-            descriptionRes = R.string.map_country_info_description_ukraine
-        )
-    )
-
     private companion object {
-        private const val MAP_UNLOCK_PREFS = "map_unlock_prefs"
-        private const val MAP_UNLOCK_ORDER_KEY = "country_unlock_order"
-        private const val MAP_COUNTRY_VIEW_COUNT_PREFIX = "country_view_count"
-        private const val SMALL_TOTAL_TARGET_THRESHOLD = 100_000
-        private const val LIMITED_UNLOCKABLE_COUNTRIES = 30
-        private const val MIN_COUNTRY_UNLOCK_REQUIREMENT = 500
+        private const val MAP_COUNTRY_VIEW_COUNT_PREFIX = MapUnlockManager.MAP_COUNTRY_VIEW_COUNT_PREFIX
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMapBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        pendingHighlightCountry = intent.getStringExtra(MapUnlockManager.EXTRA_HIGHLIGHT_COUNTRY)
 
         binding.countryMap.loadCountryFromGeoJson(R.raw.countries)
         binding.countryMap.setOnFeatureClickListener { feature ->
@@ -209,6 +60,15 @@ class MapActivity : LocalizedActivity() {
         binding.bottomNavigation.selectedItemId = R.id.nav_map
         hideCountryInfo()
         updateMapProgress()
+        maybeShowPendingHighlight()
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        if (intent != null) {
+            setIntent(intent)
+            pendingHighlightCountry = intent.getStringExtra(MapUnlockManager.EXTRA_HIGHLIGHT_COUNTRY)
+        }
     }
 
     private fun setupBottomNavigation() {
@@ -271,7 +131,7 @@ class MapActivity : LocalizedActivity() {
 
     private fun showLockedCountryInfo(isoCode: String?) {
         val unlockState = currentUnlockState
-        val countryName = isoCode?.let { getCountryDisplayName(it) }
+        val countryName = isoCode?.let { MapCountryDefinitions.getCountryDisplayName(this, it) }
             ?: getString(R.string.map_country_info_unknown_title)
         val description = when {
             unlockState == null || unlockState.totalTarget <= 0 -> {
@@ -312,7 +172,30 @@ class MapActivity : LocalizedActivity() {
         feature: CountryMapView.Feature,
         isoCode: String?
     ): CountryInfo {
-        val definition = isoCode?.let { countryInfoDefinitions[it] }
+        val normalizedIso = isoCode?.uppercase(Locale.ROOT)
+        if (normalizedIso != null) {
+            MapCountryDefinitions.definitions[normalizedIso]?.let { definition ->
+                return CountryInfo(
+                    title = getString(definition.titleRes),
+                    facts = parseFacts(getString(definition.descriptionRes)),
+                    imageResId = definition.imageRes
+                )
+            }
+        }
+
+        val title = normalizedIso?.let { MapCountryDefinitions.getCountryDisplayName(this, it) }
+            ?: feature.name
+            ?: getString(R.string.map_country_info_unknown_title)
+
+        return CountryInfo(
+            title = title,
+            facts = parseFacts(getString(R.string.map_country_info_description_generic))
+        )
+    }
+
+    private fun buildCountryInfo(isoCode: String): CountryInfo {
+        val normalizedIso = isoCode.uppercase(Locale.ROOT)
+        val definition = MapCountryDefinitions.definitions[normalizedIso]
         if (definition != null) {
             return CountryInfo(
                 title = getString(definition.titleRes),
@@ -320,11 +203,7 @@ class MapActivity : LocalizedActivity() {
                 imageResId = definition.imageRes
             )
         }
-
-        val title = isoCode?.let { getCountryDisplayName(it) }
-            ?: feature.name
-            ?: getString(R.string.map_country_info_unknown_title)
-
+        val title = MapCountryDefinitions.getCountryDisplayName(this, normalizedIso)
         return CountryInfo(
             title = title,
             facts = parseFacts(getString(R.string.map_country_info_description_generic))
@@ -355,126 +234,16 @@ class MapActivity : LocalizedActivity() {
             .filter { it.isNotEmpty() }
     }
 
-    private fun getCountryDisplayName(isoCode: String): String {
-        val definition = countryInfoDefinitions[isoCode]
-        if (definition != null) {
-            return getString(definition.titleRes)
-        }
-        val nameResId = resources.getIdentifier(
-            "map_country_name_${isoCode.lowercase(Locale.ROOT)}",
-            "string",
-            packageName
-        )
-        return if (nameResId != 0) {
-            getString(nameResId)
-        } else {
-            getString(R.string.map_country_info_unknown_title)
-        }
-    }
-
     private fun updateMapProgress() {
         val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
         val goals = GoalStorage.loadGoals(sharedPreferences)
-        val unlockState = calculateUnlockState(goals)
+        val unlockState = MapUnlockManager.calculateUnlockState(this, goals)
         currentUnlockState = unlockState
         updateMapStyles(unlockState)
         updateMapSubtitle(unlockState)
     }
 
-    private fun calculateUnlockState(goals: List<FinancialGoal>): MapUnlockState {
-        val totalTarget = goals.sumOf { it.targetAmount.coerceAtLeast(0) }
-        val totalSaved = goals.sumOf { it.savedAmount.coerceAtLeast(0) }
-        val availableCountries = countryInfoDefinitions.keys.toList()
-        if (totalTarget <= 0 || availableCountries.isEmpty()) {
-            return MapUnlockState(
-                totalSaved = totalSaved,
-                totalTarget = totalTarget,
-                unlockableCountryIds = emptyList(),
-                unlockedCountryIds = emptySet(),
-                thresholdsByCountry = emptyMap(),
-                nextUnlockRemaining = null,
-                limitedAccess = false
-            )
-        }
-
-        val unlockOrder = getCountryUnlockOrder(availableCountries)
-        val maxUnlockable = determineMaxUnlockableCountries(totalTarget, availableCountries.size)
-        val unlockableIds = unlockOrder.take(maxUnlockable)
-        if (unlockableIds.isEmpty()) {
-            return MapUnlockState(
-                totalSaved = totalSaved,
-                totalTarget = totalTarget,
-                unlockableCountryIds = emptyList(),
-                unlockedCountryIds = emptySet(),
-                thresholdsByCountry = emptyMap(),
-                nextUnlockRemaining = null,
-                limitedAccess = maxUnlockable < availableCountries.size
-            )
-        }
-
-        val perCountryRequirement = ceil(totalTarget.toDouble() / maxUnlockable.toDouble())
-            .toInt()
-            .coerceAtLeast(MIN_COUNTRY_UNLOCK_REQUIREMENT)
-
-        val thresholds = mutableMapOf<String, Int>()
-        unlockableIds.forEachIndexed { index, countryId ->
-            thresholds[countryId] = perCountryRequirement * (index + 1)
-        }
-
-        val unlockedCountryIds = thresholds
-            .filter { (_, requirement) -> totalSaved >= requirement }
-            .keys
-            .toSet()
-
-        val nextThreshold = thresholds
-            .values
-            .filter { it > totalSaved }
-            .minOrNull()
-
-        val limitedAccess = maxUnlockable < availableCountries.size
-
-        return MapUnlockState(
-            totalSaved = totalSaved,
-            totalTarget = totalTarget,
-            unlockableCountryIds = unlockableIds,
-            unlockedCountryIds = unlockedCountryIds,
-            thresholdsByCountry = thresholds,
-            nextUnlockRemaining = nextThreshold?.minus(totalSaved)?.coerceAtLeast(0),
-            limitedAccess = limitedAccess
-        )
-    }
-
-    private fun determineMaxUnlockableCountries(
-        totalTarget: Int,
-        totalAvailable: Int
-    ): Int {
-        if (totalTarget <= 0 || totalAvailable <= 0) return 0
-        return if (totalTarget < SMALL_TOTAL_TARGET_THRESHOLD) {
-            min(LIMITED_UNLOCKABLE_COUNTRIES, totalAvailable)
-        } else {
-            totalAvailable
-        }
-    }
-
-    private fun getCountryUnlockOrder(availableCountries: List<String>): List<String> {
-        val stored = mapUnlockPrefs.getString(MAP_UNLOCK_ORDER_KEY, null)
-        if (!stored.isNullOrBlank()) {
-            val parsed = stored.split(",")
-                .mapNotNull { it.trim().takeIf { trimmed -> trimmed.isNotEmpty() } }
-                .map { it.uppercase(Locale.ROOT) }
-            if (parsed.size == availableCountries.size && parsed.containsAll(availableCountries)) {
-                return parsed
-            }
-        }
-
-        val newOrder = availableCountries.shuffled()
-        mapUnlockPrefs.edit()
-            .putString(MAP_UNLOCK_ORDER_KEY, newOrder.joinToString(","))
-            .apply()
-        return newOrder
-    }
-
-    private fun updateMapStyles(unlockState: MapUnlockState) {
+    private fun updateMapStyles(unlockState: MapUnlockManager.MapUnlockState) {
         val unlockedFill = ContextCompat.getColor(this, R.color.map_unlocked_fill)
         val unlockedStroke = ContextCompat.getColor(this, R.color.map_unlocked_stroke)
         val revisitedFill = ContextCompat.getColor(this, R.color.map_revisited_fill)
@@ -495,7 +264,7 @@ class MapActivity : LocalizedActivity() {
         binding.countryMap.setFeatureStyles(styles)
     }
 
-    private fun updateMapSubtitle(unlockState: MapUnlockState) {
+    private fun updateMapSubtitle(unlockState: MapUnlockManager.MapUnlockState) {
         val unlocked = unlockState.unlockedCountryIds.size
         val unlockable = unlockState.unlockableCountryIds.size
         val subtitle = when {
@@ -508,7 +277,7 @@ class MapActivity : LocalizedActivity() {
                     getString(
                         R.string.map_progress_all_unlocked_limited,
                         unlocked,
-                        countryInfoDefinitions.size
+                        MapCountryDefinitions.definitions.size
                     )
                 } else {
                     getString(R.string.map_progress_all_unlocked, unlocked)
@@ -565,5 +334,21 @@ class MapActivity : LocalizedActivity() {
     private fun getCountryViewCountKey(isoCode: String): String {
         val normalized = isoCode.uppercase(Locale.ROOT)
         return "${MAP_COUNTRY_VIEW_COUNT_PREFIX}_$normalized"
+    }
+
+    private fun maybeShowPendingHighlight() {
+        val isoCode = pendingHighlightCountry?.uppercase(Locale.ROOT) ?: return
+        pendingHighlightCountry = null
+        intent?.removeExtra(MapUnlockManager.EXTRA_HIGHLIGHT_COUNTRY)
+        val unlockState = currentUnlockState
+        if (unlockState?.unlockedCountryIds?.contains(isoCode) == true) {
+            showCountryInfoForIso(isoCode)
+        }
+    }
+
+    private fun showCountryInfoForIso(isoCode: String) {
+        val info = buildCountryInfo(isoCode)
+        registerCountryView(isoCode)
+        renderCountryInfo(info)
     }
 }
