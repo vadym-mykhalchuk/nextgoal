@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import com.example.appmobile.databinding.ActivitySettingsBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -15,6 +16,7 @@ class SettingsActivity : LocalizedActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
     private var isUpdatingNotificationSwitch = false
+    private var isUpdatingThemeSwitch = false
 
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -31,6 +33,7 @@ class SettingsActivity : LocalizedActivity() {
         setContentView(binding.root)
 
         setupLanguageRow()
+        setupThemeRow()
         setupNotificationRow()
         setupBottomNavigation()
     }
@@ -39,6 +42,7 @@ class SettingsActivity : LocalizedActivity() {
         super.onResume()
         binding.bottomNavigation.selectedItemId = R.id.nav_settings
         updateLanguageSummary()
+        updateThemeSwitchState(ThemePreferences.isDarkThemeEnabled(this))
     }
 
     private fun setupBottomNavigation() {
@@ -75,6 +79,21 @@ class SettingsActivity : LocalizedActivity() {
         updateLanguageSummary()
         binding.languageRow.setOnClickListener {
             showLanguageSelectionDialog()
+        }
+    }
+
+    private fun setupThemeRow() {
+        updateThemeSwitchState(ThemePreferences.isDarkThemeEnabled(this))
+        binding.themeRow.setOnClickListener {
+            binding.themeSwitch.toggle()
+        }
+        binding.themeSwitch.setOnCheckedChangeListener { _, isChecked ->
+            if (isUpdatingThemeSwitch) return@setOnCheckedChangeListener
+            ThemePreferences.setDarkThemeEnabled(this, isChecked)
+            AppCompatDelegate.setDefaultNightMode(
+                if (isChecked) AppCompatDelegate.MODE_NIGHT_YES
+                else AppCompatDelegate.MODE_NIGHT_NO
+            )
         }
     }
 
@@ -161,5 +180,14 @@ class SettingsActivity : LocalizedActivity() {
     private fun updateLanguageSummary() {
         val currentLanguage = LanguageManager.getCurrentLanguage(this)
         binding.languageValue.text = LanguageManager.getDisplayName(this, currentLanguage)
+    }
+
+    private fun updateThemeSwitchState(isDarkThemeEnabled: Boolean) {
+        if (binding.themeSwitch.isChecked == isDarkThemeEnabled) {
+            return
+        }
+        isUpdatingThemeSwitch = true
+        binding.themeSwitch.isChecked = isDarkThemeEnabled
+        isUpdatingThemeSwitch = false
     }
 }
