@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="@dimen/spacing_lg"
-    app:cardBackgroundColor="@color/bg_surface_elevated"
+    app:cardBackgroundColor="@color/black_05"
     app:cardCornerRadius="@dimen/corner_card"
     app:cardElevation="@dimen/elevation_card"
     app:strokeColor="@color/divider_dark"
