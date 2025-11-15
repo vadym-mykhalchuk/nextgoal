@@ -384,6 +384,9 @@
     <string name="settings_notifications_enabled_toast">Сповіщення увімкнено</string>
     <string name="settings_notifications_disabled_toast">Сповіщення вимкнено</string>
     <string name="settings_notifications_permission_denied">Нам потрібен дозвіл, щоб показувати сповіщення</string>
+    <string name="settings_notification_check_label">Перевірка сповіщень</string>
+    <string name="settings_notification_check_description">Надішліть тестове сповіщення, щоб переконатися, що все працює</string>
+    <string name="settings_notification_check_toast">Тестове сповіщення надіслано</string>
     <string name="insights_title">Insights</string>
     <string name="insights_subtitle">Аналітика ваших заощаджень</string>
     <string name="insights_total_label">Всього</string>

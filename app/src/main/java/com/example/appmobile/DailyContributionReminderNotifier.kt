@@ -18,6 +18,7 @@ import java.util.concurrent.TimeUnit
 object DailyContributionReminderNotifier {
     const val REMINDER_CHANNEL_ID = "daily_contribution_reminders"
     private const val NOTIFICATION_ID = 7001
+    private const val TEST_NOTIFICATION_ID = 7002
 
     fun updateReminderNotification(context: Context) {
         if (!NotificationPreferences.isDailyRemindersEnabled(context)) {
@@ -41,6 +42,16 @@ object DailyContributionReminderNotifier {
 
     fun cancelDisplayedReminder(context: Context) {
         NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
+    }
+
+    fun showTestNotification(context: Context) {
+        if (!hasNotificationPermission(context)) {
+            return
+        }
+
+        createChannel(context)
+        val notification = buildNotification(context)
+        NotificationManagerCompat.from(context).notify(TEST_NOTIFICATION_ID, notification)
     }
 
     private fun shouldShowReminder(context: Context): Boolean {
