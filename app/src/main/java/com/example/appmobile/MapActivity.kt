@@ -17,8 +17,8 @@ class MapActivity : LocalizedActivity() {
     private val numberFormatter: NumberFormat by lazy {
         NumberFormat.getIntegerInstance(Locale.getDefault())
     }
-    private val mapUnlockPrefs by lazy {
-        MapUnlockManager.getUnlockPrefs(this)
+    private val goalPrefs by lazy {
+        getSharedPreferences(GOAL_PREFS_NAME, MODE_PRIVATE)
     }
     private var currentUnlockState: MapUnlockManager.MapUnlockState? = null
     private var pendingHighlightCountry: String? = null
@@ -32,6 +32,7 @@ class MapActivity : LocalizedActivity() {
     private companion object {
         private const val MAP_COUNTRY_VIEW_COUNT_PREFIX = MapUnlockManager.MAP_COUNTRY_VIEW_COUNT_PREFIX
         private const val REVISIT_COLOR_THRESHOLD = 2
+        private const val GOAL_PREFS_NAME = "goal_prefs"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -236,12 +237,15 @@ class MapActivity : LocalizedActivity() {
     }
 
     private fun updateMapProgress() {
-        val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
-        val goals = GoalStorage.loadGoals(sharedPreferences)
-        val unlockState = MapUnlockManager.calculateUnlockState(this, goals)
+        val unlockState = calculateUnlockState()
         currentUnlockState = unlockState
         updateMapStyles(unlockState)
         updateMapSubtitle(unlockState)
+    }
+
+    private fun calculateUnlockState(): MapUnlockManager.MapUnlockState {
+        val goals = GoalStorage.loadGoals(goalPrefs)
+        return MapUnlockManager.calculateUnlockState(this, goals)
     }
 
     private fun updateMapStyles(unlockState: MapUnlockManager.MapUnlockState) {
@@ -320,11 +324,13 @@ class MapActivity : LocalizedActivity() {
     private fun registerCountryView(isoCode: String?) {
         if (isoCode.isNullOrBlank()) return
         val key = getCountryViewCountKey(isoCode)
-        val current = mapUnlockPrefs.getInt(key, 0)
-        mapUnlockPrefs.edit()
+        val current = goalPrefs.getInt(key, 0)
+        goalPrefs.edit()
             .putInt(key, current + 1)
             .apply()
-        currentUnlockState?.let { updateMapStyles(it) }
+        val updatedState = calculateUnlockState()
+        currentUnlockState = updatedState
+        updateMapStyles(updatedState)
     }
 
     private fun hasCountryBeenViewedAtLeastTwice(isoCode: String): Boolean {
@@ -333,7 +339,7 @@ class MapActivity : LocalizedActivity() {
 
     private fun getCountryViewCount(isoCode: String): Int {
         val key = getCountryViewCountKey(isoCode)
-        return mapUnlockPrefs.getInt(key, 0)
+        return goalPrefs.getInt(key, 0)
     }
 
     private fun getCountryViewCountKey(isoCode: String): String {
