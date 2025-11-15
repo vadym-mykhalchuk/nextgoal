@@ -13,17 +13,17 @@ object MapUnlockManager {
     const val MAP_UNLOCK_ORDER_KEY = "country_unlock_order"
     const val MAP_COUNTRY_VIEW_COUNT_PREFIX = "country_view_count"
 
-    private const val SMALL_TOTAL_TARGET_THRESHOLD = 100_000
+    private const val SMALL_TOTAL_TARGET_THRESHOLD = 100_000L
     private const val LIMITED_UNLOCKABLE_COUNTRIES = 30
-    private const val MIN_COUNTRY_UNLOCK_REQUIREMENT = 500
+    private const val MIN_COUNTRY_UNLOCK_REQUIREMENT = 500L
 
     data class MapUnlockState(
-        val totalSaved: Int,
-        val totalTarget: Int,
+        val totalSaved: Long,
+        val totalTarget: Long,
         val unlockableCountryIds: List<String>,
         val unlockedCountryIds: Set<String>,
-        val thresholdsByCountry: Map<String, Int>,
-        val nextUnlockRemaining: Int?,
+        val thresholdsByCountry: Map<String, Long>,
+        val nextUnlockRemaining: Long?,
         val limitedAccess: Boolean
     )
 
@@ -32,10 +32,14 @@ object MapUnlockManager {
     }
 
     fun calculateUnlockState(context: Context, goals: List<FinancialGoal>): MapUnlockState {
-        val totalTarget = goals.sumOf { it.targetAmount.coerceAtLeast(0) }
-        val totalSaved = goals.sumOf { it.savedAmount.coerceAtLeast(0) }
+        val totalTarget = goals.fold(0L) { acc, goal ->
+            acc + goal.targetAmount.coerceAtLeast(0).toLong()
+        }
+        val totalSaved = goals.fold(0L) { acc, goal ->
+            acc + goal.savedAmount.coerceAtLeast(0).toLong()
+        }
         val availableCountries = MapCountryDefinitions.definitions.keys.toList()
-        if (totalTarget <= 0 || availableCountries.isEmpty()) {
+        if (totalTarget <= 0L || availableCountries.isEmpty()) {
             return MapUnlockState(
                 totalSaved = totalSaved,
                 totalTarget = totalTarget,
@@ -63,12 +67,12 @@ object MapUnlockManager {
         }
 
         val perCountryRequirement = ceil(totalTarget.toDouble() / maxUnlockable.toDouble())
-            .toInt()
+            .toLong()
             .coerceAtLeast(MIN_COUNTRY_UNLOCK_REQUIREMENT)
 
-        val thresholds = mutableMapOf<String, Int>()
+        val thresholds = mutableMapOf<String, Long>()
         unlockableIds.forEachIndexed { index, countryId ->
-            thresholds[countryId] = perCountryRequirement * (index + 1)
+            thresholds[countryId] = perCountryRequirement * (index + 1L)
         }
 
         val unlockedCountryIds = thresholds
@@ -89,13 +93,13 @@ object MapUnlockManager {
             unlockableCountryIds = unlockableIds,
             unlockedCountryIds = unlockedCountryIds,
             thresholdsByCountry = thresholds,
-            nextUnlockRemaining = nextThreshold?.minus(totalSaved)?.coerceAtLeast(0),
+            nextUnlockRemaining = nextThreshold?.minus(totalSaved)?.coerceAtLeast(0L),
             limitedAccess = limitedAccess
         )
     }
 
-    private fun determineMaxUnlockableCountries(totalTarget: Int, totalAvailable: Int): Int {
-        if (totalTarget <= 0 || totalAvailable <= 0) return 0
+    private fun determineMaxUnlockableCountries(totalTarget: Long, totalAvailable: Int): Int {
+        if (totalTarget <= 0L || totalAvailable <= 0) return 0
         return if (totalTarget < SMALL_TOTAL_TARGET_THRESHOLD) {
             min(LIMITED_UNLOCKABLE_COUNTRIES, totalAvailable)
         } else {

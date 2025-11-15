@@ -135,13 +135,13 @@ class MapActivity : LocalizedActivity() {
         val countryName = isoCode?.let { MapCountryDefinitions.getCountryDisplayName(this, it) }
             ?: getString(R.string.map_country_info_unknown_title)
         val description = when {
-            unlockState == null || unlockState.totalTarget <= 0 -> {
+            unlockState == null || unlockState.totalTarget <= 0L -> {
                 getString(R.string.map_locked_country_message_no_goals)
             }
 
             isoCode != null && unlockState.thresholdsByCountry.containsKey(isoCode) -> {
                 val requirement = unlockState.thresholdsByCountry.getValue(isoCode)
-                val remaining = (requirement - unlockState.totalSaved).coerceAtLeast(0)
+                val remaining = (requirement - unlockState.totalSaved).coerceAtLeast(0L)
                 getString(
                     R.string.map_locked_country_message_amount,
                     formatNumber(remaining)
@@ -269,7 +269,7 @@ class MapActivity : LocalizedActivity() {
         val unlocked = unlockState.unlockedCountryIds.size
         val unlockable = unlockState.unlockableCountryIds.size
         val subtitle = when {
-            unlockState.totalTarget <= 0 || unlockable == 0 -> {
+            unlockState.totalTarget <= 0L || unlockable == 0 -> {
                 getString(R.string.map_progress_empty)
             }
 
@@ -310,7 +310,7 @@ class MapActivity : LocalizedActivity() {
         binding.mapSubtitle.text = subtitle
     }
 
-    private fun formatNumber(value: Int): String = numberFormatter.format(value)
+    private fun formatNumber(value: Long): String = numberFormatter.format(value)
 
     private fun hideCountryInfo() {
         binding.countryInfoCard.isVisible = false
