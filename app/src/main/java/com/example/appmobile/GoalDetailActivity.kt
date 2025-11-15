@@ -246,7 +246,7 @@ class GoalDetailActivity : LocalizedActivity() {
             .setTitle(getString(R.string.detail_contribution_custom_title))
             .setView(input)
             .setPositiveButton(getString(R.string.action_ok)) { _, _ ->
-                val contributionAmount = input.text.toString().toIntOrNull()
+                val contributionAmount = input.text.toString().trim().toIntOrNull()
                 if (contributionAmount != null && contributionAmount > 0) {
                     addContribution(contributionAmount, RecentDepositType.EXTRA)
                 } else {
