@@ -34,6 +34,10 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".WelcomeActivity"
+            android:theme="@style/Theme.Appmobile" />
+
         <activity android:name=".AddGoalActivity" />
         <activity android:name=".GoalDetailActivity" />
         <activity

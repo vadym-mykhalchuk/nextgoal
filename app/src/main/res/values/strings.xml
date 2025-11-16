@@ -4,6 +4,7 @@
 
     <string name="welcome_dialog_title">Ласкаво просимо!</string>
     <string name="welcome_dialog_message">Дякуємо, що встановили NextGoal. Плануйте фінансові цілі, відстежуйте щоденні відкладення та відкривайте нові факти на карті.</string>
+    <string name="welcome_action_continue">Почати планування</string>
 
     <string name="planner_title">Планер</string>
     <string name="planner_subtitle">Керуйте вашими фінансовими цілями</string>
