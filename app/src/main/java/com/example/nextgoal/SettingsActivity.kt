@@ -27,15 +27,6 @@ class SettingsActivity : LocalizedActivity() {
             }
         }
 
-    private val notificationTestPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (granted) {
-                showNotificationTest()
-            } else {
-                showNotificationPermissionDeniedToast()
-            }
-        }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivitySettingsBinding.inflate(layoutInflater)
@@ -44,7 +35,6 @@ class SettingsActivity : LocalizedActivity() {
         setupLanguageRow()
         setupThemeRow()
         setupNotificationRow()
-        setupNotificationCheckRow()
         setupBottomNavigation()
     }
 
@@ -122,12 +112,6 @@ class SettingsActivity : LocalizedActivity() {
         }
     }
 
-    private fun setupNotificationCheckRow() {
-        binding.notificationCheckRow.setOnClickListener {
-            performNotificationCheck()
-        }
-    }
-
     private fun requestPermissionAndEnableNotifications() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val granted = ContextCompat.checkSelfPermission(
@@ -175,25 +159,6 @@ class SettingsActivity : LocalizedActivity() {
         isUpdatingNotificationSwitch = true
         binding.notificationSwitch.isChecked = enabled
         isUpdatingNotificationSwitch = false
-    }
-
-    private fun performNotificationCheck() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val granted = ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.POST_NOTIFICATIONS
-            ) == PackageManager.PERMISSION_GRANTED
-            if (!granted) {
-                notificationTestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                return
-            }
-        }
-        showNotificationTest()
-    }
-
-    private fun showNotificationTest() {
-        DailyContributionReminderNotifier.showTestNotification(this)
-        Toast.makeText(this, R.string.settings_notification_check_toast, Toast.LENGTH_SHORT).show()
     }
 
     private fun showLanguageSelectionDialog() {

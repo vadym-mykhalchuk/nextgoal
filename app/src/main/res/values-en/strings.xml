@@ -388,6 +388,11 @@ Save when you can and invest when you must.</string>
     <string name="settings_language_option_english">English</string>
     <string name="settings_language_dialog_title">Choose language</string>
     <string name="settings_theme_label">Theme</string>
+    <string name="settings_notifications_label">Notifications</string>
+    <string name="settings_notifications_description">Enable reminders about daily contributions</string>
+    <string name="settings_notifications_enabled_toast">Notifications enabled</string>
+    <string name="settings_notifications_disabled_toast">Notifications disabled</string>
+    <string name="settings_notifications_permission_denied">Permission is required to show notifications</string>
     <string name="insights_title">Insights</string>
     <string name="insights_subtitle">Insights into your savings</string>
     <string name="insights_total_label">Total</string>
