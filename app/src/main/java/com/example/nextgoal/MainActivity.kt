@@ -3,6 +3,7 @@ package com.example.nextgoal
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.nextgoal.databinding.ActivityMainBinding
@@ -10,6 +11,11 @@ import com.example.nextgoal.storage.GoalStorage
 import kotlin.math.roundToInt
 
 class MainActivity : LocalizedActivity() {
+
+    companion object {
+        private const val PREFS_NAME = "app_settings"
+        private const val KEY_WELCOME_SHOWN = "welcome_shown"
+    }
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var goalAdapter: GoalAdapter
@@ -30,6 +36,8 @@ class MainActivity : LocalizedActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        showWelcomeIfFirstLaunch()
 
         binding.goalsList.layoutManager = LinearLayoutManager(this)
         goalAdapter = GoalAdapter(goals) { goal ->
@@ -112,6 +120,22 @@ class MainActivity : LocalizedActivity() {
         goals.clear()
         goals.addAll(activeGoals)
         goals.addAll(completedGoals)
+    }
+
+    private fun showWelcomeIfFirstLaunch() {
+        val preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+        val hasSeenWelcome = preferences.getBoolean(KEY_WELCOME_SHOWN, false)
+        if (hasSeenWelcome) return
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.welcome_dialog_title)
+            .setMessage(R.string.welcome_dialog_message)
+            .setPositiveButton(R.string.action_ok) { dialog, _ ->
+                preferences.edit().putBoolean(KEY_WELCOME_SHOWN, true).apply()
+                dialog.dismiss()
+            }
+            .setCancelable(false)
+            .show()
     }
 
 }

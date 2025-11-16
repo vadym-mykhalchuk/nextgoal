@@ -2,6 +2,9 @@
 <resources>
     <string name="app_name">NextGoal</string>
 
+    <string name="welcome_dialog_title">Ласкаво просимо!</string>
+    <string name="welcome_dialog_message">Дякуємо, що встановили NextGoal. Плануйте фінансові цілі, відстежуйте щоденні відкладення та відкривайте нові факти на карті.</string>
+
     <string name="planner_title">Планер</string>
     <string name="planner_subtitle">Керуйте вашими фінансовими цілями</string>
     <string name="planner_active_goals">%1$d Активних цілей заощаджень</string>
