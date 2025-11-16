@@ -93,4 +93,33 @@ class AddGoalActivityTest {
 
         assertEquals(activity.getString(R.string.add_goal_save_success_toast), ShadowToast.getTextOfLatestToast())
     }
+
+    @Test
+    fun saveGoal_withoutDescription_allowsCreation() {
+        val controller = Robolectric.buildActivity(AddGoalActivity::class.java).setup()
+        val activity = controller.get()
+
+        val titleInput = activity.findViewById<EditText>(R.id.goalTitleInput)
+        val descriptionInput = activity.findViewById<EditText>(R.id.goalDescriptionInput)
+        val currentAmountInput = activity.findViewById<EditText>(R.id.currentAmountInput)
+        val targetAmountInput = activity.findViewById<EditText>(R.id.targetAmountInput)
+        val dailyContributionInput = activity.findViewById<EditText>(R.id.dailyContributionInput)
+        val saveButton = activity.findViewById<MaterialButton>(R.id.saveGoalButton)
+
+        titleInput.setText("Без опису")
+        descriptionInput.setText("")
+        currentAmountInput.setText("1000")
+        targetAmountInput.setText("2500")
+        dailyContributionInput.setText("100")
+
+        saveButton.performClick()
+
+        val shadowActivity = shadowOf(activity)
+        assertEquals(Activity.RESULT_OK, shadowActivity.resultCode)
+
+        val resultGoal = shadowActivity.resultIntent?.getSerializableExtra("newGoal") as? FinancialGoal
+        assertNotNull(resultGoal)
+        resultGoal!!
+        assertEquals("", resultGoal.description)
+    }
 }

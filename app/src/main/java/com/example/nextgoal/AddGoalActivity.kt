@@ -34,7 +34,7 @@ class AddGoalActivity : LocalizedActivity() {
 
     private fun saveGoal() {
         val goalTitle = binding.goalTitleInput.text.toString().trim()
-        val goalDescription = binding.goalDescriptionInput.text.toString()
+        val goalDescription = binding.goalDescriptionInput.text.toString().trim()
         val currentAmountText = binding.currentAmountInput.text.toString()
         val targetAmountText = binding.targetAmountInput.text.toString()
         val dailyContributionText = binding.dailyContributionInput.text.toString()
