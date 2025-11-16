@@ -56,6 +56,11 @@ object MapCountryDefinitions {
             titleRes = R.string.map_country_info_title_azerbaijan,
             descriptionRes = R.string.map_country_info_description_azerbaijan
         ),
+        "DEU" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_germany,
+            descriptionRes = R.string.map_country_info_description_germany,
+            imageRes = R.drawable.karl_albrecht
+        ),
         "BDI" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_burundi,
             descriptionRes = R.string.map_country_info_description_burundi
@@ -86,9 +91,15 @@ object MapCountryDefinitions {
             descriptionRes = R.string.map_country_info_description_china,
             imageRes = R.drawable.terracotta_army
         ),
+        "ESP" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_spain,
+            descriptionRes = R.string.map_country_info_description_spain,
+            imageRes = R.drawable.amancio_ortega
+        ),
         "FRA" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_france,
-            descriptionRes = R.string.map_country_info_description_france
+            descriptionRes = R.string.map_country_info_description_france,
+            imageRes = R.drawable.bernard_arnault
         ),
         "GBR" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_united_kingdom,
@@ -100,6 +111,16 @@ object MapCountryDefinitions {
             descriptionRes = R.string.map_country_info_description_greece,
             imageRes = R.drawable.atreus_treasury
         ),
+        "HKG" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_hong_kong,
+            descriptionRes = R.string.map_country_info_description_hong_kong,
+            imageRes = R.drawable.li_kashin
+        ),
+        "HUN" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_hungary,
+            descriptionRes = R.string.map_country_info_description_hungary,
+            imageRes = R.drawable.george_soros
+        ),
         "EGY" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_egypt,
             descriptionRes = R.string.map_country_info_description_egypt,
@@ -109,6 +130,16 @@ object MapCountryDefinitions {
             titleRes = R.string.map_country_info_title_india,
             descriptionRes = R.string.map_country_info_description_india,
             imageRes = R.drawable.shiva_temple_treasure
+        ),
+        "IRL" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_ireland,
+            descriptionRes = R.string.map_country_info_description_ireland,
+            imageRes = R.drawable.chuck_feeney
+        ),
+        "JPN" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_japan,
+            descriptionRes = R.string.map_country_info_description_japan,
+            imageRes = R.drawable.akio_morita
         ),
         "NLD" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_netherlands,
@@ -126,7 +157,7 @@ object MapCountryDefinitions {
         "SWE" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_sweden,
             descriptionRes = R.string.map_country_info_description_sweden,
-            imageRes = R.drawable.swedish_treasure
+            imageRes = R.drawable.ingvar_kamprad
         ),
         "TUR" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_turkey,
@@ -136,6 +167,11 @@ object MapCountryDefinitions {
         "UKR" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_ukraine,
             descriptionRes = R.string.map_country_info_description_ukraine
+        ),
+        "USA" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_united_states,
+            descriptionRes = R.string.map_country_info_description_united_states,
+            imageRes = R.drawable.john_d_rockefeller
         )
     )
 
