@@ -133,7 +133,7 @@ class MapActivity : LocalizedActivity() {
 
     private fun showLockedCountryInfo(isoCode: String?) {
         val unlockState = currentUnlockState
-        val countryName = isoCode?.let { MapCountryDefinitions.getCountryDisplayName(this, it) }
+        val countryName = isoCode?.let { MapCountryDefinitions.getCountryName(this, it) }
             ?: getString(R.string.map_country_info_unknown_title)
         val description = when {
             unlockState == null || !unlockState.hasGoals -> {
