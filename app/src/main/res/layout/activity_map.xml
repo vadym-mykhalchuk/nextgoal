@@ -122,7 +122,7 @@
                         android:layout_marginTop="@dimen/spacing_md"
                         android:adjustViewBounds="false"
                         android:contentDescription="@string/map_country_info_image_content_description"
-                        android:scaleType="centerCrop"
+                        android:scaleType="fitCenter"
                         android:visibility="gone" />
                 </LinearLayout>
             </androidx.core.widget.NestedScrollView>
