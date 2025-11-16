@@ -1,0 +1,365 @@
+package com.example.nextgoal
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import com.example.nextgoal.databinding.ActivityMapBinding
+import com.example.nextgoal.databinding.ItemCountryFactBinding
+import com.example.nextgoal.storage.GoalStorage
+import com.example.nextgoal.ui.CountryMapView
+import java.text.NumberFormat
+import java.util.Locale
+
+class MapActivity : LocalizedActivity() {
+
+    private lateinit var binding: ActivityMapBinding
+    private val numberFormatter: NumberFormat by lazy {
+        NumberFormat.getIntegerInstance(Locale.getDefault())
+    }
+    private val goalPrefs by lazy {
+        getSharedPreferences(GOAL_PREFS_NAME, MODE_PRIVATE)
+    }
+    private var currentUnlockState: MapUnlockManager.MapUnlockState? = null
+    private var pendingHighlightCountry: String? = null
+
+    private data class CountryInfo(
+        val title: String,
+        val facts: List<String>,
+        val imageResId: Int? = null
+    )
+
+    private companion object {
+        private const val MAP_COUNTRY_VIEW_COUNT_PREFIX = MapUnlockManager.MAP_COUNTRY_VIEW_COUNT_PREFIX
+        private const val REVISIT_COLOR_THRESHOLD = 1
+        private const val GOAL_PREFS_NAME = "goal_prefs"
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityMapBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        pendingHighlightCountry = intent.getStringExtra(MapUnlockManager.EXTRA_HIGHLIGHT_COUNTRY)
+
+        binding.countryMap.loadCountryFromGeoJson(R.raw.countries)
+        binding.countryMap.setOnFeatureClickListener { feature ->
+            if (feature == null) {
+                hideCountryInfo()
+            } else {
+                showCountryInfo(feature)
+            }
+        }
+
+        binding.countryInfoClose.setOnClickListener { hideCountryInfo() }
+        binding.countryInfoAction.setOnClickListener { hideCountryInfo() }
+
+        setupBottomNavigation()
+        updateMapProgress()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        binding.bottomNavigation.selectedItemId = R.id.nav_map
+        hideCountryInfo()
+        updateMapProgress()
+        maybeShowPendingHighlight()
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        if (intent != null) {
+            setIntent(intent)
+            pendingHighlightCountry = intent.getStringExtra(MapUnlockManager.EXTRA_HIGHLIGHT_COUNTRY)
+        }
+    }
+
+    private fun setupBottomNavigation() {
+        binding.bottomNavigation.selectedItemId = R.id.nav_map
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_planner -> {
+                    startActivity(Intent(this, MainActivity::class.java))
+                    overridePendingTransition(0, 0)
+                    true
+                }
+
+                R.id.nav_map -> true
+
+                R.id.nav_insights -> {
+                    startActivity(Intent(this, InsightsActivity::class.java))
+                    overridePendingTransition(0, 0)
+                    true
+                }
+
+                R.id.nav_settings -> {
+                    startActivity(Intent(this, SettingsActivity::class.java))
+                    overridePendingTransition(0, 0)
+                    true
+                }
+
+                else -> false
+            }
+        }
+    }
+
+    private fun showCountryInfo(feature: CountryMapView.Feature) {
+        val isoCode = feature.id?.uppercase(Locale.ROOT)
+        val isUnlocked = isoCode != null && currentUnlockState?.unlockedCountryIds?.contains(isoCode) == true
+
+        if (!isUnlocked) {
+            showLockedCountryInfo(isoCode)
+            return
+        }
+
+        val info = buildCountryInfo(feature, isoCode)
+        registerCountryView(isoCode)
+        renderCountryInfo(info)
+    }
+
+    private fun renderCountryInfo(info: CountryInfo) {
+        binding.countryInfoTitle.text = info.title
+        renderCountryFacts(info.facts)
+        if (info.imageResId != null) {
+            binding.countryInfoImage.setImageResource(info.imageResId)
+            binding.countryInfoImage.isVisible = true
+        } else {
+            binding.countryInfoImage.isVisible = false
+        }
+        binding.countryInfoAction.setText(R.string.map_country_info_action_acknowledge)
+        binding.countryInfoAction.setOnClickListener { hideCountryInfo() }
+        binding.countryInfoCard.isVisible = true
+        binding.countryMap.interactionsEnabled = false
+    }
+
+    private fun showLockedCountryInfo(isoCode: String?) {
+        val unlockState = currentUnlockState
+        val countryName = isoCode?.let { MapCountryDefinitions.getCountryDisplayName(this, it) }
+            ?: getString(R.string.map_country_info_unknown_title)
+        val description = when {
+            unlockState == null || !unlockState.hasGoals -> {
+                getString(R.string.map_locked_country_message_no_goals)
+            }
+
+            isoCode != null && unlockState.thresholdsByCountry.containsKey(isoCode) -> {
+                val requirement = unlockState.thresholdsByCountry.getValue(isoCode)
+                val remaining = (requirement - unlockState.totalSaved).coerceAtLeast(0L)
+                getString(
+                    R.string.map_locked_country_message_amount,
+                    formatNumber(remaining)
+                )
+            }
+
+            unlockState.limitedAccess -> {
+                getString(R.string.map_locked_country_message_limit)
+            }
+
+            else -> getString(R.string.map_locked_country_message_no_goals)
+        }
+
+        binding.countryInfoTitle.text = getString(R.string.map_locked_country_title, countryName)
+        renderCountryFacts(listOf(description))
+        binding.countryInfoImage.isVisible = false
+        binding.countryInfoAction.setText(R.string.map_locked_country_action)
+        binding.countryInfoAction.setOnClickListener {
+            hideCountryInfo()
+            binding.bottomNavigation.selectedItemId = R.id.nav_planner
+            startActivity(Intent(this, MainActivity::class.java))
+            overridePendingTransition(0, 0)
+        }
+        binding.countryInfoCard.isVisible = true
+        binding.countryMap.interactionsEnabled = false
+    }
+
+    private fun buildCountryInfo(
+        feature: CountryMapView.Feature,
+        isoCode: String?
+    ): CountryInfo {
+        val normalizedIso = isoCode?.uppercase(Locale.ROOT)
+        if (normalizedIso != null) {
+            MapCountryDefinitions.definitions[normalizedIso]?.let { definition ->
+                return CountryInfo(
+                    title = getString(definition.titleRes),
+                    facts = parseFacts(getString(definition.descriptionRes)),
+                    imageResId = definition.imageRes
+                )
+            }
+        }
+
+        val title = normalizedIso?.let { MapCountryDefinitions.getCountryDisplayName(this, it) }
+            ?: feature.name
+            ?: getString(R.string.map_country_info_unknown_title)
+
+        return CountryInfo(
+            title = title,
+            facts = parseFacts(getString(R.string.map_country_info_description_generic))
+        )
+    }
+
+    private fun buildCountryInfo(isoCode: String): CountryInfo {
+        val normalizedIso = isoCode.uppercase(Locale.ROOT)
+        val definition = MapCountryDefinitions.definitions[normalizedIso]
+        if (definition != null) {
+            return CountryInfo(
+                title = getString(definition.titleRes),
+                facts = parseFacts(getString(definition.descriptionRes)),
+                imageResId = definition.imageRes
+            )
+        }
+        val title = MapCountryDefinitions.getCountryDisplayName(this, normalizedIso)
+        return CountryInfo(
+            title = title,
+            facts = parseFacts(getString(R.string.map_country_info_description_generic))
+        )
+    }
+
+    private fun renderCountryFacts(facts: List<String>) {
+        val container = binding.countryInfoFactsContainer
+        container.removeAllViews()
+        val entries = facts.ifEmpty {
+            listOf(getString(R.string.map_country_info_description_generic))
+        }
+        entries.forEachIndexed { index, fact ->
+            val factBinding = ItemCountryFactBinding.inflate(layoutInflater, container, false)
+            factBinding.factIndex.text = getString(R.string.map_country_fact_index_format, index + 1)
+            factBinding.factText.text = fact
+            container.addView(factBinding.root)
+        }
+        binding.countryInfoFactsScroll.post {
+            binding.countryInfoFactsScroll.scrollTo(0, 0)
+        }
+    }
+
+    private fun parseFacts(rawText: String): List<String> {
+        return rawText
+            .split("\n")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+    }
+
+    private fun updateMapProgress() {
+        val unlockState = calculateUnlockState()
+        currentUnlockState = unlockState
+        updateMapStyles(unlockState)
+        updateMapSubtitle(unlockState)
+    }
+
+    private fun calculateUnlockState(): MapUnlockManager.MapUnlockState {
+        val goals = GoalStorage.loadGoals(goalPrefs)
+        return MapUnlockManager.calculateUnlockState(this, goals)
+    }
+
+    private fun updateMapStyles(unlockState: MapUnlockManager.MapUnlockState) {
+        val unlockedFill = ContextCompat.getColor(this, R.color.map_unlocked_fill)
+        val unlockedStroke = ContextCompat.getColor(this, R.color.map_unlocked_stroke)
+        val revisitedFill = ContextCompat.getColor(this, R.color.map_revisited_fill)
+        val revisitedStroke = ContextCompat.getColor(this, R.color.map_revisited_stroke)
+        val styles = unlockState.unlockedCountryIds.associateWith { isoCode ->
+            if (hasCountryBeenViewedAtLeastOnce(isoCode)) {
+                CountryMapView.FeatureStyle(
+                    fillColor = revisitedFill,
+                    strokeColor = revisitedStroke
+                )
+            } else {
+                CountryMapView.FeatureStyle(
+                    fillColor = unlockedFill,
+                    strokeColor = unlockedStroke
+                )
+            }
+        }
+        binding.countryMap.setFeatureStyles(styles)
+    }
+
+    private fun updateMapSubtitle(unlockState: MapUnlockManager.MapUnlockState) {
+        val unlocked = unlockState.unlockedCountryIds.size
+        val unlockable = unlockState.unlockableCountryIds.size
+        val subtitle = when {
+            !unlockState.hasGoals || unlockable == 0 -> {
+                getString(R.string.map_progress_empty)
+            }
+
+            unlocked >= unlockable && unlockable > 0 -> {
+                if (unlockState.limitedAccess) {
+                    getString(
+                        R.string.map_progress_all_unlocked_limited,
+                        unlocked,
+                        unlockable
+                    )
+                } else {
+                    getString(R.string.map_progress_all_unlocked, unlocked)
+                }
+            }
+
+            unlockState.nextUnlockRemaining != null -> {
+                val formatted = formatNumber(unlockState.nextUnlockRemaining)
+                if (unlockState.limitedAccess) {
+                    getString(
+                        R.string.map_progress_summary_locked_limited,
+                        unlocked,
+                        unlockable,
+                        formatted
+                    )
+                } else {
+                    getString(
+                        R.string.map_progress_summary_locked,
+                        unlocked,
+                        unlockable,
+                        formatted
+                    )
+                }
+            }
+
+            else -> getString(R.string.map_progress_empty)
+        }
+
+        binding.mapSubtitle.text = subtitle
+    }
+
+    private fun formatNumber(value: Long): String = numberFormatter.format(value)
+
+    private fun hideCountryInfo() {
+        binding.countryInfoCard.isVisible = false
+        binding.countryMap.interactionsEnabled = true
+    }
+
+    private fun registerCountryView(isoCode: String?) {
+        if (isoCode.isNullOrBlank()) return
+        val key = getCountryViewCountKey(isoCode)
+        val current = goalPrefs.getInt(key, 0)
+        goalPrefs.edit()
+            .putInt(key, current + 1)
+            .apply()
+        val updatedState = calculateUnlockState()
+        currentUnlockState = updatedState
+        updateMapStyles(updatedState)
+    }
+
+    private fun hasCountryBeenViewedAtLeastOnce(isoCode: String): Boolean {
+        return getCountryViewCount(isoCode) >= REVISIT_COLOR_THRESHOLD
+    }
+
+    private fun getCountryViewCount(isoCode: String): Int {
+        val key = getCountryViewCountKey(isoCode)
+        return goalPrefs.getInt(key, 0)
+    }
+
+    private fun getCountryViewCountKey(isoCode: String): String {
+        val normalized = isoCode.uppercase(Locale.ROOT)
+        return "${MAP_COUNTRY_VIEW_COUNT_PREFIX}_$normalized"
+    }
+
+    private fun maybeShowPendingHighlight() {
+        val isoCode = pendingHighlightCountry?.uppercase(Locale.ROOT) ?: return
+        pendingHighlightCountry = null
+        intent?.removeExtra(MapUnlockManager.EXTRA_HIGHLIGHT_COUNTRY)
+        val unlockState = currentUnlockState
+        if (unlockState?.unlockedCountryIds?.contains(isoCode) == true) {
+            binding.countryMap.focusOnCountry(isoCode, animate = true)
+        }
+    }
+
+    private fun showCountryInfoForIso(isoCode: String) {
+        val info = buildCountryInfo(isoCode)
+        registerCountryView(isoCode)
+        renderCountryInfo(info)
+    }
+}

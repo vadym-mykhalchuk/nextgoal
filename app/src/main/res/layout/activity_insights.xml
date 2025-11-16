@@ -220,7 +220,7 @@
                         android:layout_marginBottom="@dimen/spacing_md"
                         app:dividerColor="@color/divider_dark" />
 
-                    <com.example.appmobile.ui.SavingsTrendChartView
+                    <com.example.nextgoal.ui.SavingsTrendChartView
                         android:id="@+id/savingsTrendChart"
                         android:layout_width="match_parent"
                         android:layout_height="180dp"
