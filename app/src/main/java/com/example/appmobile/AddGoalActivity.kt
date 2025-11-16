@@ -51,9 +51,15 @@ class AddGoalActivity : LocalizedActivity() {
 
         val hasEmptyNumericInput = numericInputs.any { (text, _) -> text.trim().isEmpty() }
         val hasInvalidNumericInput = numericInputs.any { (text, value) -> text.trim().isNotEmpty() && value == null }
+        val hasNegativeNumericInput = listOf(currentAmount, targetAmount, dailyContribution)
+            .any { it != null && it < 0 }
+
+        val hasNonPositiveRequiredInput = listOf(targetAmount, dailyContribution)
+            .any { it != null && it <= 0 }
 
         if (goalTitle.isNotBlank() && !hasEmptyNumericInput && !hasInvalidNumericInput &&
-            currentAmount != null && targetAmount != null && dailyContribution != null
+            currentAmount != null && targetAmount != null && dailyContribution != null &&
+            !hasNegativeNumericInput && !hasNonPositiveRequiredInput
         ) {
             // Обчислюємо залишок до досягнення цілі та обмежуємо його нулем
             val remainingAmount = (targetAmount - currentAmount).coerceAtLeast(0)
