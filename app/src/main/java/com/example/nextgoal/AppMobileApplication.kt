@@ -1,11 +1,16 @@
 package com.example.nextgoal
 
 import android.app.Application
+import android.content.Context
 
 class AppMobileApplication : Application() {
+    override fun attachBaseContext(base: Context?) {
+        base?.let(LanguageManager::applySavedLocale)
+        super.attachBaseContext(base)
+    }
+
     override fun onCreate() {
         super.onCreate()
-        LanguageManager.applySavedLocale(this)
         ThemePreferences.applySavedTheme(this)
         if (NotificationPreferences.isDailyRemindersEnabled(this)) {
             DailyContributionReminderScheduler.scheduleDailyReminders(this)
