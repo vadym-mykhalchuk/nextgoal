@@ -134,8 +134,11 @@
     <string name="map_country_info_description_burkina_faso">Ознайомлюйтеся з рекомендаціями з фінансового планування для Буркіна-Фасо.</string>
     <string name="map_country_info_title_bulgaria">Болгарія</string>
     <string name="map_country_info_description_bulgaria">Відкривайте персоналізовані підказки з заощаджень для Болгарії.</string>
-    <string name="map_country_info_title_france">Франція</string>
-    <string name="map_country_info_description_france">Отримуйте персоналізовані фінансові поради для Франції.</string>
+    <string name="map_country_info_title_france">Бернар Арно</string>
+    <string name="map_country_info_description_france">Країна: Франція.
+1949-н.ч.
+Статки 190 млрд$.
+Luxury begins where necessity ends.</string>
     <string name="map_country_info_title_colombia">Галеон Сан-Хосе</string>
     <string name="map_country_info_description_colombia">2015 рік (знайдено), потонув 1708.
 Картахена, Колумбія.
@@ -166,10 +169,11 @@
     <string name="map_country_info_description_china">1974 рік, Сіань, Китай.
 8 тисяч статуй воїнів та кіннота.
 Скарб відкрив фермер Ян Чжіфа.</string>
-    <string name="map_country_info_title_sweden">Шведський скарб</string>
-    <string name="map_country_info_description_sweden">2025 рік, Стокгольм, Швеція.
-20 тисяч монет, перснів та інших прикрас.
-Скарб знайшов місцевий рибалка.</string>
+    <string name="map_country_info_title_sweden">Інгвар Кампрад</string>
+    <string name="map_country_info_description_sweden">Країна: Швеція.
+1926-2018.
+Статки 58 млрд$.
+Wasting resources is a mortal sin.</string>
     <string name="map_country_info_title_egypt">Гробниця Тутанхамона</string>
     <string name="map_country_info_description_egypt">1922 рік, Луксор, Єгипет.
 Золота маска, саркофаг, ювелірні вироби.
@@ -178,6 +182,41 @@
     <string name="map_country_info_description_poland">Переглядайте дані заощаджень та отримуйте підказки, адаптовані для Польщі.</string>
     <string name="map_country_info_title_portugal">Португалія</string>
     <string name="map_country_info_description_portugal">Відкривайте фінансові інструменти та поради, адаптовані для Португалії.</string>
+    <string name="map_country_info_title_spain">Амандіо Ортега</string>
+    <string name="map_country_info_description_spain">Країна: Іспанія.
+1936-н.ч.
+Статки 90 млрд$.
+Simplicity is the key to true elegance.</string>
+    <string name="map_country_info_title_germany">Карл Альбрехт</string>
+    <string name="map_country_info_description_germany">Країна: Німеччина.
+1920-2014.
+Статки 30 млрд$.
+Efficiency is the art of not wasting.</string>
+    <string name="map_country_info_title_hong_kong">Лі Кашин</string>
+    <string name="map_country_info_description_hong_kong">Країна: Гонконг.
+1928-н.ч.
+Статки 40 млрд$.
+Start small, think big, move fast.</string>
+    <string name="map_country_info_title_japan">Акіо Моріта</string>
+    <string name="map_country_info_description_japan">Країна: Японія.
+1921-1999.
+Статки 10 млрд$.
+Carefully plan, then act with passion.</string>
+    <string name="map_country_info_title_hungary">Джордж Сорос</string>
+    <string name="map_country_info_description_hungary">Країна: Угорщина/США.
+1930-н.ч.
+Статки 8,6 млрд$.
+It’s not whether you’re right or wrong, but how much money you make when you’re right.</string>
+    <string name="map_country_info_title_ireland">Чак Фіні</string>
+    <string name="map_country_info_description_ireland">Країна: Ірландія/США.
+1931-2023.
+Статки 7,5 млрд$ → роздав усе.
+Giving while living.</string>
+    <string name="map_country_info_title_united_states">Джон Д. Рокфеллер</string>
+    <string name="map_country_info_description_united_states">Країна: США.
+1839-1937.
+Статки 400 млрд$.
+Save when you can and invest when you must.</string>
     <string name="map_country_info_title_ukraine">Україна</string>
     <string name="map_country_info_description_ukraine">Функціонал для цієї країни буде додано у майбутніх оновленнях.</string>
     <string name="map_country_fact_index_format">%1$d.</string>

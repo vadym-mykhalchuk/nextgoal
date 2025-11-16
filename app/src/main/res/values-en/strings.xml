@@ -125,8 +125,11 @@
     <string name="map_country_info_description_burkina_faso">Get actionable planning advice prepared for Burkina Faso.</string>
     <string name="map_country_info_title_bulgaria">Bulgaria</string>
     <string name="map_country_info_description_bulgaria">Discover personalized savings insights tailored for Bulgaria.</string>
-    <string name="map_country_info_title_france">France</string>
-    <string name="map_country_info_description_france">Discover tailored financial guidance designed for France.</string>
+    <string name="map_country_info_title_france">Bernard Arnault</string>
+    <string name="map_country_info_description_france">Country: France.
+1949–present.
+Fortune: $190B.
+Luxury begins where necessity ends.</string>
     <string name="map_country_info_title_colombia">San José Galleon</string>
     <string name="map_country_info_description_colombia">2015 discovery of a ship that sank in 1708 near Cartagena, Colombia. The vessel carried 200 tons of gold, silver, and emeralds and was recovered by the Colombian Navy.</string>
     <string name="map_country_info_title_united_kingdom">Staffordshire Hoard</string>
@@ -141,14 +144,52 @@
     <string name="map_country_info_description_netherlands">2023 find in Bunnik, Utrecht, Netherlands that revealed 381 coins discovered by Gert-Jan Messelaar and Reinier Kelink.</string>
     <string name="map_country_info_title_china">Terracotta Army</string>
     <string name="map_country_info_description_china">1974 excavation near Xi\'an, China where farmer Yang Zhifa uncovered 8,000 warrior statues and cavalry figures.</string>
-    <string name="map_country_info_title_sweden">Swedish Treasure</string>
-    <string name="map_country_info_description_sweden">2025 discovery in Stockholm, Sweden of 20,000 coins, rings, and other jewelry pieces found by a local fisherman.</string>
+    <string name="map_country_info_title_sweden">Ingvar Kamprad</string>
+    <string name="map_country_info_description_sweden">Country: Sweden.
+1926–2018.
+Fortune: $58B.
+Wasting resources is a mortal sin.</string>
     <string name="map_country_info_title_egypt">Tomb of Tutankhamun</string>
     <string name="map_country_info_description_egypt">1922 exploration in Luxor, Egypt that revealed the golden mask, sarcophagus, and jewelry treasures discovered by archaeologist Howard Carter.</string>
     <string name="map_country_info_title_poland">Poland</string>
     <string name="map_country_info_description_poland">Explore savings insights and tailored guidance for Poland.</string>
     <string name="map_country_info_title_portugal">Portugal</string>
     <string name="map_country_info_description_portugal">Explore financial guidance and tools tailored for Portugal.</string>
+    <string name="map_country_info_title_spain">Amancio Ortega</string>
+    <string name="map_country_info_description_spain">Country: Spain.
+1936–present.
+Fortune: $90B.
+Simplicity is the key to true elegance.</string>
+    <string name="map_country_info_title_germany">Karl Albrecht</string>
+    <string name="map_country_info_description_germany">Country: Germany.
+1920–2014.
+Fortune: $30B.
+Efficiency is the art of not wasting.</string>
+    <string name="map_country_info_title_hong_kong">Li Ka-shing</string>
+    <string name="map_country_info_description_hong_kong">Country: Hong Kong.
+1928–present.
+Fortune: $40B.
+Start small, think big, move fast.</string>
+    <string name="map_country_info_title_japan">Akio Morita</string>
+    <string name="map_country_info_description_japan">Country: Japan.
+1921–1999.
+Fortune: $10B.
+Carefully plan, then act with passion.</string>
+    <string name="map_country_info_title_hungary">George Soros</string>
+    <string name="map_country_info_description_hungary">Country: Hungary/USA.
+1930–present.
+Fortune: $8.6B.
+It’s not whether you’re right or wrong, but how much money you make when you’re right.</string>
+    <string name="map_country_info_title_ireland">Chuck Feeney</string>
+    <string name="map_country_info_description_ireland">Country: Ireland/USA.
+1931–2023.
+Fortune: $7.5B (gave everything away).
+Giving while living.</string>
+    <string name="map_country_info_title_united_states">John D. Rockefeller</string>
+    <string name="map_country_info_description_united_states">Country: USA.
+1839–1937.
+Fortune: $400B.
+Save when you can and invest when you must.</string>
     <string name="map_country_info_title_ukraine">Ukraine</string>
     <string name="map_country_info_description_ukraine">Functionality for this country will be added in future updates.</string>
     <string name="map_country_fact_index_format">%1$d.</string>
