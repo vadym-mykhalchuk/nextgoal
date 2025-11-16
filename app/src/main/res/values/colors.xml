@@ -32,6 +32,8 @@
     <color name="overlay_dark">#B3000000</color>
     <color name="map_locked_fill">#FF2E323A</color>
     <color name="map_locked_stroke">#FF4A4F58</color>
+    <color name="map_unavailable_fill">#FF1F2229</color>
+    <color name="map_unavailable_stroke">#FF2F343C</color>
     <color name="map_unlocked_fill">#33FFD600</color>
     <color name="map_unlocked_stroke">#FFFFD600</color>
     <color name="map_revisited_fill">#6622C55E</color>
