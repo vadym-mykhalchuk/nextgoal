@@ -5,6 +5,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.DialogFragment
@@ -55,30 +56,67 @@ class EditGoalDialogFragment : DialogFragment() {
         setupInputListeners()
 
         binding.saveButton.setOnClickListener {
-            // Оновлюємо ціль
-            val newSavedAmount = binding.currentAmountInput.text.toString().toIntOrNull() ?: 0
-            val newTargetAmount = binding.goalAmountInput.text.toString().toIntOrNull() ?: 0
-            val newProgress = calculateProgress(newSavedAmount, newTargetAmount)
+            clearValidationErrors()
+            val goalTitle = binding.goalTitleInput.text.toString().trim()
+            val goalDescription = binding.goalDescriptionInput.text.toString()
+            val currentAmountText = binding.currentAmountInput.text.toString()
+            val targetAmountText = binding.goalAmountInput.text.toString()
+            val dailyContributionText = binding.dailyContributionInput.text.toString()
 
-            val updatedGoal = FinancialGoal(
-                id = goal.id,
-                title = binding.goalTitleInput.text.toString(),
-                description = binding.goalDescriptionInput.text.toString(),
-                savedAmount = newSavedAmount,
-                targetAmount = newTargetAmount,
-                progress = newProgress,
-                dailyContribution = binding.dailyContributionInput.text.toString().toIntOrNull() ?: 0,
-                expectedDate = goal.expectedDate,  // Очікувана дата не змінюється
-                currencyCode = goal.currencyCode,
-                recentDeposits = goal.recentDeposits.map { it.copy() }.toMutableList()
+            val currentAmount = currentAmountText.parseAmount()
+            val targetAmount = targetAmountText.parseAmount()
+            val dailyContribution = dailyContributionText.parseAmount()
+
+            val numericInputs = listOf(
+                currentAmountText to currentAmount,
+                targetAmountText to targetAmount,
+                dailyContributionText to dailyContribution
             )
 
-            // Передаємо оновлену ціль назад
-            parentFragmentManager.setFragmentResult(
-                REQUEST_KEY,
-                bundleOf(RESULT_UPDATED_GOAL to updatedGoal)
-            )
-            dismiss()
+            val hasEmptyNumericInput = numericInputs.any { (text, _) -> text.trim().isEmpty() }
+            val hasInvalidNumericInput = numericInputs.any { (text, value) ->
+                text.trim().isNotEmpty() && value == null
+            }
+            val hasNegativeNumericInput = listOf(currentAmount, targetAmount, dailyContribution)
+                .any { it != null && it < 0 }
+            val hasNonPositiveRequiredInput = listOf(targetAmount, dailyContribution)
+                .any { it != null && it <= 0 }
+
+            if (goalTitle.isNotBlank() && !hasEmptyNumericInput && !hasInvalidNumericInput &&
+                currentAmount != null && targetAmount != null && dailyContribution != null &&
+                !hasNegativeNumericInput && !hasNonPositiveRequiredInput
+            ) {
+                val newSavedAmount = currentAmount
+                val newTargetAmount = targetAmount
+                val newDailyContribution = dailyContribution
+                val newProgress = calculateProgress(newSavedAmount, newTargetAmount)
+
+                val updatedGoal = FinancialGoal(
+                    id = goal.id,
+                    title = goalTitle,
+                    description = goalDescription,
+                    savedAmount = newSavedAmount,
+                    targetAmount = newTargetAmount,
+                    progress = newProgress,
+                    dailyContribution = newDailyContribution,
+                    expectedDate = goal.expectedDate,  // Очікувана дата не змінюється
+                    currencyCode = goal.currencyCode,
+                    recentDeposits = goal.recentDeposits.map { it.copy() }.toMutableList()
+                )
+
+                parentFragmentManager.setFragmentResult(
+                    REQUEST_KEY,
+                    bundleOf(RESULT_UPDATED_GOAL to updatedGoal)
+                )
+                dismiss()
+            } else {
+                showValidationErrors(goalTitle, targetAmount, dailyContribution, currentAmount)
+                Toast.makeText(
+                    requireContext(),
+                    getString(R.string.add_goal_validation_error_toast),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
         }
 
         return dialog
@@ -99,8 +137,8 @@ class EditGoalDialogFragment : DialogFragment() {
     }
 
     private fun updateProgressPreview() {
-        val targetAmount = binding.goalAmountInput.text.toString().toIntOrNull() ?: 0
-        val savedAmount = binding.currentAmountInput.text.toString().toIntOrNull() ?: 0
+        val targetAmount = binding.goalAmountInput.text.toString().parseAmount()?.coerceAtLeast(0) ?: 0
+        val savedAmount = binding.currentAmountInput.text.toString().parseAmount()?.coerceAtLeast(0) ?: 0
         val progress = calculateProgress(savedAmount, targetAmount)
         updateProgressUi(progress, targetAmount, savedAmount)
     }
@@ -135,6 +173,49 @@ class EditGoalDialogFragment : DialogFragment() {
         }
 
         return requireNotNull(goalFromArgs) { "FinancialGoal argument is required" }
+    }
+
+    private fun clearValidationErrors() {
+        binding.goalTitleInput.error = null
+        binding.goalAmountInput.error = null
+        binding.dailyContributionInputLayout.error = null
+        binding.currentAmountInputLayout.error = null
+    }
+
+    private fun showValidationErrors(
+        goalTitle: String,
+        targetAmount: Int?,
+        dailyContribution: Int?,
+        currentAmount: Int?
+    ) {
+        binding.goalTitleInput.error = if (goalTitle.isBlank()) {
+            getString(R.string.add_goal_validation_error_toast)
+        } else {
+            null
+        }
+        binding.goalAmountInput.error = if (targetAmount == null || targetAmount <= 0) {
+            getString(R.string.add_goal_validation_error_toast)
+        } else {
+            null
+        }
+        binding.dailyContributionInputLayout.error = if (dailyContribution == null || dailyContribution <= 0) {
+            getString(R.string.add_goal_validation_error_toast)
+        } else {
+            null
+        }
+        binding.currentAmountInputLayout.error = if (currentAmount == null || currentAmount < 0) {
+            getString(R.string.add_goal_validation_error_toast)
+        } else {
+            null
+        }
+    }
+
+    private fun String.parseAmount(): Int? {
+        val sanitized = trim().replace("[\\s,._'\u00A0\u202F\u2009\u200A\u2007\u2060\uFEFF]".toRegex(), "")
+        if (sanitized.isEmpty()) {
+            return null
+        }
+        return sanitized.toIntOrNull()
     }
 
     companion object {
