@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">PlaniFy</string>
+    <string name="app_name">NextGoal</string>
 
     <string name="planner_title">Планер</string>
     <string name="planner_subtitle">Керуйте вашими фінансовими цілями</string>
