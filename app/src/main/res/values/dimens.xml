@@ -19,4 +19,6 @@
 
     <dimen name="map_outline_width">0.10dp</dimen>
     <dimen name="map_focus_padding">32dp</dimen>
+    <dimen name="map_country_image_height">200dp</dimen>
+    <dimen name="map_country_info_content_max_height">420dp</dimen>
 </resources>
