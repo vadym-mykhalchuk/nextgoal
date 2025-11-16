@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "appmobile"
+rootProject.name = "NextGoal"
 include(":app")
  
