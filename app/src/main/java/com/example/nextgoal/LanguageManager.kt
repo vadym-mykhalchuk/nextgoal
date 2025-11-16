@@ -20,9 +20,15 @@ object LanguageManager {
     fun getAvailableLanguages(): List<LanguageOption> = supportedLanguages
 
     fun getCurrentLanguage(context: Context): String {
-        val stored = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .getString(KEY_LANGUAGE, null)
-        return stored?.takeIf(::isSupported) ?: DEFAULT_LANGUAGE
+        val preferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val stored = preferences.getString(KEY_LANGUAGE, null)
+        val resolved = stored?.takeIf(::isSupported) ?: DEFAULT_LANGUAGE
+
+        if (stored == null || stored != resolved) {
+            persistLanguage(context, resolved)
+        }
+
+        return resolved
     }
 
     fun updateLanguage(context: Context, languageCode: String) {
