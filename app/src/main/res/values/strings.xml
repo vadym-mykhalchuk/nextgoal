@@ -128,7 +128,7 @@
     <string name="map_country_info_description_austria">Категорія: найкраща біметалічна.
 25 євро, Австрія.
 Викарбувано 2018, перемога - 2020.
-2 фото з кожної сторони.</string>
+</string>
     <string name="map_country_info_title_azerbaijan">Азербайджан</string>
     <string name="map_country_info_description_azerbaijan">Дізнавайтеся про фінансові можливості, адаптовані для Азербайджану.</string>
     <string name="map_country_info_title_burundi">Бурунді</string>
@@ -150,7 +150,7 @@ Luxury begins where necessity ends.</string>
     <string name="map_country_info_description_finland">Категорія: найкраща корона.
 20 євро, срібло, Фінляндія, Рахапая.
 Викарбувано 2009, перемога - 2011.
-2 фото з кожної сторони.</string>
+</string>
     <string name="map_country_info_title_colombia">Галеон Сан-Хосе</string>
     <string name="map_country_info_description_colombia">2015 рік (знайдено), потонув 1708.
 Картахена, Колумбія.
@@ -193,18 +193,18 @@ Wasting resources is a mortal sin.</string>
     <string name="map_country_info_title_canada">Монета “Традиційна українська писанка у формі яйця”</string>
     <string name="map_country_info_description_canada">20 доларів, срібна монета, Канада.
 2020 рік.
-2 фото з кожної сторони.</string>
+</string>
     <string name="map_country_info_title_cook_islands">Монета “Метеорити: кратер Чіксулуб”</string>
     <string name="map_country_info_description_cook_islands">Категорія: найбільш інноваційна.
 20 доларів, срібло, Острови Кука.
 Викарбувано 2019, перемога - 2021.
-2 фото з кожної сторони.</string>
+</string>
     <string name="map_country_info_title_denmark">Монета “Снігова королева”</string>
     <string name="map_country_info_description_denmark">Ганса Крістіана Андерсена.
 Категорія: найбільш художня.
 10 корон, срібло, Данія.
 Викарбувано 2006, перемога - 2008.
-2 фото з кожної сторони.</string>
+</string>
     <string name="map_country_info_title_poland">Польща</string>
     <string name="map_country_info_description_poland">Переглядайте дані заощаджень та отримуйте підказки, адаптовані для Польщі.</string>
     <string name="map_country_info_title_portugal">Португалія</string>
@@ -223,18 +223,18 @@ Efficiency is the art of not wasting.</string>
     <string name="map_country_info_description_kazakhstan">Категорія: найбільш історично значуща.
 100 тенге, срібло, Казахстан “Чингісхан”.
 Викарбувано 2008, перемога 2010.
-2 фото з кожної сторони.</string>
+</string>
     <string name="map_country_info_title_latvia">Монета “Особиста свобода”</string>
     <string name="map_country_info_description_latvia">Категорія: найбільш натхненні.
 5 євро, срібло (позолочене), Латвія.
 Викарбувано 2020, перемога - 2022.
-2 фото з кожної сторони.</string>
+</string>
     <string name="map_country_info_title_mongolia">Монета “Гуло Гуло”</string>
     <string name="map_country_info_description_mongolia">Охорона тваринного світу.
 Категорія: найкраще срібло.
 500 Тогрог, срібло, Монголія.
 Викарбувано 2007, перемога – 2009.
-2 фото з кожної сторони.</string>
+</string>
     <string name="map_country_info_title_hong_kong">Лі Кашин</string>
     <string name="map_country_info_description_hong_kong">Країна: Гонконг.
 1928-н.ч.
@@ -263,7 +263,7 @@ Save when you can and invest when you must.</string>
     <string name="map_country_info_title_ukraine">Монета “Сміливість бути. UA”</string>
     <string name="map_country_info_description_ukraine">5 гривень, нейзильбер, Україна.
 2023 рік.
-2 фото з кожної сторони.</string>
+</string>
     <string name="map_country_fact_index_format">%1$d.</string>
     <!-- Localized country names mapped by ISO code -->
     <string name="map_country_name_afg">Афганістан</string>

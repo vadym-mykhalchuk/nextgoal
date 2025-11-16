@@ -115,8 +115,10 @@
     <string name="map_country_info_description_french_southern_and_antarctic_lands">Explore localized saving strategies for the French Southern and Antarctic Lands.</string>
     <string name="map_country_info_title_australia">Australia</string>
     <string name="map_country_info_description_australia">Get tailored financial tips designed for Australia.</string>
-    <string name="map_country_info_title_austria">Austria</string>
-    <string name="map_country_info_description_austria">Discover budgeting and investment insights tuned for Austria.</string>
+    <string name="map_country_info_title_austria">“Anthropocene” Coin</string>
+    <string name="map_country_info_description_austria">Category: Best bimetallic coin.
+€25, Austria.
+Minted in 2018, award in 2020.</string>
     <string name="map_country_info_title_azerbaijan">Azerbaijan</string>
     <string name="map_country_info_description_azerbaijan">Access personalized financial guidance crafted for Azerbaijan.</string>
     <string name="map_country_info_title_burundi">Burundi</string>
@@ -134,6 +136,10 @@
 1949–present.
 Fortune: $190B.
 Luxury begins where necessity ends.</string>
+    <string name="map_country_info_title_finland">“Peace and Security” Coin</string>
+    <string name="map_country_info_description_finland">Category: Best crown.
+€20 silver coin, Finland, Mint of Finland.
+Minted in 2009, award in 2011.</string>
     <string name="map_country_info_title_colombia">San José Galleon</string>
     <string name="map_country_info_description_colombia">2015 discovery of a ship that sank in 1708 near Cartagena, Colombia. The vessel carried 200 tons of gold, silver, and emeralds and was recovered by the Colombian Navy.</string>
     <string name="map_country_info_title_united_kingdom">Staffordshire Hoard</string>
@@ -155,6 +161,18 @@ Fortune: $58B.
 Wasting resources is a mortal sin.</string>
     <string name="map_country_info_title_egypt">Tomb of Tutankhamun</string>
     <string name="map_country_info_description_egypt">1922 exploration in Luxor, Egypt that revealed the golden mask, sarcophagus, and jewelry treasures discovered by archaeologist Howard Carter.</string>
+    <string name="map_country_info_title_canada">“Traditional Ukrainian Egg-Shaped Pysanka” Coin</string>
+    <string name="map_country_info_description_canada">$20 silver coin, Canada.
+Year 2020.</string>
+    <string name="map_country_info_title_cook_islands">“Meteorites: Chicxulub Crater” Coin</string>
+    <string name="map_country_info_description_cook_islands">Category: Most innovative.
+$20, silver, Cook Islands.
+Minted in 2019, award in 2021.</string>
+    <string name="map_country_info_title_denmark">“The Snow Queen” Coin</string>
+    <string name="map_country_info_description_denmark">Hans Christian Andersen.
+Category: Most artistic.
+10 kroner, silver, Denmark.
+Minted in 2006, award in 2008.</string>
     <string name="map_country_info_title_poland">Poland</string>
     <string name="map_country_info_description_poland">Explore savings insights and tailored guidance for Poland.</string>
     <string name="map_country_info_title_portugal">Portugal</string>
@@ -169,6 +187,19 @@ Simplicity is the key to true elegance.</string>
 1920–2014.
 Fortune: $30B.
 Efficiency is the art of not wasting.</string>
+    <string name="map_country_info_title_kazakhstan">“Genghis Khan” Coin</string>
+    <string name="map_country_info_description_kazakhstan">Category: Most historically significant.
+100 tenge, silver, Kazakhstan “Genghis Khan”.
+Minted in 2008, award in 2010.</string>
+    <string name="map_country_info_title_latvia">“Personal Freedom” Coin</string>
+    <string name="map_country_info_description_latvia">Category: Most inspiring.
+€5, silver (gilded), Latvia.
+Minted in 2020, award in 2022.</string>
+    <string name="map_country_info_title_mongolia">“Gulo Gulo” Coin</string>
+    <string name="map_country_info_description_mongolia">Wildlife protection.
+Category: Best silver coin.
+500 tugrik, silver, Mongolia.
+Minted in 2007, award in 2009.</string>
     <string name="map_country_info_title_hong_kong">Li Ka-shing</string>
     <string name="map_country_info_description_hong_kong">Country: Hong Kong.
 1928–present.
@@ -194,8 +225,9 @@ Giving while living.</string>
 1839–1937.
 Fortune: $400B.
 Save when you can and invest when you must.</string>
-    <string name="map_country_info_title_ukraine">Ukraine</string>
-    <string name="map_country_info_description_ukraine">Functionality for this country will be added in future updates.</string>
+    <string name="map_country_info_title_ukraine">“Courage to Be. UA” Coin</string>
+    <string name="map_country_info_description_ukraine">5 hryvnias, nickel silver, Ukraine.
+Year 2023.</string>
     <string name="map_country_fact_index_format">%1$d.</string>
     <!-- Localized country names mapped by ISO code -->
     <string name="map_country_name_afg">Afghanistan</string>
