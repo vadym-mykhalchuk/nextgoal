@@ -218,6 +218,11 @@ object MapCountryDefinitions {
         if (definition != null) {
             return context.getString(definition.titleRes)
         }
+        return getCountryName(context, normalizedCode)
+    }
+
+    fun getCountryName(context: Context, isoCode: String): String {
+        val normalizedCode = isoCode.uppercase(Locale.ROOT)
         val nameResId = context.resources.getIdentifier(
             "map_country_name_${normalizedCode.lowercase(Locale.ROOT)}",
             "string",

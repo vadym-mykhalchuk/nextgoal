@@ -92,7 +92,7 @@
     <string name="map_progress_summary_locked_limited">Unlocked %1$d of %2$d available countries. Save %3$s more for the next one and add new goals to expand the map.</string>
     <string name="map_progress_all_unlocked">All %1$d countries are unlocked. Keep saving!</string>
     <string name="map_progress_all_unlocked_limited">You\'ve opened all %1$d available countries out of %2$d. Add new goals to unlock even more.</string>
-    <string name="map_locked_country_title">%1$s is locked</string>
+    <string name="map_locked_country_title">%1$s</string>
     <string name="map_locked_country_message_amount">Save %1$s more to unlock this fact.</string>
     <string name="map_locked_country_message_limit">Increase the total amount of your goals to unlock this country.</string>
     <string name="map_locked_country_message_no_goals">Create at least one goal to start unlocking countries.</string>
