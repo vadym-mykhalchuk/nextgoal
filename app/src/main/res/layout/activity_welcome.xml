@@ -29,7 +29,7 @@
                 android:id="@+id/illustrationContainer"
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
-                android:background="@drawable/bg_header_gradient"
+                android:background="@color/black"
                 android:foregroundGravity="center"
                 android:padding="@dimen/spacing_md"
                 android:layout_marginBottom="@dimen/spacing_xl"
