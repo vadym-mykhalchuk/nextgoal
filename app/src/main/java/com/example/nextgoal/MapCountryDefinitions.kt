@@ -50,11 +50,17 @@ object MapCountryDefinitions {
         ),
         "AUT" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_austria,
-            descriptionRes = R.string.map_country_info_description_austria
+            descriptionRes = R.string.map_country_info_description_austria,
+            imageRes = R.drawable.coin_anthropocene_obverse
         ),
         "AZE" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_azerbaijan,
             descriptionRes = R.string.map_country_info_description_azerbaijan
+        ),
+        "CAN" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_canada,
+            descriptionRes = R.string.map_country_info_description_canada,
+            imageRes = R.drawable.coin_ukrainian_pysanka_egg_obverse
         ),
         "DEU" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_germany,
@@ -81,6 +87,11 @@ object MapCountryDefinitions {
             titleRes = R.string.map_country_info_title_bulgaria,
             descriptionRes = R.string.map_country_info_description_bulgaria
         ),
+        "COK" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_cook_islands,
+            descriptionRes = R.string.map_country_info_description_cook_islands,
+            imageRes = R.drawable.coin_chicxulub_obverse
+        ),
         "COL" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_colombia,
             descriptionRes = R.string.map_country_info_description_colombia,
@@ -96,10 +107,20 @@ object MapCountryDefinitions {
             descriptionRes = R.string.map_country_info_description_spain,
             imageRes = R.drawable.amancio_ortega
         ),
+        "DNK" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_denmark,
+            descriptionRes = R.string.map_country_info_description_denmark,
+            imageRes = R.drawable.coin_snow_queen_obverse
+        ),
         "FRA" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_france,
             descriptionRes = R.string.map_country_info_description_france,
             imageRes = R.drawable.bernard_arnault
+        ),
+        "FIN" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_finland,
+            descriptionRes = R.string.map_country_info_description_finland,
+            imageRes = R.drawable.coin_peace_and_security_obverse
         ),
         "GBR" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_united_kingdom,
@@ -141,6 +162,21 @@ object MapCountryDefinitions {
             descriptionRes = R.string.map_country_info_description_japan,
             imageRes = R.drawable.akio_morita
         ),
+        "KAZ" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_kazakhstan,
+            descriptionRes = R.string.map_country_info_description_kazakhstan,
+            imageRes = R.drawable.coin_chinggis_khan_obverse
+        ),
+        "LVA" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_latvia,
+            descriptionRes = R.string.map_country_info_description_latvia,
+            imageRes = R.drawable.coin_personal_freedom_obverse
+        ),
+        "MNG" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_mongolia,
+            descriptionRes = R.string.map_country_info_description_mongolia,
+            imageRes = R.drawable.coin_gulo_gulo_obverse
+        ),
         "NLD" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_netherlands,
             descriptionRes = R.string.map_country_info_description_netherlands,
@@ -166,7 +202,8 @@ object MapCountryDefinitions {
         ),
         "UKR" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_ukraine,
-            descriptionRes = R.string.map_country_info_description_ukraine
+            descriptionRes = R.string.map_country_info_description_ukraine,
+            imageRes = R.drawable.coin_courage_to_be_ua_obverse
         ),
         "USA" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_united_states,
