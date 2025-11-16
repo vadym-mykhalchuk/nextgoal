@@ -13,11 +13,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.appmobile"
+    namespace = "com.example.nextgoal"
     compileSdk = 34 // Align with the latest stable Android SDK available in this toolchain
 
     defaultConfig {
-        applicationId = "com.example.appmobile"
+        applicationId = "com.example.nextgoal"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
