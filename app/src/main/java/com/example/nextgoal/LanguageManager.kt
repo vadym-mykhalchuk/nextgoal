@@ -8,13 +8,13 @@ object LanguageManager {
 
     private const val PREFS_NAME = "app_settings"
     private const val KEY_LANGUAGE = "language_code"
-    private const val DEFAULT_LANGUAGE = "uk"
+    private const val DEFAULT_LANGUAGE = "en"
 
     data class LanguageOption(val code: String, val labelRes: Int)
 
     private val supportedLanguages = listOf(
-        LanguageOption("uk", R.string.settings_language_option_ukrainian),
-        LanguageOption("en", R.string.settings_language_option_english)
+        LanguageOption("en", R.string.settings_language_option_english),
+        LanguageOption("uk", R.string.settings_language_option_ukrainian)
     )
 
     fun getAvailableLanguages(): List<LanguageOption> = supportedLanguages
