@@ -2,6 +2,9 @@
 <resources>
     <string name="app_name">NextGoal</string>
 
+    <string name="welcome_dialog_title">Welcome!</string>
+    <string name="welcome_dialog_message">Thank you for installing NextGoal. Plan your financial goals, track daily contributions, and unlock new facts on the map.</string>
+
     <string name="planner_title">Planner</string>
     <string name="planner_subtitle">Manage your financial goals</string>
     <string name="planner_active_goals">%1$d active savings goals</string>
