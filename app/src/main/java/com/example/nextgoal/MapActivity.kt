@@ -104,6 +104,10 @@ class MapActivity : LocalizedActivity() {
 
     private fun showCountryInfo(feature: CountryMapView.Feature) {
         val isoCode = feature.id?.uppercase(Locale.ROOT)
+        if (isoCode != null && currentUnlockState?.unavailableCountryIds?.contains(isoCode) == true) {
+            hideCountryInfo()
+            return
+        }
         val isUnlocked = isoCode != null && currentUnlockState?.unlockedCountryIds?.contains(isoCode) == true
 
         if (!isUnlocked) {
@@ -253,8 +257,12 @@ class MapActivity : LocalizedActivity() {
         val unlockedStroke = ContextCompat.getColor(this, R.color.map_unlocked_stroke)
         val revisitedFill = ContextCompat.getColor(this, R.color.map_revisited_fill)
         val revisitedStroke = ContextCompat.getColor(this, R.color.map_revisited_stroke)
-        val styles = unlockState.unlockedCountryIds.associateWith { isoCode ->
-            if (hasCountryBeenViewedAtLeastOnce(isoCode)) {
+        val unavailableFill = ContextCompat.getColor(this, R.color.map_unavailable_fill)
+        val unavailableStroke = ContextCompat.getColor(this, R.color.map_unavailable_stroke)
+        val styles = mutableMapOf<String, CountryMapView.FeatureStyle>()
+
+        unlockState.unlockedCountryIds.forEach { isoCode ->
+            styles[isoCode] = if (hasCountryBeenViewedAtLeastOnce(isoCode)) {
                 CountryMapView.FeatureStyle(
                     fillColor = revisitedFill,
                     strokeColor = revisitedStroke
@@ -263,6 +271,15 @@ class MapActivity : LocalizedActivity() {
                 CountryMapView.FeatureStyle(
                     fillColor = unlockedFill,
                     strokeColor = unlockedStroke
+                )
+            }
+        }
+
+        unlockState.unavailableCountryIds.forEach { isoCode ->
+            if (!styles.containsKey(isoCode)) {
+                styles[isoCode] = CountryMapView.FeatureStyle(
+                    fillColor = unavailableFill,
+                    strokeColor = unavailableStroke
                 )
             }
         }

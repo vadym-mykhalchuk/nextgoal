@@ -68,7 +68,8 @@ object MapUnlockManager {
         val thresholdsByCountry: Map<String, Long>,
         val nextUnlockRemaining: Long?,
         val limitedAccess: Boolean,
-        val hasGoals: Boolean
+        val hasGoals: Boolean,
+        val unavailableCountryIds: Set<String>
     )
 
     fun getUnlockPrefs(context: Context): SharedPreferences {
@@ -84,6 +85,11 @@ object MapUnlockManager {
         }
         val hasGoals = goals.isNotEmpty()
         val availableCountries = getAvailableCountryIds(context)
+        val countriesWithImages = availableCountries.filter { countryId ->
+            MapCountryDefinitions.definitions[countryId]?.imageRes != null
+        }
+        val unavailableCountries = (availableCountries - countriesWithImages.toSet()).toSet()
+
         if (availableCountries.isEmpty()) {
             return MapUnlockState(
                 totalSaved = totalSaved,
@@ -93,12 +99,27 @@ object MapUnlockManager {
                 thresholdsByCountry = emptyMap(),
                 nextUnlockRemaining = null,
                 limitedAccess = false,
-                hasGoals = hasGoals
+                hasGoals = hasGoals,
+                unavailableCountryIds = emptySet()
             )
         }
 
-        val unlockOrder = getCountryUnlockOrder(context, availableCountries)
-        val maxUnlockable = availableCountries.size
+        if (countriesWithImages.isEmpty()) {
+            return MapUnlockState(
+                totalSaved = totalSaved,
+                totalTarget = totalTarget,
+                unlockableCountryIds = emptyList(),
+                unlockedCountryIds = emptySet(),
+                thresholdsByCountry = emptyMap(),
+                nextUnlockRemaining = null,
+                limitedAccess = false,
+                hasGoals = hasGoals,
+                unavailableCountryIds = unavailableCountries
+            )
+        }
+
+        val unlockOrder = getCountryUnlockOrder(context, countriesWithImages)
+        val maxUnlockable = countriesWithImages.size
         val unlockableIds = unlockOrder.take(maxUnlockable)
         if (unlockableIds.isEmpty()) {
             return MapUnlockState(
@@ -109,7 +130,8 @@ object MapUnlockManager {
                 thresholdsByCountry = emptyMap(),
                 nextUnlockRemaining = null,
                 limitedAccess = false,
-                hasGoals = hasGoals
+                hasGoals = hasGoals,
+                unavailableCountryIds = unavailableCountries
             )
         }
 
@@ -138,7 +160,8 @@ object MapUnlockManager {
             thresholdsByCountry = thresholds,
             nextUnlockRemaining = nextThreshold?.minus(totalSaved)?.coerceAtLeast(0L),
             limitedAccess = false,
-            hasGoals = hasGoals
+            hasGoals = hasGoals,
+            unavailableCountryIds = unavailableCountries
         )
     }
 
