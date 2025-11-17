@@ -7,6 +7,7 @@ import android.widget.ArrayAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.nextgoal.databinding.ActivityInsightsBinding
 import com.example.nextgoal.storage.GoalStorage
+import com.example.nextgoal.ui.ChartStyle
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.text.SimpleDateFormat
@@ -17,9 +18,13 @@ import kotlin.math.roundToInt
 
 private enum class ChartRange { LAST_7_DAYS, LAST_30_DAYS }
 
-private data class DepositPoint(val amount: Int, val daysAgo: Int, val createdAt: Long)
+private data class DepositPoint(
+    val amount: Int,
+    val daysAgo: Int,
+    val createdAt: Long,
+    val dateMillis: Long
+)
 
-private const val WINDOW_SIZE_DAYS = 5
 private const val MAX_RECENT_DEPOSITS = 5
 
 class InsightsActivity : LocalizedActivity() {
@@ -272,7 +277,8 @@ class InsightsActivity : LocalizedActivity() {
                     DepositPoint(
                         amount = deposit.amount,
                         daysAgo = daysAgo,
-                        createdAt = deposit.createdAt
+                        createdAt = deposit.createdAt,
+                        dateMillis = parsedDate.time
                     )
                 } else {
                     null
@@ -291,6 +297,10 @@ class InsightsActivity : LocalizedActivity() {
             getString(R.string.insights_chart_empty)
         }
         binding.chartEmptyState.text = emptyStateText
+        binding.savingsTrendChart.renderStyle = when (selectedChartRange) {
+            ChartRange.LAST_7_DAYS -> ChartStyle.LINE
+            ChartRange.LAST_30_DAYS -> ChartStyle.BAR
+        }
         if (depositsWithDate.isEmpty()) {
             binding.savingsTrendChart.apply {
                 dataPoints = emptyList()
@@ -301,23 +311,28 @@ class InsightsActivity : LocalizedActivity() {
             return
         }
 
-        val contributionPoints = when (selectedChartRange) {
-            ChartRange.LAST_7_DAYS -> buildDailySeries(effectiveRangeDays, depositsWithDate)
-            ChartRange.LAST_30_DAYS -> buildWindowSeries(effectiveRangeDays, WINDOW_SIZE_DAYS, depositsWithDate)
-        }
+        val chartStyle: ChartStyle
+        val chartData: List<Float>
+        val xLabels: List<String>
 
-        val xLabels = when (selectedChartRange) {
-            ChartRange.LAST_7_DAYS -> buildDayLabels(
-                effectiveRangeDays,
-                currentWeekStart ?: calculateStartOfWeekMillis()
-            )
-            ChartRange.LAST_30_DAYS -> buildWindowLabels(effectiveRangeDays, WINDOW_SIZE_DAYS)
-        }
+        when (selectedChartRange) {
+            ChartRange.LAST_7_DAYS -> {
+                chartStyle = ChartStyle.LINE
+                chartData = buildDailySeries(effectiveRangeDays, depositsWithDate)
+                xLabels = buildDayLabels(effectiveRangeDays, currentWeekStart ?: calculateStartOfWeekMillis())
+            }
 
-        val relativeDrawable = ensureDrawable(contributionPoints)
+            ChartRange.LAST_30_DAYS -> {
+                chartStyle = ChartStyle.BAR
+                val (weeklyTotals, weekLabels) = buildWeeklySeries(depositsWithDate)
+                chartData = weeklyTotals
+                xLabels = weekLabels
+            }
+        }
 
         binding.savingsTrendChart.apply {
-            dataPoints = relativeDrawable
+            renderStyle = chartStyle
+            dataPoints = chartData
             xAxisLabels = xLabels
         }
         binding.chartEmptyState.visibility = View.GONE
@@ -392,38 +407,44 @@ class InsightsActivity : LocalizedActivity() {
         return values.map { it ?: 0f }
     }
 
-    private fun buildWindowSeries(
-        rangeDays: Int,
-        windowSize: Int,
-        depositsWithDate: List<DepositPoint>
-    ): List<Float> {
-        val bucketCount = (rangeDays + windowSize - 1) / windowSize
-        val buckets = MutableList<Float?>(bucketCount) { null }
-        val timestamps = MutableList<Long?>(bucketCount) { null }
+    private fun buildWeeklySeries(depositsWithDate: List<DepositPoint>): Pair<List<Float>, List<String>> {
+        val today = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
 
-        depositsWithDate.forEach { (amount, daysAgo, createdAt) ->
-            val position = rangeDays - daysAgo - 1
-            val bucketIndex = position / windowSize
-            if (bucketIndex in buckets.indices) {
-                val existingTimestamp = timestamps[bucketIndex]
-                if (existingTimestamp == null || createdAt >= existingTimestamp) {
-                    buckets[bucketIndex] = amount.toFloat()
-                    timestamps[bucketIndex] = createdAt
-                }
+        val dayOfWeek = today.get(Calendar.DAY_OF_WEEK)
+        val daysSinceSunday = (dayOfWeek - Calendar.SUNDAY + 7) % 7
+
+        val weekTotals = mutableListOf<Float>()
+        val weekLabels = mutableListOf<String>()
+
+        val dateFormatter = SimpleDateFormat("dd.MM", Locale.getDefault()).apply {
+            isLenient = false
+        }
+
+        for (weeksAgo in 3 downTo 0) {
+            val weekEnd = (today.clone() as Calendar).apply {
+                add(Calendar.DAY_OF_YEAR, -(daysSinceSunday + weeksAgo * 7))
             }
+            val weekStart = (weekEnd.clone() as Calendar).apply {
+                add(Calendar.DAY_OF_YEAR, -6)
+            }
+
+            val startMillis = weekStart.timeInMillis
+            val endMillis = weekEnd.timeInMillis
+
+            val weeklyTotal = depositsWithDate
+                .filter { it.dateMillis in startMillis..endMillis }
+                .sumOf { it.amount }
+
+            weekTotals.add(weeklyTotal.toFloat())
+            weekLabels.add(dateFormatter.format(weekEnd.time))
         }
 
-        return buckets.map { it ?: 0f }
-    }
-
-    private fun ensureDrawable(values: List<Float>): List<Float> {
-        return if (values.size >= 2) {
-            values
-        } else if (values.size == 1) {
-            listOf(0f, values.first())
-        } else {
-            emptyList()
-        }
+        return weekTotals to weekLabels
     }
 
     private fun buildDayLabels(rangeDays: Int, startDateMillis: Long): List<String> {
@@ -446,17 +467,6 @@ class InsightsActivity : LocalizedActivity() {
                 calendar.add(Calendar.DAY_OF_YEAR, 1)
             }
         }
-    }
-
-    private fun buildWindowLabels(rangeDays: Int, windowSize: Int): List<String> {
-        val labels = mutableListOf<String>()
-        var start = 1
-        while (start <= rangeDays) {
-            val end = minOf(start + windowSize - 1, rangeDays)
-            labels.add(if (start == end) start.toString() else "$start–$end")
-            start += windowSize
-        }
-        return labels
     }
 
     private fun updateRecentDeposits() {
