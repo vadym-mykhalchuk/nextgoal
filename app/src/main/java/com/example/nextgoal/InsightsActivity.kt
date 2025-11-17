@@ -460,23 +460,18 @@ class InsightsActivity : LocalizedActivity() {
             set(Calendar.MILLISECOND, 0)
         }
 
-        val dayOfWeek = today.get(Calendar.DAY_OF_WEEK)
-        val daysSinceSunday = (dayOfWeek - Calendar.SUNDAY + 7) % 7
-
-        val weekTotals = mutableListOf<Float>()
-        val weekLabels = mutableListOf<String>()
-
-        val dateFormatter = SimpleDateFormat("dd.MM", Locale.getDefault()).apply {
+        val dateFormatter = SimpleDateFormat("EEE", Locale.getDefault()).apply {
             isLenient = false
         }
 
-        for (weeksAgo in 3 downTo 0) {
-            val weekEnd = (today.clone() as Calendar).apply {
-                add(Calendar.DAY_OF_YEAR, -(daysSinceSunday + weeksAgo * 7))
-            }
-            val weekStart = (weekEnd.clone() as Calendar).apply {
-                add(Calendar.DAY_OF_YEAR, -6)
-            }
+        val labels = mutableListOf<String>()
+        repeat(rangeDays) {
+            labels.add(dateFormatter.format(calendar.time))
+            calendar.add(Calendar.DAY_OF_YEAR, 1)
+        }
+
+        return labels
+    }
 
     private fun updateRecentDeposits() {
         recentDeposits.clear()

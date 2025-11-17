@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.PointF
 import android.graphics.RectF
 import android.graphics.Shader
@@ -139,6 +140,8 @@ open class SavingsTrendChartView @JvmOverloads constructor(
     }
 
     private val highlightBackgroundRect = RectF()
+    private val path = Path()
+    private val fillPath = Path()
 
     init {
         isClickable = true
@@ -298,9 +301,11 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         if (barCount == 0) return
 
         val range = maxValue - minValue
-        val stepX = usableWidth / barCount
-        val barWidth = stepX * 0.6f
+        val stepX = if (barCount > 1) usableWidth / (barCount - 1) else 0f
         val baseline = chartBottom
+
+        chartStartX = chartLeft
+        chartEndX = chartRight
 
         val points = values.mapIndexed { index, value ->
             val x = chartStartX + stepX * index
@@ -313,23 +318,27 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         renderedPoints = points
         barBounds = emptyList()
 
-        val points = mutableListOf<PointF>()
-        val bars = mutableListOf<RectF>()
+        path.reset()
+        fillPath.reset()
 
-        values.forEachIndexed { index, value ->
-            val left = chartLeft + stepX * index + (stepX - barWidth) / 2f
-            val right = left + barWidth
-            val normalized = if (range == 0f) 0f else (value - minValue) / range
-            val top = baseline - (normalized * usableHeight)
-            val rect = RectF(left, top, right, baseline)
-
-            bars.add(rect)
-            points.add(PointF((left + right) / 2f, top))
-            canvas.drawRect(rect, fillPaint)
+        points.firstOrNull()?.let { first ->
+            path.moveTo(first.x, first.y)
+            fillPath.moveTo(first.x, baseline)
+            fillPath.lineTo(first.x, first.y)
         }
 
-        renderedPoints = points
-        barBounds = bars
+        points.drop(1).forEach { point ->
+            path.lineTo(point.x, point.y)
+            fillPath.lineTo(point.x, point.y)
+        }
+
+        points.lastOrNull()?.let { last ->
+            fillPath.lineTo(last.x, baseline)
+            fillPath.close()
+        }
+
+        canvas.drawPath(fillPath, fillPaint)
+        canvas.drawPath(path, linePaint)
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
