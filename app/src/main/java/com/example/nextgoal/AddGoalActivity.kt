@@ -6,7 +6,6 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import com.example.nextgoal.databinding.ActivityAddGoalBinding
 import com.example.nextgoal.storage.GoalStorage
-import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.ceil
 
@@ -74,7 +73,7 @@ class AddGoalActivity : LocalizedActivity() {
             // Отримуємо поточну дату та додаємо необхідну кількість днів
             val calendar = Calendar.getInstance()
             calendar.add(Calendar.DAY_OF_YEAR, daysRemaining)
-            val expectedDate = SimpleDateFormat("dd MMMM yyyy", Locale.getDefault()).format(calendar.time)
+            val expectedDate = calendar.time.toStorageDateString()
 
             // Створюємо нову ціль
             val newGoal = FinancialGoal(
