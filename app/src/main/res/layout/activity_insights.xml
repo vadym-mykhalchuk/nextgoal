@@ -19,13 +19,13 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="@dimen/spacing_lg"
-            android:paddingTop="@dimen/spacing_xxl"
-            android:paddingEnd="@dimen/spacing_lg"
-            android:paddingBottom="@dimen/spacing_base">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/spacing_xxxl"
+        android:paddingTop="@dimen/spacing_xxxl"
+        android:paddingEnd="@dimen/spacing_xxxl"
+        android:paddingBottom="@dimen/spacing_base">
 
             <TextView
                 android:id="@+id/insightsTitle"
@@ -69,7 +69,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_md"
-                android:padding="@dimen/spacing_md"
+                android:padding="@dimen/spacing_xxxl"
                 app:cardBackgroundColor="@color/bg_surface_elevated"
                 app:cardCornerRadius="@dimen/corner_card"
                 app:cardElevation="@dimen/elevation_card"
@@ -162,7 +162,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_md"
-                android:padding="@dimen/spacing_md"
+                android:padding="@dimen/spacing_xxxl"
                 app:cardBackgroundColor="@color/bg_surface_elevated"
                 app:cardCornerRadius="@dimen/corner_card"
                 app:cardElevation="@dimen/elevation_card"
@@ -224,8 +224,8 @@
                         android:id="@+id/savingsTrendChart"
                         android:layout_width="match_parent"
                         android:layout_height="180dp"
-                        android:paddingStart="@dimen/spacing_md"
-                        android:paddingEnd="@dimen/spacing_md"
+                        android:paddingStart="@dimen/spacing_xxxl"
+                        android:paddingEnd="@dimen/spacing_xxxl"
                         android:paddingBottom="@dimen/spacing_base"
                         tools:ignore="MissingConstraints" />
 
