@@ -7,6 +7,7 @@ import android.widget.ArrayAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.nextgoal.databinding.ActivityInsightsBinding
 import com.example.nextgoal.storage.GoalStorage
+import com.example.nextgoal.ui.ChartStyle
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.text.SimpleDateFormat
@@ -24,7 +25,6 @@ private data class DepositPoint(
     val dateMillis: Long
 )
 
-private const val WINDOW_SIZE_DAYS = 5
 private const val MAX_RECENT_DEPOSITS = 5
 
 class InsightsActivity : LocalizedActivity() {
@@ -301,6 +301,10 @@ class InsightsActivity : LocalizedActivity() {
             getString(R.string.insights_chart_empty)
         }
         binding.chartEmptyState.text = emptyStateText
+        binding.savingsTrendChart.renderStyle = when (selectedChartRange) {
+            ChartRange.LAST_7_DAYS -> ChartStyle.LINE
+            ChartRange.LAST_30_DAYS -> ChartStyle.BAR
+        }
         if (depositsWithDate.isEmpty()) {
             binding.savingsTrendChart.apply {
                 dataPoints = emptyList()
@@ -311,11 +315,29 @@ class InsightsActivity : LocalizedActivity() {
             return
         }
 
-        val (weeklyTotals, weekLabels) = buildWeeklySeries(depositsWithDate)
+        val chartStyle: ChartStyle
+        val chartData: List<Float>
+        val xLabels: List<String>
+
+        when (selectedChartRange) {
+            ChartRange.LAST_7_DAYS -> {
+                chartStyle = ChartStyle.LINE
+                chartData = buildDailySeries(effectiveRangeDays, depositsWithDate)
+                xLabels = buildDayLabels(effectiveRangeDays, currentWeekStart ?: calculateStartOfWeekMillis())
+            }
+
+            ChartRange.LAST_30_DAYS -> {
+                chartStyle = ChartStyle.BAR
+                val (weeklyTotals, weekLabels) = buildWeeklySeries(depositsWithDate)
+                chartData = weeklyTotals
+                xLabels = weekLabels
+            }
+        }
 
         binding.savingsTrendChart.apply {
-            dataPoints = weeklyTotals
-            xAxisLabels = weekLabels
+            renderStyle = chartStyle
+            dataPoints = chartData
+            xAxisLabels = xLabels
         }
         binding.chartEmptyState.visibility = View.GONE
     }
@@ -368,6 +390,27 @@ class InsightsActivity : LocalizedActivity() {
         return if (daysFromStart in 0 until rangeDays) daysFromStart else null
     }
 
+    private fun buildDailySeries(
+        rangeDays: Int,
+        depositsWithDate: List<DepositPoint>
+    ): List<Float> {
+        val values = MutableList<Float?>(rangeDays) { null }
+        val timestamps = MutableList<Long?>(rangeDays) { null }
+
+        depositsWithDate.forEach { (amount, daysAgo, createdAt) ->
+            val index = rangeDays - daysAgo - 1
+            if (index in values.indices) {
+                val existingTimestamp = timestamps[index]
+                if (existingTimestamp == null || createdAt >= existingTimestamp) {
+                    values[index] = amount.toFloat()
+                    timestamps[index] = createdAt
+                }
+            }
+        }
+
+        return values.map { it ?: 0f }
+    }
+
     private fun buildWeeklySeries(depositsWithDate: List<DepositPoint>): Pair<List<Float>, List<String>> {
         val today = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, 0)
@@ -407,6 +450,33 @@ class InsightsActivity : LocalizedActivity() {
 
         return weekTotals to weekLabels
     }
+
+    private fun buildDayLabels(rangeDays: Int, startDateMillis: Long): List<String> {
+        val calendar = Calendar.getInstance().apply {
+            timeInMillis = startDateMillis
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+
+        val dayOfWeek = today.get(Calendar.DAY_OF_WEEK)
+        val daysSinceSunday = (dayOfWeek - Calendar.SUNDAY + 7) % 7
+
+        val weekTotals = mutableListOf<Float>()
+        val weekLabels = mutableListOf<String>()
+
+        val dateFormatter = SimpleDateFormat("dd.MM", Locale.getDefault()).apply {
+            isLenient = false
+        }
+
+        for (weeksAgo in 3 downTo 0) {
+            val weekEnd = (today.clone() as Calendar).apply {
+                add(Calendar.DAY_OF_YEAR, -(daysSinceSunday + weeksAgo * 7))
+            }
+            val weekStart = (weekEnd.clone() as Calendar).apply {
+                add(Calendar.DAY_OF_YEAR, -6)
+            }
 
     private fun updateRecentDeposits() {
         recentDeposits.clear()

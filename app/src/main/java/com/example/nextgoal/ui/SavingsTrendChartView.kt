@@ -18,6 +18,8 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
+enum class ChartStyle { LINE, BAR }
+
 open class SavingsTrendChartView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
@@ -30,6 +32,16 @@ open class SavingsTrendChartView @JvmOverloads constructor(
             clearHighlight()
             renderedPoints = emptyList()
             invalidate()
+        }
+
+    var renderStyle: ChartStyle = ChartStyle.LINE
+        set(value) {
+            if (field != value) {
+                field = value
+                clearHighlight()
+                renderedPoints = emptyList()
+                invalidate()
+            }
         }
 
     var valueFormatter: ((Float) -> String)? = null
@@ -61,6 +73,14 @@ open class SavingsTrendChartView @JvmOverloads constructor(
 
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
+    }
+
+    private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = ContextCompat.getColor(context, R.color.accent_yellow)
+        strokeWidth = resources.displayMetrics.density * 2.5f
+        style = Paint.Style.STROKE
+        strokeJoin = Paint.Join.ROUND
+        strokeCap = Paint.Cap.ROUND
     }
 
     private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -205,12 +225,17 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         drawYAxisLabels(canvas, segments)
 
         if (hasData) {
-            drawBars(canvas, chartValues, minValue, maxValue)
+            when (renderStyle) {
+                ChartStyle.LINE -> drawLine(canvas, chartValues, minValue, maxValue)
+                ChartStyle.BAR -> drawBars(canvas, chartValues, minValue, maxValue)
+            }
         } else {
             barBounds = emptyList()
             chartStartX = chartLeft
             chartEndX = chartRight
             renderedPoints = emptyList()
+            path.reset()
+            fillPath.reset()
         }
 
         drawXAxisLabels(canvas)
@@ -244,6 +269,49 @@ open class SavingsTrendChartView @JvmOverloads constructor(
 
         chartStartX = chartLeft
         chartEndX = chartRight
+
+        val points = mutableListOf<PointF>()
+        val bars = mutableListOf<RectF>()
+
+        values.forEachIndexed { index, value ->
+            val left = chartLeft + stepX * index + (stepX - barWidth) / 2f
+            val right = left + barWidth
+            val normalized = if (range == 0f) 0f else (value - minValue) / range
+            val top = baseline - (normalized * usableHeight)
+            val rect = RectF(left, top, right, baseline)
+
+            bars.add(rect)
+            points.add(PointF((left + right) / 2f, top))
+            canvas.drawRect(rect, fillPaint)
+        }
+
+        renderedPoints = points
+        barBounds = bars
+    }
+
+    private fun drawLine(canvas: Canvas, values: List<Float>, minValue: Float, maxValue: Float) {
+        val usableWidth = (chartRight - chartLeft).coerceAtLeast(0f)
+        val usableHeight = chartBottom - chartTop
+        if (usableWidth <= 0 || usableHeight <= 0) return
+
+        val barCount = values.size
+        if (barCount == 0) return
+
+        val range = maxValue - minValue
+        val stepX = usableWidth / barCount
+        val barWidth = stepX * 0.6f
+        val baseline = chartBottom
+
+        val points = values.mapIndexed { index, value ->
+            val x = chartStartX + stepX * index
+            val normalized = if (range == 0f) 0f else (value - minValue) / range
+            val y = baseline - (normalized * usableHeight)
+            PointF(x, y)
+        }
+
+        if (points.isEmpty()) return
+        renderedPoints = points
+        barBounds = emptyList()
 
         val points = mutableListOf<PointF>()
         val bars = mutableListOf<RectF>()
