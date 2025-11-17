@@ -235,6 +235,11 @@ class InsightsActivity : LocalizedActivity() {
             ChartRange.LAST_7_DAYS -> 7
             ChartRange.LAST_30_DAYS -> 30
         }
+        val todayDayOfMonth = Calendar.getInstance().get(Calendar.DAY_OF_MONTH).coerceAtLeast(1)
+        val effectiveRangeDays = when (selectedChartRange) {
+            ChartRange.LAST_7_DAYS -> rangeDays
+            ChartRange.LAST_30_DAYS -> minOf(rangeDays, todayDayOfMonth)
+        }
 
         val depositsWithDate = goals
             .filter { it.currency == currency }
@@ -278,13 +283,13 @@ class InsightsActivity : LocalizedActivity() {
         }
 
         val contributionPoints = when (selectedChartRange) {
-            ChartRange.LAST_7_DAYS -> buildDailySeries(rangeDays, depositsWithDate)
-            ChartRange.LAST_30_DAYS -> buildWindowSeries(rangeDays, WINDOW_SIZE_DAYS, depositsWithDate)
+            ChartRange.LAST_7_DAYS -> buildDailySeries(effectiveRangeDays, depositsWithDate)
+            ChartRange.LAST_30_DAYS -> buildWindowSeries(effectiveRangeDays, WINDOW_SIZE_DAYS, depositsWithDate)
         }
 
         val xLabels = when (selectedChartRange) {
-            ChartRange.LAST_7_DAYS -> buildDayLabels(rangeDays)
-            ChartRange.LAST_30_DAYS -> buildWindowLabels(rangeDays, WINDOW_SIZE_DAYS)
+            ChartRange.LAST_7_DAYS -> buildDayLabels(effectiveRangeDays)
+            ChartRange.LAST_30_DAYS -> buildWindowLabels(effectiveRangeDays, WINDOW_SIZE_DAYS)
         }
 
         val relativeDrawable = ensureDrawable(contributionPoints)
