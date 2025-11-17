@@ -1,237 +1,28 @@
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/bg_dark"
-    tools:context=".SettingsActivity">
-
-    <LinearLayout
-        android:id="@+id/headerContainer"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/spacing_xxxl"
-        android:layout_marginTop="@dimen/spacing_xxxl"
-        android:layout_marginEnd="@dimen/spacing_xxxl"
-        android:orientation="vertical"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <TextView
-            android:id="@+id/settingsTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/settings_title"
-            android:textAppearance="@style/TextAppearance.App.Heading" />
-
-        <TextView
-            android:id="@+id/settingsSubtitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_xs"
-            android:text="@string/settings_subtitle"
-            android:textAppearance="@style/TextAppearance.App.BodySecondary" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:ns1="http://schemas.android.com/tools" xmlns:ns2="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg_dark" ns1:context=".SettingsActivity">
+    <LinearLayout android:id="@+id/headerContainer" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_xxxl" android:layout_marginTop="@dimen/spacing_xxxl" android:layout_marginEnd="@dimen/spacing_xxxl" android:orientation="vertical" ns2:layout_constraintEnd_toEndOf="parent" ns2:layout_constraintStart_toStartOf="parent" ns2:layout_constraintTop_toTopOf="parent">
+        <TextView android:id="@+id/settingsTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_title" android:textAppearance="@style/TextAppearance.App.Heading" android:layout_margin="10dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" />
+        <TextView android:id="@+id/settingsSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/settings_subtitle" android:textAppearance="@style/TextAppearance.App.BodySecondary" android:layout_margin="10dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:layout_marginBottom="10dp" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/generalLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/spacing_xxxl"
-        android:layout_marginTop="@dimen/spacing_lg"
-        android:text="@string/settings_general_section"
-        android:textAllCaps="true"
-        android:textAppearance="@style/TextAppearance.App.SectionHeader"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/headerContainer" />
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/generalCard"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/spacing_xxxl"
-        android:layout_marginTop="@dimen/spacing_base"
-        android:layout_marginEnd="@dimen/spacing_xxxl"
-        android:layout_marginBottom="@dimen/spacing_base"
-        android:padding="@dimen/spacing_xxxl"
-        app:cardBackgroundColor="@color/bg_surface_elevated"
-        app:cardCornerRadius="@dimen/corner_card"
-        app:cardElevation="@dimen/elevation_card"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/generalLabel"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
-        app:strokeColor="@color/divider_dark"
-        app:strokeWidth="1dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/languageRow"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="64dp"
-                android:paddingStart="@dimen/spacing_md"
-                android:paddingEnd="@dimen/spacing_md"
-                android:gravity="center_vertical"
-                android:clickable="true"
-                android:focusable="true"
-                android:background="?attr/selectableItemBackground">
-
-                <TextView
-                    android:id="@+id/languageLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/settings_language_label"
-                    android:textAppearance="@style/TextAppearance.App.TitleSmall"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <TextView
-                    android:id="@+id/languageValue"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/settings_language_value"
-                    android:textAppearance="@style/TextAppearance.App.BodySecondary"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/languageChevron"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintHorizontal_bias="1.0" />
-
-                <ImageView
-                    android:id="@+id/languageChevron"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:contentDescription="@null"
-                    android:paddingStart="@dimen/spacing_base"
-                    android:src="@drawable/ic_chevron_right"
-                    android:tint="@color/text_secondary"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+    <TextView android:id="@+id/generalLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_marginTop="10dp" android:text="@string/settings_general_section" android:textAllCaps="true" android:textAppearance="@style/TextAppearance.App.SectionHeader" ns2:layout_constraintStart_toStartOf="parent" ns2:layout_constraintTop_toBottomOf="@id/headerContainer" android:layout_margin="10dp" android:layout_marginEnd="10dp" android:layout_marginBottom="10dp" />
+    <com.google.android.material.card.MaterialCardView android:id="@+id/generalCard" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_xxxl" android:layout_marginTop="@dimen/spacing_base" android:layout_marginEnd="@dimen/spacing_xxxl" android:layout_marginBottom="@dimen/spacing_base" android:padding="@dimen/spacing_xxxl" ns2:cardBackgroundColor="@color/bg_surface_elevated" ns2:cardCornerRadius="@dimen/corner_card" ns2:cardElevation="@dimen/elevation_card" ns2:layout_constraintEnd_toEndOf="parent" ns2:layout_constraintStart_toStartOf="parent" ns2:layout_constraintTop_toBottomOf="@id/generalLabel" ns2:layout_constraintBottom_toTopOf="@id/bottomNavigation" ns2:strokeColor="@color/divider_dark" ns2:strokeWidth="1dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/languageRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:paddingStart="@dimen/spacing_md" android:paddingEnd="@dimen/spacing_md" android:gravity="center_vertical" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
+                <TextView android:id="@+id/languageLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_language_label" android:textAppearance="@style/TextAppearance.App.TitleSmall" ns2:layout_constraintStart_toStartOf="parent" ns2:layout_constraintTop_toTopOf="parent" ns2:layout_constraintBottom_toBottomOf="parent" android:layout_margin="10dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" />
+                <TextView android:id="@+id/languageValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_language_value" android:textAppearance="@style/TextAppearance.App.BodySecondary" ns2:layout_constraintBottom_toBottomOf="parent" ns2:layout_constraintEnd_toStartOf="@id/languageChevron" ns2:layout_constraintTop_toTopOf="parent" ns2:layout_constraintHorizontal_bias="1.0" android:layout_margin="10dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" />
+                <ImageView android:id="@+id/languageChevron" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null" android:paddingStart="@dimen/spacing_base" android:src="@drawable/ic_chevron_right" android:tint="@color/text_secondary" ns2:layout_constraintBottom_toBottomOf="parent" ns2:layout_constraintEnd_toEndOf="parent" ns2:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginStart="@dimen/spacing_lg"
-                android:layout_marginEnd="@dimen/spacing_lg"
-                android:background="@color/divider_dark" />
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/themeRow"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="72dp"
-                android:paddingStart="@dimen/spacing_md"
-                android:paddingEnd="@dimen/spacing_md"
-                android:paddingTop="@dimen/spacing_sm"
-                android:paddingBottom="@dimen/spacing_sm"
-                android:gravity="center_vertical"
-                android:clickable="true"
-                android:focusable="true"
-                android:background="?attr/selectableItemBackground">
-
-                <TextView
-                    android:id="@+id/themeLabel"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:text="@string/settings_theme_label"
-                    android:textAppearance="@style/TextAppearance.App.TitleSmall"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/themeSwitch"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/themeSwitch"
-                    style="@style/Widget.Material3.CompoundButton.MaterialSwitch"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:useMaterialThemeColors="true" />
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="@dimen/spacing_lg" android:layout_marginEnd="@dimen/spacing_lg" android:background="@color/divider_dark" />
+            <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/themeRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp" android:paddingStart="@dimen/spacing_md" android:paddingEnd="@dimen/spacing_md" android:paddingTop="@dimen/spacing_sm" android:paddingBottom="@dimen/spacing_sm" android:gravity="center_vertical" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
+                <TextView android:id="@+id/themeLabel" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/settings_theme_label" android:textAppearance="@style/TextAppearance.App.TitleSmall" ns2:layout_constraintStart_toStartOf="parent" ns2:layout_constraintTop_toTopOf="parent" ns2:layout_constraintEnd_toStartOf="@id/themeSwitch" ns2:layout_constraintBottom_toBottomOf="parent" android:layout_margin="10dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" />
+                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/themeSwitch" style="@style/Widget.Material3.CompoundButton.MaterialSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" ns2:layout_constraintEnd_toEndOf="parent" ns2:layout_constraintTop_toTopOf="parent" ns2:layout_constraintBottom_toBottomOf="parent" ns2:useMaterialThemeColors="true" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginStart="@dimen/spacing_lg"
-                android:layout_marginEnd="@dimen/spacing_lg"
-                android:background="@color/divider_dark" />
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/notificationsRow"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="72dp"
-                android:paddingStart="@dimen/spacing_md"
-                android:paddingEnd="@dimen/spacing_md"
-                android:paddingTop="@dimen/spacing_sm"
-                android:paddingBottom="@dimen/spacing_sm"
-                android:gravity="center_vertical"
-                android:clickable="true"
-                android:focusable="true"
-                android:background="?attr/selectableItemBackground">
-
-                <TextView
-                    android:id="@+id/notificationsLabel"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:text="@string/settings_notifications_label"
-                    android:textAppearance="@style/TextAppearance.App.TitleSmall"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/notificationSwitch"
-                    app:layout_constraintBottom_toTopOf="@id/notificationsDescription" />
-
-                <TextView
-                    android:id="@+id/notificationsDescription"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_xs"
-                    android:text="@string/settings_notifications_description"
-                    android:textAppearance="@style/TextAppearance.App.BodySecondary"
-                    app:layout_constraintTop_toBottomOf="@id/notificationsLabel"
-                    app:layout_constraintStart_toStartOf="@id/notificationsLabel"
-                    app:layout_constraintEnd_toStartOf="@id/notificationSwitch"
-                    app:layout_goneMarginEnd="@dimen/spacing_md"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/notificationSwitch"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/spacing_md"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent" />
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="@dimen/spacing_lg" android:layout_marginEnd="@dimen/spacing_lg" android:background="@color/divider_dark" />
+            <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/notificationsRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp" android:paddingStart="@dimen/spacing_md" android:paddingEnd="@dimen/spacing_md" android:paddingTop="@dimen/spacing_sm" android:paddingBottom="@dimen/spacing_sm" android:gravity="center_vertical" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
+                <TextView android:id="@+id/notificationsLabel" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/settings_notifications_label" android:textAppearance="@style/TextAppearance.App.TitleSmall" ns2:layout_constraintStart_toStartOf="parent" ns2:layout_constraintTop_toTopOf="parent" ns2:layout_constraintEnd_toStartOf="@id/notificationSwitch" ns2:layout_constraintBottom_toTopOf="@id/notificationsDescription" android:layout_margin="10dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" />
+                <TextView android:id="@+id/notificationsDescription" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/settings_notifications_description" android:textAppearance="@style/TextAppearance.App.BodySecondary" ns2:layout_constraintTop_toBottomOf="@id/notificationsLabel" ns2:layout_constraintStart_toStartOf="@id/notificationsLabel" ns2:layout_constraintEnd_toStartOf="@id/notificationSwitch" ns2:layout_goneMarginEnd="@dimen/spacing_md" ns2:layout_constraintBottom_toBottomOf="parent" android:layout_margin="10dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:layout_marginBottom="10dp" />
+                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/notificationSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_md" ns2:layout_constraintTop_toTopOf="parent" ns2:layout_constraintBottom_toBottomOf="parent" ns2:layout_constraintEnd_toEndOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNavigation"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@color/bg_surface"
-        android:paddingTop="@dimen/spacing_base"
-        android:paddingBottom="@dimen/spacing_base"
-        app:itemIconSize="22dp"
-        app:itemIconTint="@color/nav_item_selector"
-        app:itemRippleColor="@color/divider_dark"
-        app:itemTextColor="@color/nav_item_selector"
-        app:labelVisibilityMode="labeled"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:menu="@menu/bottom_nav_menu" />
-
+    <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottomNavigation" android:layout_width="0dp" android:layout_height="wrap_content" android:background="@color/bg_surface" android:paddingTop="@dimen/spacing_base" android:paddingBottom="@dimen/spacing_base" ns2:itemIconSize="22dp" ns2:itemIconTint="@color/nav_item_selector" ns2:itemRippleColor="@color/divider_dark" ns2:itemTextColor="@color/nav_item_selector" ns2:labelVisibilityMode="labeled" ns2:layout_constraintBottom_toBottomOf="parent" ns2:layout_constraintEnd_toEndOf="parent" ns2:layout_constraintStart_toStartOf="parent" ns2:menu="@menu/bottom_nav_menu" />
 </androidx.constraintlayout.widget.ConstraintLayout>
