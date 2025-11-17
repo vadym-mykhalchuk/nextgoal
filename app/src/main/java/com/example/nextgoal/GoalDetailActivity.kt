@@ -178,11 +178,6 @@ class GoalDetailActivity : LocalizedActivity() {
                 isEnabled = true
             }
 
-            binding.deleteGoalButton.apply {
-                visibility = if (isCompleted) View.VISIBLE else View.GONE
-                isEnabled = true
-            }
-
             recentDeposits.clear()
             recentDeposits.addAll(it.recentDeposits)
             recentDepositsAdapter.notifyDataSetChanged()
