@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
-import android.graphics.Path
 import android.graphics.PointF
 import android.graphics.RectF
 import android.graphics.Shader
@@ -60,14 +59,6 @@ open class SavingsTrendChartView @JvmOverloads constructor(
     private var _xAxisLabels: List<String> = emptyList()
     private var _yAxisLabels: List<String> = emptyList()
 
-    private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.accent_yellow)
-        strokeWidth = resources.displayMetrics.density * 2.5f
-        style = Paint.Style.STROKE
-        strokeJoin = Paint.Join.ROUND
-        strokeCap = Paint.Cap.ROUND
-    }
-
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
     }
@@ -89,8 +80,6 @@ open class SavingsTrendChartView @JvmOverloads constructor(
     private val highlightBubbleSpacing = resources.displayMetrics.density * 8f
     private val highlightLineSpacing = resources.displayMetrics.density * 2f
 
-    private val path = Path()
-    private val fillPath = Path()
     private var chartStartX = 0f
     private var chartEndX = 0f
     private var chartTop = 0f
@@ -99,6 +88,7 @@ open class SavingsTrendChartView @JvmOverloads constructor(
     private var chartRight = 0f
     private var yAxisLabelMaxWidth = 0f
     private var renderedPoints: List<PointF> = emptyList()
+    private var barBounds: List<RectF> = emptyList()
     private var highlightedIndex: Int? = null
 
     private val highlightOuterPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -119,6 +109,12 @@ open class SavingsTrendChartView @JvmOverloads constructor(
 
     private val highlightBackgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.bg_surface)
+        style = Paint.Style.FILL
+    }
+
+    private val highlightBarPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = ContextCompat.getColor(context, R.color.accent_yellow)
+        alpha = 64
         style = Paint.Style.FILL
     }
 
@@ -173,9 +169,8 @@ open class SavingsTrendChartView @JvmOverloads constructor(
 
         val chartValues = dataPoints.map { max(it, 0f) }
         val hasData = chartValues.isNotEmpty()
-        var minValue = if (hasData) chartValues.minOrNull() ?: 0f else 0f
+        var minValue = 0f
         var maxValue = if (hasData) chartValues.maxOrNull() ?: 0f else 0f
-        minValue = max(minValue, 0f)
         maxValue = max(maxValue, 0f)
         if (maxValue <= minValue) {
             maxValue = minValue + 1f
@@ -210,10 +205,9 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         drawYAxisLabels(canvas, segments)
 
         if (hasData) {
-            drawLine(canvas, chartValues, minValue, maxValue)
+            drawBars(canvas, chartValues, minValue, maxValue)
         } else {
-            path.reset()
-            fillPath.reset()
+            barBounds = emptyList()
             chartStartX = chartLeft
             chartEndX = chartRight
             renderedPoints = emptyList()
@@ -235,75 +229,39 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         }
     }
 
-    private fun drawLine(canvas: Canvas, values: List<Float>, minValue: Float, maxValue: Float) {
+    private fun drawBars(canvas: Canvas, values: List<Float>, minValue: Float, maxValue: Float) {
         val usableWidth = (chartRight - chartLeft).coerceAtLeast(0f)
         val usableHeight = chartBottom - chartTop
         if (usableWidth <= 0 || usableHeight <= 0) return
 
+        val barCount = values.size
+        if (barCount == 0) return
+
         val range = maxValue - minValue
-
-        val density = resources.displayMetrics.density
-        val stepXRaw = if (values.size > 1) usableWidth.toFloat() / (values.size - 1) else 0f
-        val horizontalPadding = if (values.size > 1) {
-            min(stepXRaw / 2f, density * 12f)
-        } else {
-            0f
-        }
-
-        chartStartX = chartLeft + horizontalPadding
-        chartEndX = chartRight - horizontalPadding
-        val effectiveWidth = (chartEndX - chartStartX).coerceAtLeast(0f)
-        val stepX = if (values.size > 1) effectiveWidth / (values.size - 1) else 0f
+        val stepX = usableWidth / barCount
+        val barWidth = stepX * 0.6f
         val baseline = chartBottom
 
-        val points = values.mapIndexed { index, value ->
-            val x = chartStartX + stepX * index
+        chartStartX = chartLeft
+        chartEndX = chartRight
+
+        val points = mutableListOf<PointF>()
+        val bars = mutableListOf<RectF>()
+
+        values.forEachIndexed { index, value ->
+            val left = chartLeft + stepX * index + (stepX - barWidth) / 2f
+            val right = left + barWidth
             val normalized = if (range == 0f) 0f else (value - minValue) / range
-            val y = baseline - (normalized * usableHeight)
-            PointF(x, y)
+            val top = baseline - (normalized * usableHeight)
+            val rect = RectF(left, top, right, baseline)
+
+            bars.add(rect)
+            points.add(PointF((left + right) / 2f, top))
+            canvas.drawRect(rect, fillPaint)
         }
 
-        if (points.isEmpty()) return
         renderedPoints = points
-
-        path.reset()
-        fillPath.reset()
-
-        val firstPoint = points.first()
-        path.moveTo(firstPoint.x, firstPoint.y)
-        fillPath.moveTo(firstPoint.x, baseline)
-        fillPath.lineTo(firstPoint.x, firstPoint.y)
-
-        if (points.size == 1) {
-            path.lineTo(firstPoint.x, firstPoint.y)
-        } else {
-            for (i in 0 until points.lastIndex) {
-                val current = points[i]
-                val next = points[i + 1]
-                val previous = if (i == 0) current else points[i - 1]
-                val following = if (i + 2 <= points.lastIndex) points[i + 2] else next
-
-                val control1X = current.x + (next.x - previous.x) / 6f
-                val control1Y = current.y + (next.y - previous.y) / 6f
-                val control2X = next.x - (following.x - current.x) / 6f
-                val control2Y = next.y - (following.y - current.y) / 6f
-
-                val minSegmentY = min(current.y, next.y)
-                val maxSegmentY = max(current.y, next.y)
-                val clampedControl1Y = control1Y.coerceIn(minSegmentY, maxSegmentY)
-                val clampedControl2Y = control2Y.coerceIn(minSegmentY, maxSegmentY)
-
-                path.cubicTo(control1X, clampedControl1Y, control2X, clampedControl2Y, next.x, next.y)
-                fillPath.cubicTo(control1X, clampedControl1Y, control2X, clampedControl2Y, next.x, next.y)
-            }
-        }
-
-        val lastPoint = points.last()
-        fillPath.lineTo(lastPoint.x, baseline)
-        fillPath.close()
-
-        canvas.drawPath(fillPath, fillPaint)
-        canvas.drawPath(path, linePaint)
+        barBounds = bars
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
@@ -374,6 +332,9 @@ open class SavingsTrendChartView @JvmOverloads constructor(
 
         val valueLabel = formatValue(value)
         val lines = listOf(dayLabel, valueLabel)
+        barBounds.getOrNull(index)?.let {
+            canvas.drawRect(it, highlightBarPaint)
+        }
         val metrics = highlightTextPaint.fontMetrics
         val lineHeight = metrics.bottom - metrics.top
         val textHeight = lines.size * lineHeight + (lines.size - 1) * highlightLineSpacing

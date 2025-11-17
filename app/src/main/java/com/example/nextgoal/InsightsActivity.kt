@@ -17,7 +17,12 @@ import kotlin.math.roundToInt
 
 private enum class ChartRange { LAST_7_DAYS, LAST_30_DAYS }
 
-private data class DepositPoint(val amount: Int, val daysAgo: Int, val createdAt: Long)
+private data class DepositPoint(
+    val amount: Int,
+    val daysAgo: Int,
+    val createdAt: Long,
+    val dateMillis: Long
+)
 
 private const val WINDOW_SIZE_DAYS = 5
 private const val MAX_RECENT_DEPOSITS = 5
@@ -272,7 +277,8 @@ class InsightsActivity : LocalizedActivity() {
                     DepositPoint(
                         amount = deposit.amount,
                         daysAgo = daysAgo,
-                        createdAt = deposit.createdAt
+                        createdAt = deposit.createdAt,
+                        dateMillis = parsedDate.time
                     )
                 } else {
                     null
@@ -301,24 +307,11 @@ class InsightsActivity : LocalizedActivity() {
             return
         }
 
-        val contributionPoints = when (selectedChartRange) {
-            ChartRange.LAST_7_DAYS -> buildDailySeries(effectiveRangeDays, depositsWithDate)
-            ChartRange.LAST_30_DAYS -> buildWindowSeries(effectiveRangeDays, WINDOW_SIZE_DAYS, depositsWithDate)
-        }
-
-        val xLabels = when (selectedChartRange) {
-            ChartRange.LAST_7_DAYS -> buildDayLabels(
-                effectiveRangeDays,
-                currentWeekStart ?: calculateStartOfWeekMillis()
-            )
-            ChartRange.LAST_30_DAYS -> buildWindowLabels(effectiveRangeDays, WINDOW_SIZE_DAYS)
-        }
-
-        val relativeDrawable = ensureDrawable(contributionPoints)
+        val (weeklyTotals, weekLabels) = buildWeeklySeries(depositsWithDate)
 
         binding.savingsTrendChart.apply {
-            dataPoints = relativeDrawable
-            xAxisLabels = xLabels
+            dataPoints = weeklyTotals
+            xAxisLabels = weekLabels
         }
         binding.chartEmptyState.visibility = View.GONE
     }
@@ -371,92 +364,44 @@ class InsightsActivity : LocalizedActivity() {
         return if (daysFromStart in 0 until rangeDays) daysFromStart else null
     }
 
-    private fun buildDailySeries(
-        rangeDays: Int,
-        depositsWithDate: List<DepositPoint>
-    ): List<Float> {
-        val values = MutableList<Float?>(rangeDays) { null }
-        val timestamps = MutableList<Long?>(rangeDays) { null }
-
-        depositsWithDate.forEach { (amount, daysAgo, createdAt) ->
-            val index = rangeDays - daysAgo - 1
-            if (index in values.indices) {
-                val existingTimestamp = timestamps[index]
-                if (existingTimestamp == null || createdAt >= existingTimestamp) {
-                    values[index] = amount.toFloat()
-                    timestamps[index] = createdAt
-                }
-            }
-        }
-
-        return values.map { it ?: 0f }
-    }
-
-    private fun buildWindowSeries(
-        rangeDays: Int,
-        windowSize: Int,
-        depositsWithDate: List<DepositPoint>
-    ): List<Float> {
-        val bucketCount = (rangeDays + windowSize - 1) / windowSize
-        val buckets = MutableList<Float?>(bucketCount) { null }
-        val timestamps = MutableList<Long?>(bucketCount) { null }
-
-        depositsWithDate.forEach { (amount, daysAgo, createdAt) ->
-            val position = rangeDays - daysAgo - 1
-            val bucketIndex = position / windowSize
-            if (bucketIndex in buckets.indices) {
-                val existingTimestamp = timestamps[bucketIndex]
-                if (existingTimestamp == null || createdAt >= existingTimestamp) {
-                    buckets[bucketIndex] = amount.toFloat()
-                    timestamps[bucketIndex] = createdAt
-                }
-            }
-        }
-
-        return buckets.map { it ?: 0f }
-    }
-
-    private fun ensureDrawable(values: List<Float>): List<Float> {
-        return if (values.size >= 2) {
-            values
-        } else if (values.size == 1) {
-            listOf(0f, values.first())
-        } else {
-            emptyList()
-        }
-    }
-
-    private fun buildDayLabels(rangeDays: Int, startDateMillis: Long): List<String> {
-        val calendar = Calendar.getInstance().apply {
-            timeInMillis = startDateMillis
+    private fun buildWeeklySeries(depositsWithDate: List<DepositPoint>): Pair<List<Float>, List<String>> {
+        val today = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, 0)
             set(Calendar.MINUTE, 0)
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
         }
 
-        val currentLocale = resources.configuration.locales.get(0)
-        val dayFormatter = SimpleDateFormat("EE", currentLocale).apply {
+        val dayOfWeek = today.get(Calendar.DAY_OF_WEEK)
+        val daysSinceSunday = (dayOfWeek - Calendar.SUNDAY + 7) % 7
+
+        val weekTotals = mutableListOf<Float>()
+        val weekLabels = mutableListOf<String>()
+
+        val dateFormatter = SimpleDateFormat("dd.MM", Locale.getDefault()).apply {
             isLenient = false
         }
 
-        return buildList(rangeDays) {
-            repeat(rangeDays) {
-                add(dayFormatter.format(calendar.time))
-                calendar.add(Calendar.DAY_OF_YEAR, 1)
+        for (weeksAgo in 3 downTo 0) {
+            val weekEnd = (today.clone() as Calendar).apply {
+                add(Calendar.DAY_OF_YEAR, -(daysSinceSunday + weeksAgo * 7))
             }
-        }
-    }
+            val weekStart = (weekEnd.clone() as Calendar).apply {
+                add(Calendar.DAY_OF_YEAR, -6)
+            }
 
-    private fun buildWindowLabels(rangeDays: Int, windowSize: Int): List<String> {
-        val labels = mutableListOf<String>()
-        var start = 1
-        while (start <= rangeDays) {
-            val end = minOf(start + windowSize - 1, rangeDays)
-            labels.add(if (start == end) start.toString() else "$start–$end")
-            start += windowSize
+            val startMillis = weekStart.timeInMillis
+            val endMillis = weekEnd.timeInMillis
+
+            val weeklyTotal = depositsWithDate
+                .filter { it.dateMillis in startMillis..endMillis }
+                .sumOf { it.amount }
+
+            weekTotals.add(weeklyTotal.toFloat())
+            weekLabels.add(dateFormatter.format(weekEnd.time))
         }
-        return labels
+
+        return weekTotals to weekLabels
     }
 
     private fun updateRecentDeposits() {
