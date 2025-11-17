@@ -1,200 +1,35 @@
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/spacing_md"
-    android:layout_marginBottom="@dimen/spacing_base"
-    android:padding="@dimen/spacing_xxxl"
-    app:cardBackgroundColor="@color/bg_surface_elevated"
-    app:cardCornerRadius="@dimen/corner_card"
-    app:cardElevation="@dimen/elevation_card"
-    app:strokeColor="@color/divider_dark"
-    app:strokeWidth="1dp">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/goalTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="2"
-                    android:text="Квартира у Львові"
-                    android:textAppearance="@style/TextAppearance.App.TitleSmall" />
-
-                <TextView
-                    android:id="@+id/goalSubtitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_xs"
-                    android:ellipsize="end"
-                    android:maxLines="2"
-                    android:text="Ціль: 23 лист. 2029 р."
-                    android:textAppearance="@style/TextAppearance.App.BodySecondary" />
+<?xml version="1.0" ?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:ns1="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md" android:layout_marginBottom="@dimen/spacing_base" android:padding="@dimen/spacing_xxxl" ns1:cardBackgroundColor="@color/bg_surface_elevated" ns1:cardCornerRadius="@dimen/corner_card" ns1:cardElevation="@dimen/elevation_card" ns1:strokeColor="@color/divider_dark" ns1:strokeWidth="1dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/goalTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="2" android:text="Квартира у Львові" android:textAppearance="@style/TextAppearance.App.TitleSmall" android:layout_margin="5dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"/>
+                <TextView android:id="@+id/goalSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:ellipsize="end" android:maxLines="2" android:text="Ціль: 23 лист. 2029 р." android:textAppearance="@style/TextAppearance.App.BodySecondary" android:layout_margin="5dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_marginBottom="5dp"/>
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/goalProgressPercent"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_progress_chip"
-                android:padding="@dimen/spacing_md"
-                android:includeFontPadding="false"
-                android:text="80%"
-                android:textAppearance="@style/TextAppearance.App.Caption"
-                android:textColor="@color/accent_yellow" />
+            <TextView android:id="@+id/goalProgressPercent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_progress_chip" android:padding="@dimen/spacing_md" android:includeFontPadding="false" android:text="80%" android:textAppearance="@style/TextAppearance.App.Caption" android:textColor="@color/accent_yellow" android:layout_margin="5dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"/>
         </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/goalAmount"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="2"
-                android:lineSpacingExtra="2dp"
-                android:text="450 000 грн з 1 200 000 грн"
-                android:textAppearance="@style/TextAppearance.App.BodyLarge" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/goalAmount" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="2" android:lineSpacingExtra="2dp" android:text="450 000 грн з 1 200 000 грн" android:textAppearance="@style/TextAppearance.App.BodyLarge" android:layout_margin="5dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"/>
         </LinearLayout>
-
-        <com.google.android.material.progressindicator.LinearProgressIndicator
-            android:id="@+id/goalProgressBar"
-            style="@style/Widget.Material3.LinearProgressIndicator"
-            android:layout_width="match_parent"
-            android:layout_height="8dp"
-            android:layout_marginTop="@dimen/spacing_base"
-            android:progress="60"
-            app:trackColor="@color/progress_track"
-            app:trackCornerRadius="@dimen/progress_corner"
-            app:indicatorColor="@color/accent_yellow" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/goal_daily_label"
-                    android:textAppearance="@style/TextAppearance.App.Caption" />
-
-                <TextView
-                    android:id="@+id/goalDailyContribution"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_xs"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="500 грн"
-                    android:textAppearance="@style/TextAppearance.App.AmountMedium" />
+        <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/goalProgressBar" style="@style/Widget.Material3.LinearProgressIndicator" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="@dimen/spacing_base" android:progress="60" ns1:trackColor="@color/progress_track" ns1:trackCornerRadius="@dimen/progress_corner" ns1:indicatorColor="@color/accent_yellow"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/goal_daily_label" android:textAppearance="@style/TextAppearance.App.Caption" android:layout_margin="5dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"/>
+                <TextView android:id="@+id/goalDailyContribution" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:ellipsize="end" android:maxLines="1" android:text="500 грн" android:textAppearance="@style/TextAppearance.App.AmountMedium" android:layout_margin="5dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_marginBottom="5dp"/>
             </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="end"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/goal_days_left_label"
-                    android:textAppearance="@style/TextAppearance.App.Caption" />
-
-                <TextView
-                    android:id="@+id/goalDaysRemaining"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_xs"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="1500 днів"
-                    android:textAppearance="@style/TextAppearance.App.AmountMedium" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/goal_days_left_label" android:textAppearance="@style/TextAppearance.App.Caption" android:layout_margin="5dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"/>
+                <TextView android:id="@+id/goalDaysRemaining" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:ellipsize="end" android:maxLines="1" android:text="1500 днів" android:textAppearance="@style/TextAppearance.App.AmountMedium" android:layout_margin="5dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_marginBottom="5dp"/>
             </LinearLayout>
         </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/goal_saved_label"
-                    android:textAppearance="@style/TextAppearance.App.Caption" />
-
-                <TextView
-                    android:id="@+id/goalSavedValue"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_xs"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="450 000 грн"
-                    android:textAppearance="@style/TextAppearance.App.AmountLarge"
-                    android:textColor="@color/accent_yellow" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/goal_saved_label" android:textAppearance="@style/TextAppearance.App.Caption" android:layout_margin="5dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"/>
+                <TextView android:id="@+id/goalSavedValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:ellipsize="end" android:maxLines="1" android:text="450 000 грн" android:textAppearance="@style/TextAppearance.App.AmountLarge" android:textColor="@color/accent_yellow" android:layout_margin="5dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_marginBottom="5dp"/>
             </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="end"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/goal_target_amount_label"
-                    android:textAppearance="@style/TextAppearance.App.Caption" />
-
-                <TextView
-                    android:id="@+id/goalTargetValue"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_xs"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="1 200 000 грн"
-                    android:textAppearance="@style/TextAppearance.App.AmountMedium" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/goal_target_amount_label" android:textAppearance="@style/TextAppearance.App.Caption" android:layout_margin="5dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"/>
+                <TextView android:id="@+id/goalTargetValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:ellipsize="end" android:maxLines="1" android:text="1 200 000 грн" android:textAppearance="@style/TextAppearance.App.AmountMedium" android:layout_margin="5dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_marginBottom="5dp"/>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
