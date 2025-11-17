@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.example.nextgoal.databinding.ActivityMapBinding
 import com.example.nextgoal.databinding.ItemCountryFactBinding
 import com.example.nextgoal.storage.GoalStorage
@@ -33,6 +34,7 @@ class MapActivity : LocalizedActivity() {
         private const val MAP_COUNTRY_VIEW_COUNT_PREFIX = MapUnlockManager.MAP_COUNTRY_VIEW_COUNT_PREFIX
         private const val REVISIT_COLOR_THRESHOLD = 1
         private const val GOAL_PREFS_NAME = "goal_prefs"
+        private const val MAP_INSTRUCTIONS_SHOWN_KEY = "map_instructions_shown"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,9 +54,11 @@ class MapActivity : LocalizedActivity() {
 
         binding.countryInfoClose.setOnClickListener { hideCountryInfo() }
         binding.countryInfoAction.setOnClickListener { hideCountryInfo() }
+        binding.mapInfoButton.setOnClickListener { showMapInstructionsDialog() }
 
         setupBottomNavigation()
         updateMapProgress()
+        maybeShowMapInstructions()
     }
 
     override fun onResume() {
@@ -378,5 +382,23 @@ class MapActivity : LocalizedActivity() {
         val info = buildCountryInfo(isoCode)
         registerCountryView(isoCode)
         renderCountryInfo(info)
+    }
+
+    private fun maybeShowMapInstructions() {
+        val hasSeenInstructions = goalPrefs.getBoolean(MAP_INSTRUCTIONS_SHOWN_KEY, false)
+        if (!hasSeenInstructions) {
+            showMapInstructionsDialog()
+        }
+    }
+
+    private fun showMapInstructionsDialog() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.map_instructions_title)
+            .setMessage(R.string.map_instructions_message)
+            .setPositiveButton(R.string.map_instructions_action_acknowledge, null)
+            .show()
+        goalPrefs.edit()
+            .putBoolean(MAP_INSTRUCTIONS_SHOWN_KEY, true)
+            .apply()
     }
 }
