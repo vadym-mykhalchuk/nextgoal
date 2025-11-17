@@ -8,8 +8,14 @@ import com.example.nextgoal.databinding.ItemRecentDepositBinding
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 
+data class DisplayRecentDeposit(
+    val deposit: RecentDeposit,
+    val goalId: String? = null
+)
+
 class RecentDepositAdapter(
-    private val items: List<RecentDeposit>
+    private val items: List<DisplayRecentDeposit>,
+    private val onItemClick: ((DisplayRecentDeposit) -> Unit)? = null
 ) : RecyclerView.Adapter<RecentDepositAdapter.RecentDepositViewHolder>() {
 
     private val numberFormatter = DecimalFormat("#,###").apply {
@@ -37,19 +43,21 @@ class RecentDepositAdapter(
         private val binding: ItemRecentDepositBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: RecentDeposit) {
-            binding.depositTitle.text = formatTitle(binding.root.context, item)
-            binding.depositDate.text = item.date
-            val currency = GoalCurrency.fromCode(item.currencyCode)
+        fun bind(item: DisplayRecentDeposit) {
+            val deposit = item.deposit
+            binding.depositTitle.text = formatTitle(binding.root.context, deposit)
+            binding.depositDate.text = deposit.date
+            val currency = GoalCurrency.fromCode(deposit.currencyCode)
             val formattedAmount = binding.root.context.getString(
-                when (item.type) {
-                    RecentDepositType.MISSED -> R.string.insights_amount_negative_with_currency
-                    else -> R.string.insights_amount_positive_with_currency
-                },
-                formatNumber(item.amount),
+                R.string.insights_amount_positive_with_currency,
+                formatNumber(deposit.amount),
                 currency.shortLabel
             )
             binding.depositAmount.text = formattedAmount
+
+            binding.root.setOnClickListener {
+                onItemClick?.invoke(item)
+            }
         }
     }
 

@@ -24,7 +24,7 @@ class InsightsActivity : LocalizedActivity() {
 
     private lateinit var binding: ActivityInsightsBinding
     private val goals = mutableListOf<FinancialGoal>()
-    private val recentDeposits = mutableListOf<RecentDeposit>()
+    private val recentDeposits = mutableListOf<DisplayRecentDeposit>()
     private lateinit var recentDepositsAdapter: RecentDepositAdapter
     private lateinit var currencyAdapter: ArrayAdapter<String>
     private var availableCurrencies: List<GoalCurrency> = emptyList()
@@ -88,7 +88,11 @@ class InsightsActivity : LocalizedActivity() {
     }
 
     private fun setupRecentDepositsList() {
-        recentDepositsAdapter = RecentDepositAdapter(recentDeposits)
+        recentDepositsAdapter = RecentDepositAdapter(recentDeposits) { item ->
+            item.goalId?.let { goalId ->
+                openGoalDetails(goalId)
+            }
+        }
         binding.recentDepositsList.apply {
             layoutManager = LinearLayoutManager(this@InsightsActivity)
             adapter = recentDepositsAdapter
@@ -388,23 +392,27 @@ class InsightsActivity : LocalizedActivity() {
             goal.recentDeposits.mapNotNull { deposit ->
                 if (deposit.amount <= 0) return@mapNotNull null
 
+                val localizedTitle = localizeDepositTitle(deposit.title)
                 val displayTitle = when {
-                    deposit.title.isBlank() -> goal.title
-                    deposit.title.equals(goal.title, ignoreCase = true) -> goal.title
-                    else -> "${goal.title} • ${deposit.title}"
+                    localizedTitle.isBlank() -> goal.title
+                    localizedTitle.equals(goal.title, ignoreCase = true) -> goal.title
+                    else -> "${goal.title} • $localizedTitle"
                 }
 
                 val displayDate = deposit.date.takeIf { it.isNotBlank() }
                     ?: getString(R.string.insights_recent_date_unknown)
 
-                deposit.copy(
-                    title = displayTitle,
-                    date = displayDate
+                DisplayRecentDeposit(
+                    deposit = deposit.copy(
+                        title = displayTitle,
+                        date = displayDate
+                    ),
+                    goalId = goal.id
                 )
             }
         }
 
-        val sortedDeposits = mergedDeposits.sortedByDescending { it.createdAt }
+        val sortedDeposits = mergedDeposits.sortedByDescending { it.deposit.createdAt }
 
         recentDeposits.addAll(sortedDeposits.take(MAX_RECENT_DEPOSITS))
 
@@ -417,6 +425,27 @@ class InsightsActivity : LocalizedActivity() {
         binding.recentDepositsEmptyState.text = emptyMessage
         binding.recentDepositsEmptyState.visibility =
             if (recentDeposits.isEmpty()) View.VISIBLE else View.GONE
+    }
+
+    private fun localizeDepositTitle(rawTitle: String): String {
+        val knownDefaultTitles = listOf(
+            getString(R.string.detail_recent_deposit_title),
+            "Поповнення цілі",
+            "Goal deposit"
+        )
+
+        return if (knownDefaultTitles.any { it.equals(rawTitle, ignoreCase = true) }) {
+            getString(R.string.detail_recent_deposit_title)
+        } else {
+            rawTitle
+        }
+    }
+
+    private fun openGoalDetails(goalId: String) {
+        val goal = goals.firstOrNull { it.id == goalId } ?: return
+        val intent = Intent(this, GoalDetailActivity::class.java)
+        intent.putExtra("goal", goal)
+        startActivity(intent)
     }
 
     private fun formatNumber(value: Int): String = numberFormatter.format(value)
