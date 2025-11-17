@@ -66,6 +66,10 @@ class GoalDetailActivity : LocalizedActivity() {
             showEditGoalDialog()
         }
 
+        binding.deleteGoalButton.setOnClickListener {
+            confirmDeleteGoal()
+        }
+
         binding.addContribution.setOnClickListener {
             showContributionDialog()
         }
@@ -174,6 +178,11 @@ class GoalDetailActivity : LocalizedActivity() {
                         if (isCompleted) R.color.text_secondary else R.color.bg_dark
                     )
                 )
+            }
+
+            binding.deleteGoalButton.apply {
+                visibility = if (isCompleted) View.VISIBLE else View.GONE
+                isEnabled = true
             }
 
             recentDeposits.clear()
@@ -340,11 +349,18 @@ class GoalDetailActivity : LocalizedActivity() {
                 bundle.getSerializable(EditGoalDialogFragment.RESULT_UPDATED_GOAL) as? FinancialGoal
             }
 
-            if (updatedGoal != null) {
-                goal = updatedGoal
-                renderGoalDetails()
-                saveGoalToPreferences()
-                Toast.makeText(this, getString(R.string.detail_goal_updated), Toast.LENGTH_SHORT).show()
+            val isDeleted = bundle.getBoolean(EditGoalDialogFragment.RESULT_DELETED_GOAL, false)
+
+            when {
+                isDeleted -> {
+                    deleteGoal()
+                }
+                updatedGoal != null -> {
+                    goal = updatedGoal
+                    renderGoalDetails()
+                    saveGoalToPreferences()
+                    Toast.makeText(this, getString(R.string.detail_goal_updated), Toast.LENGTH_SHORT).show()
+                }
             }
 
             supportFragmentManager.clearFragmentResultListener(EditGoalDialogFragment.REQUEST_KEY)
@@ -352,6 +368,29 @@ class GoalDetailActivity : LocalizedActivity() {
 
         EditGoalDialogFragment.newInstance(currentGoal)
             .show(supportFragmentManager, "editGoalDialog")
+    }
+
+    private fun confirmDeleteGoal() {
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.detail_delete_goal_title))
+            .setMessage(getString(R.string.detail_delete_goal_message))
+            .setPositiveButton(getString(R.string.detail_delete_goal_confirm)) { _, _ ->
+                deleteGoal()
+            }
+            .setNegativeButton(getString(R.string.action_cancel), null)
+            .show()
+    }
+
+    private fun deleteGoal() {
+        val currentGoal = goal ?: return
+        val sharedPreferences = getSharedPreferences("goal_prefs", MODE_PRIVATE)
+        val goalsList = GoalStorage.loadGoals(sharedPreferences)
+        val removed = goalsList.removeAll { it.id == currentGoal.id }
+        if (removed) {
+            GoalStorage.saveGoals(sharedPreferences, goalsList)
+            Toast.makeText(this, getString(R.string.detail_goal_deleted), Toast.LENGTH_SHORT).show()
+        }
+        finish()
     }
 
     private fun showError(message: String) {
