@@ -5,8 +5,8 @@
     android:ellipsize="end"
     android:gravity="end|center_vertical"
     android:maxLines="1"
-    android:paddingHorizontal="16dp"
-    android:paddingVertical="12dp"
+    android:paddingHorizontal="@dimen/spacing_xxxl"
+    android:paddingVertical="@dimen/spacing_xxxl"
     android:textAlignment="viewEnd"
     android:textAppearance="@style/TextAppearance.App.Body"
     android:textColor="@color/text_primary" />
