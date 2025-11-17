@@ -12,6 +12,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.example.nextgoal.storage.GoalStorage
+import com.example.nextgoal.tracking.UserActivityTracker
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 
@@ -64,14 +65,40 @@ object DailyContributionReminderNotifier {
         val startOfDay = startOfTodayMillis()
         val endOfDay = startOfDay + TimeUnit.DAYS.toMillis(1) - 1
 
-        return goals.any { goal ->
-            goal.dailyContribution > 0 &&
-                !goal.isCompleted() &&
-                goal.recentDeposits.none { deposit ->
-                    deposit.type == RecentDepositType.DAILY &&
-                        deposit.createdAt in startOfDay..endOfDay
-                }
+        val dailyGoals = goals.filter { goal ->
+            goal.dailyContribution > 0 && !goal.isCompleted()
         }
+
+        if (dailyGoals.isEmpty()) {
+            return false
+        }
+
+        val pendingDailyGoals = dailyGoals.filter { goal ->
+            goal.recentDeposits.none { deposit ->
+                deposit.type == RecentDepositType.DAILY &&
+                    deposit.createdAt in startOfDay..endOfDay
+            }
+        }
+
+        if (pendingDailyGoals.isEmpty()) {
+            return false
+        }
+
+        val lastVisit = UserActivityTracker.getLastVisitTime(context)
+        val visitedToday = lastVisit in startOfDay..endOfDay
+        val hasDailyContributionToday = dailyGoals.any { goal ->
+            goal.recentDeposits.any { deposit ->
+                deposit.type == RecentDepositType.DAILY &&
+                    deposit.createdAt in startOfDay..endOfDay
+            }
+        }
+
+        return !visitedToday || (!hasDailyContributionToday && isDayEndingSoon(endOfDay))
+    }
+
+    private fun isDayEndingSoon(endOfDay: Long): Boolean {
+        val reminderThreshold = TimeUnit.HOURS.toMillis(4)
+        return System.currentTimeMillis() >= endOfDay - reminderThreshold
     }
 
     private fun startOfTodayMillis(): Long {
