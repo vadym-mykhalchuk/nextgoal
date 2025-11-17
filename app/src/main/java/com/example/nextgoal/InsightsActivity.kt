@@ -241,6 +241,12 @@ class InsightsActivity : LocalizedActivity() {
             ChartRange.LAST_30_DAYS -> minOf(rangeDays, todayDayOfMonth)
         }
 
+        val currentWeekStart = if (selectedChartRange == ChartRange.LAST_7_DAYS) {
+            calculateStartOfWeekMillis()
+        } else {
+            null
+        }
+
         val depositsWithDate = goals
             .filter { it.currency == currency }
             .flatMap { it.recentDeposits }
@@ -248,7 +254,20 @@ class InsightsActivity : LocalizedActivity() {
             .mapNotNull { deposit ->
                 val parsedDate = runCatching { depositDateFormat.parse(deposit.date) }.getOrNull()
                     ?: return@mapNotNull null
-                val daysAgo = calculateDaysAgo(parsedDate.time)
+                val daysAgo = when (selectedChartRange) {
+                    ChartRange.LAST_7_DAYS -> {
+                        val weekStart = currentWeekStart ?: return@mapNotNull null
+                        val daysFromWeekStart = calculateDaysFromWeekStart(
+                            parsedDate.time,
+                            weekStart,
+                            rangeDays
+                        ) ?: return@mapNotNull null
+                        rangeDays - daysFromWeekStart - 1
+                    }
+
+                    ChartRange.LAST_30_DAYS -> calculateDaysAgo(parsedDate.time)
+                }
+
                 if (daysAgo in 0 until rangeDays) {
                     DepositPoint(
                         amount = deposit.amount,
@@ -288,7 +307,10 @@ class InsightsActivity : LocalizedActivity() {
         }
 
         val xLabels = when (selectedChartRange) {
-            ChartRange.LAST_7_DAYS -> buildDayLabels(effectiveRangeDays)
+            ChartRange.LAST_7_DAYS -> buildDayLabels(
+                effectiveRangeDays,
+                currentWeekStart ?: calculateStartOfWeekMillis()
+            )
             ChartRange.LAST_30_DAYS -> buildWindowLabels(effectiveRangeDays, WINDOW_SIZE_DAYS)
         }
 
@@ -317,6 +339,36 @@ class InsightsActivity : LocalizedActivity() {
         }
         val difference = today.timeInMillis - target.timeInMillis
         return TimeUnit.MILLISECONDS.toDays(difference).toInt()
+    }
+
+    private fun calculateStartOfWeekMillis(): Long {
+        return Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+            set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
+        }.timeInMillis
+    }
+
+    private fun calculateDaysFromWeekStart(
+        timeInMillis: Long,
+        weekStartMillis: Long,
+        rangeDays: Int
+    ): Int? {
+        val target = Calendar.getInstance().apply {
+            this.timeInMillis = timeInMillis
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+
+        val difference = target.timeInMillis - weekStartMillis
+        if (difference < 0) return null
+
+        val daysFromStart = TimeUnit.MILLISECONDS.toDays(difference).toInt()
+        return if (daysFromStart in 0 until rangeDays) daysFromStart else null
     }
 
     private fun buildDailySeries(
@@ -374,13 +426,13 @@ class InsightsActivity : LocalizedActivity() {
         }
     }
 
-    private fun buildDayLabels(rangeDays: Int): List<String> {
+    private fun buildDayLabels(rangeDays: Int, startDateMillis: Long): List<String> {
         val calendar = Calendar.getInstance().apply {
+            timeInMillis = startDateMillis
             set(Calendar.HOUR_OF_DAY, 0)
             set(Calendar.MINUTE, 0)
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
-            add(Calendar.DAY_OF_YEAR, -(rangeDays - 1))
         }
 
         val currentLocale = resources.configuration.locales.get(0)
