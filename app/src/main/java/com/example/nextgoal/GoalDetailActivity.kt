@@ -159,25 +159,22 @@ class GoalDetailActivity : LocalizedActivity() {
                 )
             )
             binding.addContribution.apply {
-                val tintColor = if (isCompleted) {
-                    ContextCompat.getColor(this@GoalDetailActivity, R.color.chip_surface)
+                if (isCompleted) {
+                    visibility = View.GONE
                 } else {
-                    ContextCompat.getColor(this@GoalDetailActivity, R.color.accent_yellow)
+                    visibility = View.VISIBLE
+                    val tintColor = ContextCompat.getColor(this@GoalDetailActivity, R.color.accent_yellow)
+                    backgroundTintList = ColorStateList.valueOf(tintColor)
+                    isEnabled = true
+                    alpha = 1f
+                    text = getString(R.string.detail_add_funds)
+                    setTextColor(ContextCompat.getColor(this@GoalDetailActivity, R.color.bg_dark))
                 }
-                backgroundTintList = ColorStateList.valueOf(tintColor)
-                isEnabled = !isCompleted
-                alpha = if (isCompleted) 0.6f else 1f
-                text = if (isCompleted) {
-                    getString(R.string.detail_goal_completed)
-                } else {
-                    getString(R.string.detail_add_funds)
-                }
-                setTextColor(
-                    ContextCompat.getColor(
-                        this@GoalDetailActivity,
-                        if (isCompleted) R.color.text_secondary else R.color.bg_dark
-                    )
-                )
+            }
+
+            binding.deleteGoalButton.apply {
+                visibility = if (isCompleted) View.VISIBLE else View.GONE
+                isEnabled = true
             }
 
             binding.deleteGoalButton.apply {
