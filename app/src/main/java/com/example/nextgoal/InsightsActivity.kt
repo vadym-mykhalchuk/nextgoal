@@ -171,14 +171,18 @@ class InsightsActivity : LocalizedActivity() {
     }
 
     private fun refreshCurrencyFilter() {
-        val distinctCurrencies = goals
+        val currenciesWithGoals = goals
             .mapNotNull { it.currencyCode.ifBlank { null } }
+            .map { GoalCurrency.fromCode(it) }
             .distinct()
 
-        availableCurrencies = if (distinctCurrencies.isEmpty()) {
-            listOf(GoalCurrency.UAH)
+        val supportedCurrencies = GoalCurrency.all().toList()
+
+        availableCurrencies = if (currenciesWithGoals.isNotEmpty()) {
+            // Prioritize currencies that already have data, followed by the remaining supported ones.
+            currenciesWithGoals + supportedCurrencies.filterNot { currenciesWithGoals.contains(it) }
         } else {
-            distinctCurrencies.map { GoalCurrency.fromCode(it) }.distinct()
+            supportedCurrencies
         }
 
         val labels = availableCurrencies.map { it.displayName(this) }
@@ -456,18 +460,23 @@ class InsightsActivity : LocalizedActivity() {
             set(Calendar.MILLISECOND, 0)
         }
 
-        val currentLocale = resources.configuration.locales.get(0)
-        val dayFormatter = SimpleDateFormat("EE", currentLocale).apply {
+        val dayOfWeek = today.get(Calendar.DAY_OF_WEEK)
+        val daysSinceSunday = (dayOfWeek - Calendar.SUNDAY + 7) % 7
+
+        val weekTotals = mutableListOf<Float>()
+        val weekLabels = mutableListOf<String>()
+
+        val dateFormatter = SimpleDateFormat("dd.MM", Locale.getDefault()).apply {
             isLenient = false
         }
 
-        return buildList(rangeDays) {
-            repeat(rangeDays) {
-                add(dayFormatter.format(calendar.time))
-                calendar.add(Calendar.DAY_OF_YEAR, 1)
+        for (weeksAgo in 3 downTo 0) {
+            val weekEnd = (today.clone() as Calendar).apply {
+                add(Calendar.DAY_OF_YEAR, -(daysSinceSunday + weeksAgo * 7))
             }
-        }
-    }
+            val weekStart = (weekEnd.clone() as Calendar).apply {
+                add(Calendar.DAY_OF_YEAR, -6)
+            }
 
     private fun updateRecentDeposits() {
         recentDeposits.clear()
