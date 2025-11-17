@@ -473,7 +473,7 @@ Save when you can and invest when you must.</string>
     <string name="settings_notifications_enabled_toast">Сповіщення увімкнено</string>
     <string name="settings_notifications_disabled_toast">Сповіщення вимкнено</string>
     <string name="settings_notifications_permission_denied">Нам потрібен дозвіл, щоб показувати сповіщення</string>
-    <string name="insights_title">Insights</string>
+    <string name="insights_title">Аналітика</string>
     <string name="insights_subtitle">Аналітика ваших заощаджень</string>
     <string name="insights_total_label">Всього</string>
     <string name="insights_daily_label">Щодня</string>
