@@ -40,7 +40,7 @@ data class FinancialGoal(
                     targetAmount = parts.getOrNull(3)?.toIntOrNull() ?: 0,
                     progress = parts.getOrNull(4)?.toIntOrNull() ?: 0,
                     dailyContribution = parts.getOrNull(5)?.toIntOrNull() ?: 0,
-                    expectedDate = parts.getOrNull(6).orEmpty(),
+                    expectedDate = normalizeExpectedDate(parts.getOrNull(6).orEmpty()),
                     currencyCode = currencyCode
                 )
             } else {
@@ -52,7 +52,7 @@ data class FinancialGoal(
                     targetAmount = parts.getOrNull(2)?.toIntOrNull() ?: 0,
                     progress = parts.getOrNull(3)?.toIntOrNull() ?: 0,
                     dailyContribution = parts.getOrNull(4)?.toIntOrNull() ?: 0,
-                    expectedDate = parts.getOrNull(5).orEmpty(),
+                    expectedDate = normalizeExpectedDate(parts.getOrNull(5).orEmpty()),
                     currencyCode = currencyCode
                 )
             }

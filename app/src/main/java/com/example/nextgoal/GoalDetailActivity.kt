@@ -103,10 +103,11 @@ class GoalDetailActivity : LocalizedActivity() {
 
             binding.goalName.text = it.title
             val description = it.description.trim()
+            val formattedExpectedDate = formatExpectedDateForLocale(it.expectedDate, currentLocale())
             binding.goalSubtitle.text = if (description.isNotEmpty()) {
                 description
             } else {
-                getString(R.string.goal_target_label) + " ${it.expectedDate}"
+                getString(R.string.goal_target_label) + " $formattedExpectedDate"
             }
             binding.goalProgressPercent.text = if (isCompleted) {
                 getString(R.string.goal_completed_checkmark)
@@ -151,7 +152,7 @@ class GoalDetailActivity : LocalizedActivity() {
                 formatNumber(it.dailyContribution),
                 currency.shortLabel
             )
-            binding.goalDate.text = it.expectedDate
+            binding.goalDate.text = formattedExpectedDate
             binding.goalProgress.setTextColor(
                 ContextCompat.getColor(
                     this,
