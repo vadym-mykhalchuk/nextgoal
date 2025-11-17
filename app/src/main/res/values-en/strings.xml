@@ -87,6 +87,10 @@
     <string name="map_title">Map</string>
     <string name="map_placeholder_description">Unlock country facts by saving money in the Planner tab.</string>
     <string name="map_ukraine_content_description">Outlines of Poland and Ukraine drawn on a dark background.</string>
+    <string name="map_instructions_button_content_description">Open map instructions</string>
+    <string name="map_instructions_title">How the map works</string>
+    <string name="map_instructions_message">Unlock new countries by making contributions in the Planner tab. Tap unlocked countries to read facts and view illustrations. Grey areas mean you need more savings or new goals to access them.</string>
+    <string name="map_instructions_action_acknowledge">Got it</string>
     <string name="map_progress_empty">Add goals in the planner to start unlocking the map.</string>
     <string name="map_progress_summary_locked">Unlocked %1$d of %2$d countries. Save %3$s more to reveal the next one.</string>
     <string name="map_progress_summary_locked_limited">Unlocked %1$d of %2$d available countries. Save %3$s more for the next one and add new goals to expand the map.</string>
