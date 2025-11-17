@@ -41,6 +41,7 @@
     <string name="detail_expected_date">Очікувана дата досягнення</string>
     <string name="detail_recent_savings">Останні відкладення</string>
     <string name="detail_edit">Редагувати</string>
+    <string name="detail_delete">Видалити</string>
     <string name="detail_add_funds">Поповнити</string>
     <string name="detail_recent_empty">Ще немає внесків для цієї цілі</string>
     <string name="detail_recent_deposit_title">Поповнення цілі</string>
@@ -53,6 +54,10 @@
     <string name="detail_contribution_invalid_amount">Сума внеску має бути більшою за 0</string>
     <string name="detail_contribution_custom_invalid_amount">Невірна сума</string>
     <string name="detail_goal_updated">Ціль оновлена</string>
+    <string name="detail_delete_goal_title">Видалити мету?</string>
+    <string name="detail_delete_goal_message">Після видалення прогрес і історія внесків будуть втрачені.</string>
+    <string name="detail_delete_goal_confirm">Видалити</string>
+    <string name="detail_goal_deleted">Мету видалено</string>
     <string name="goal_country_unlocked_title">Ви відкрили нову країну!</string>
     <string name="goal_country_unlocked_message">Ваша дисципліна допомогла розблокувати %1$s на карті.</string>
     <string name="goal_country_unlocked_action">Переглянути</string>
@@ -86,6 +91,7 @@
     <string name="edit_goal_progress_empty">Вкажіть цільову суму, щоб побачити прогрес</string>
     <string name="edit_goal_daily_suffix">%1$s/день</string>
     <string name="edit_goal_save">Оновити ціль</string>
+    <string name="edit_goal_delete">Видалити мету</string>
 
     <string name="nav_planner">Планувальник</string>
     <string name="nav_map">Карта</string>
