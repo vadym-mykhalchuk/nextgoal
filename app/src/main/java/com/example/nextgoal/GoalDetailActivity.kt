@@ -26,7 +26,7 @@ class GoalDetailActivity : LocalizedActivity() {
     private lateinit var binding: GoalDetailActivityBinding
     private var goal: FinancialGoal? = null
     private var previousGoalState: FinancialGoal? = null
-    private val recentDeposits = mutableListOf<RecentDeposit>()
+    private val recentDeposits = mutableListOf<DisplayRecentDeposit>()
     private lateinit var recentDepositsAdapter: RecentDepositAdapter
 
     private val numberFormatter = DecimalFormat("#,###").apply {
@@ -179,7 +179,12 @@ class GoalDetailActivity : LocalizedActivity() {
             }
 
             recentDeposits.clear()
-            recentDeposits.addAll(it.recentDeposits)
+            recentDeposits.addAll(it.recentDeposits.map { deposit ->
+                DisplayRecentDeposit(
+                    deposit = deposit,
+                    goalId = it.id
+                )
+            })
             recentDepositsAdapter.notifyDataSetChanged()
             val hasDeposits = recentDeposits.isNotEmpty()
             binding.recentTransactionsList.visibility = if (hasDeposits) View.VISIBLE else View.GONE
