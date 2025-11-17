@@ -42,7 +42,10 @@ class RecentDepositAdapter(
             binding.depositDate.text = item.date
             val currency = GoalCurrency.fromCode(item.currencyCode)
             val formattedAmount = binding.root.context.getString(
-                R.string.insights_amount_positive_with_currency,
+                when (item.type) {
+                    RecentDepositType.MISSED -> R.string.insights_amount_negative_with_currency
+                    else -> R.string.insights_amount_positive_with_currency
+                },
                 formatNumber(item.amount),
                 currency.shortLabel
             )
@@ -56,6 +59,7 @@ class RecentDepositAdapter(
         val typeLabel = when (deposit.type) {
             RecentDepositType.DAILY -> context.getString(R.string.recent_deposit_type_daily)
             RecentDepositType.EXTRA -> context.getString(R.string.recent_deposit_type_extra)
+            RecentDepositType.MISSED -> context.getString(R.string.recent_deposit_type_missed)
         }
 
         val baseTitle = deposit.title.trim()
