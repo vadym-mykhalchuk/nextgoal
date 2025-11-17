@@ -5,6 +5,7 @@ import com.example.nextgoal.FinancialGoal
 import com.example.nextgoal.GoalCurrency
 import com.example.nextgoal.RecentDeposit
 import com.example.nextgoal.RecentDepositType
+import com.example.nextgoal.normalizeExpectedDate
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -40,7 +41,7 @@ object GoalStorage {
                 .put("targetAmount", goal.targetAmount)
                 .put("progress", goal.progress)
                 .put("dailyContribution", goal.dailyContribution)
-                .put("expectedDate", goal.expectedDate)
+                .put("expectedDate", normalizeExpectedDate(goal.expectedDate))
                 .put("currencyCode", goal.currencyCode)
                 .put("recentDeposits", recentDepositsArray)
             jsonArray.put(jsonObject)
@@ -112,7 +113,7 @@ object GoalStorage {
                         targetAmount = jsonObject.optInt("targetAmount"),
                         progress = jsonObject.optInt("progress"),
                         dailyContribution = jsonObject.optInt("dailyContribution"),
-                        expectedDate = jsonObject.optString("expectedDate"),
+                        expectedDate = normalizeExpectedDate(jsonObject.optString("expectedDate")),
                         currencyCode = currencyCode,
                         recentDeposits = deposits
                     )
