@@ -497,6 +497,7 @@
     <string name="insights_recent_empty">Ще немає операцій відкладення</string>
     <string name="insights_recent_date_unknown">Дата не вказана</string>
     <string name="insights_amount_with_currency">%1$s %2$s</string>
+    <string name="insights_amount_negative_with_currency">-%1$s %2$s</string>
     <string name="insights_amount_positive_with_currency">+%1$s %2$s</string>
     <string name="insights_mixed_currency">Різні валюти</string>
     <string name="insights_currency_filter_label">Валюта аналітики</string>
@@ -508,5 +509,7 @@
     <string name="detail_contribution_option">Щоденний внесок: %1$s %2$s</string>
     <string name="recent_deposit_type_daily">Щоденний внесок</string>
     <string name="recent_deposit_type_extra">Додатковий внесок</string>
+    <string name="recent_deposit_type_missed">Пропущений внесок</string>
+    <string name="recent_deposit_missed_title">Ви забули %1$s відкласти щоденний внесок</string>
     <string name="recent_deposit_title_with_type">%1$s • %2$s</string>
 </resources>
