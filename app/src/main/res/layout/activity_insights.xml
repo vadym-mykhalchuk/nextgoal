@@ -224,8 +224,8 @@
                         android:id="@+id/savingsTrendChart"
                         android:layout_width="match_parent"
                         android:layout_height="180dp"
-                        android:paddingStart="8dp"
-                        android:paddingEnd="8dp"
+                        android:paddingStart="@dimen/spacing_md"
+                        android:paddingEnd="@dimen/spacing_md"
                         android:paddingBottom="@dimen/spacing_base"
                         tools:ignore="MissingConstraints" />
 
