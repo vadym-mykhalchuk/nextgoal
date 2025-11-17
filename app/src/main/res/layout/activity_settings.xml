@@ -54,7 +54,7 @@
         android:layout_marginTop="@dimen/spacing_base"
         android:layout_marginEnd="@dimen/spacing_lg"
         android:layout_marginBottom="@dimen/spacing_base"
-        android:padding="@dimen/spacing_xs"
+        android:padding="@dimen/spacing_md"
         app:cardBackgroundColor="@color/bg_surface_elevated"
         app:cardCornerRadius="@dimen/corner_card"
         app:cardElevation="@dimen/elevation_card"
