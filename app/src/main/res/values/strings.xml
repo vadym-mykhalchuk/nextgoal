@@ -96,6 +96,10 @@
     <string name="map_title">Карта</string>
     <string name="map_placeholder_description">Відкривайте факти про країни, відкладаючи гроші у вкладці «Планер».</string>
     <string name="map_ukraine_content_description">Контури Польщі та України, накреслені на темному тлі.</string>
+    <string name="map_instructions_button_content_description">Відкрити інструкцію карти</string>
+    <string name="map_instructions_title">Як працює карта</string>
+    <string name="map_instructions_message">Розблоковуйте нові країни, роблячи внески у вкладці «Планер». Натискайте на відкриті країни, щоб читати факти та переглядати ілюстрації. Сірі області означають, що потрібно більше накопичень або нові цілі, щоб отримати доступ.</string>
+    <string name="map_instructions_action_acknowledge">Зрозуміло</string>
     <string name="map_progress_empty">Додайте цілі у планері, щоб почати розблоковувати карту.</string>
     <string name="map_progress_summary_locked">Відкрито %1$d з %2$d країн. Відкладіть ще %3$s, щоб відкрити наступну.</string>
     <string name="map_progress_summary_locked_limited">Відкрито %1$d з %2$d доступних країн. До наступної залишилось %3$s. Додайте нові цілі, щоб розширити карту.</string>
