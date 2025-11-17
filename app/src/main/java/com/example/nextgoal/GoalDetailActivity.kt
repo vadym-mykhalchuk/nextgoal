@@ -15,8 +15,10 @@ import com.example.nextgoal.storage.GoalStorage
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.TimeUnit
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -58,7 +60,11 @@ class GoalDetailActivity : LocalizedActivity() {
 
         setupRecentDepositsList()
 
+        val hasAutomatedUpdates = refreshGoalState()
         renderGoalDetails()
+        if (hasAutomatedUpdates) {
+            saveGoalToPreferences()
+        }
 
         binding.closeButton.setOnClickListener { finish() }
 
@@ -72,6 +78,16 @@ class GoalDetailActivity : LocalizedActivity() {
 
         binding.addContribution.setOnClickListener {
             showContributionDialog()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        val hasAutomatedUpdates = refreshGoalState()
+        renderGoalDetails()
+        if (hasAutomatedUpdates) {
+            saveGoalToPreferences()
         }
     }
 
@@ -295,6 +311,8 @@ class GoalDetailActivity : LocalizedActivity() {
             )
             it.recentDeposits.add(0, newDeposit)
 
+            updateExpectedDate(it)
+
             renderGoalDetails()
             saveGoalToPreferences()
             recentDepositsAdapter.notifyDataSetChanged()
@@ -355,6 +373,7 @@ class GoalDetailActivity : LocalizedActivity() {
                 }
                 updatedGoal != null -> {
                     goal = updatedGoal
+                    refreshGoalState()
                     renderGoalDetails()
                     saveGoalToPreferences()
                     Toast.makeText(this, getString(R.string.detail_goal_updated), Toast.LENGTH_SHORT).show()
@@ -418,4 +437,94 @@ class GoalDetailActivity : LocalizedActivity() {
     }
 
     private fun formatNumber(value: Int): String = numberFormatter.format(value)
+
+    private fun refreshGoalState(): Boolean {
+        val currentGoal = goal ?: return false
+
+        var isUpdated = recordMissedDailyContributions(currentGoal)
+        if (updateExpectedDate(currentGoal)) {
+            isUpdated = true
+        }
+
+        if (isUpdated) {
+            currentGoal.recentDeposits.sortByDescending { it.createdAt }
+        }
+
+        return isUpdated
+    }
+
+    private fun updateExpectedDate(goal: FinancialGoal): Boolean {
+        val recalculatedDate = calculateExpectedDate(goal)
+        if (recalculatedDate == goal.expectedDate) {
+            return false
+        }
+
+        goal.expectedDate = recalculatedDate
+        return true
+    }
+
+    private fun calculateExpectedDate(goal: FinancialGoal): String {
+        if (goal.dailyContribution <= 0) {
+            return goal.expectedDate
+        }
+
+        val remainingAmount = max(goal.targetAmount - goal.savedAmount, 0)
+        val daysRemaining = if (goal.isCompleted()) {
+            0
+        } else {
+            ceil(remainingAmount.toDouble() / goal.dailyContribution.toDouble()).toInt()
+        }
+
+        val calendar = Calendar.getInstance()
+        calendar.add(Calendar.DAY_OF_YEAR, daysRemaining)
+        return calendar.time.toStorageDateString()
+    }
+
+    private fun recordMissedDailyContributions(goal: FinancialGoal): Boolean {
+        if (goal.dailyContribution <= 0 || goal.isCompleted()) {
+            return false
+        }
+
+        val todayStart = startOfDayMillis(System.currentTimeMillis())
+        val lastRecordedDay = goal.recentDeposits
+            .filter { it.type == RecentDepositType.DAILY || it.type == RecentDepositType.MISSED }
+            .maxOfOrNull { startOfDayMillis(it.createdAt) }
+            ?: todayStart
+
+        var nextDayToCheck = lastRecordedDay + TimeUnit.DAYS.toMillis(1)
+        if (nextDayToCheck >= todayStart) {
+            return false
+        }
+
+        var hasAddedMissed = false
+        val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
+        while (nextDayToCheck < todayStart) {
+            val missedDateLabel = dateFormat.format(Date(nextDayToCheck))
+            goal.recentDeposits.add(
+                0,
+                RecentDeposit(
+                    title = getString(R.string.recent_deposit_missed_title, missedDateLabel),
+                    amount = goal.dailyContribution,
+                    date = missedDateLabel,
+                    createdAt = nextDayToCheck + TimeUnit.HOURS.toMillis(12),
+                    currencyCode = goal.currencyCode,
+                    type = RecentDepositType.MISSED
+                )
+            )
+            hasAddedMissed = true
+            nextDayToCheck += TimeUnit.DAYS.toMillis(1)
+        }
+
+        return hasAddedMissed
+    }
+
+    private fun startOfDayMillis(timestamp: Long): Long {
+        return Calendar.getInstance().apply {
+            timeInMillis = timestamp
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+    }
 }

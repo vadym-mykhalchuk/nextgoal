@@ -67,6 +67,7 @@ class RecentDepositAdapter(
         val typeLabel = when (deposit.type) {
             RecentDepositType.DAILY -> context.getString(R.string.recent_deposit_type_daily)
             RecentDepositType.EXTRA -> context.getString(R.string.recent_deposit_type_extra)
+            RecentDepositType.MISSED -> context.getString(R.string.recent_deposit_type_missed)
         }
 
         val baseTitle = deposit.title.trim()
