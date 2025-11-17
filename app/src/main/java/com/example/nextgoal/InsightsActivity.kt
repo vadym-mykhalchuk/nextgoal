@@ -17,6 +17,8 @@ import kotlin.math.roundToInt
 
 private enum class ChartRange { LAST_7_DAYS, LAST_30_DAYS }
 
+private data class DepositPoint(val amount: Int, val daysAgo: Int, val createdAt: Long)
+
 private const val WINDOW_SIZE_DAYS = 5
 private const val MAX_RECENT_DEPOSITS = 5
 
@@ -243,7 +245,11 @@ class InsightsActivity : LocalizedActivity() {
                     ?: return@mapNotNull null
                 val daysAgo = calculateDaysAgo(parsedDate.time)
                 if (daysAgo in 0 until rangeDays) {
-                    deposit.amount to daysAgo
+                    DepositPoint(
+                        amount = deposit.amount,
+                        daysAgo = daysAgo,
+                        createdAt = deposit.createdAt
+                    )
                 } else {
                     null
                 }
@@ -310,33 +316,47 @@ class InsightsActivity : LocalizedActivity() {
 
     private fun buildDailySeries(
         rangeDays: Int,
-        depositsWithDate: List<Pair<Int, Int>>
+        depositsWithDate: List<DepositPoint>
     ): List<Float> {
-        val values = MutableList(rangeDays) { 0f }
-        depositsWithDate.forEach { (amount, daysAgo) ->
+        val values = MutableList<Float?>(rangeDays) { null }
+        val timestamps = MutableList<Long?>(rangeDays) { null }
+
+        depositsWithDate.forEach { (amount, daysAgo, createdAt) ->
             val index = rangeDays - daysAgo - 1
             if (index in values.indices) {
-                values[index] += amount
+                val existingTimestamp = timestamps[index]
+                if (existingTimestamp == null || createdAt >= existingTimestamp) {
+                    values[index] = amount.toFloat()
+                    timestamps[index] = createdAt
+                }
             }
         }
-        return values
+
+        return values.map { it ?: 0f }
     }
 
     private fun buildWindowSeries(
         rangeDays: Int,
         windowSize: Int,
-        depositsWithDate: List<Pair<Int, Int>>
+        depositsWithDate: List<DepositPoint>
     ): List<Float> {
         val bucketCount = (rangeDays + windowSize - 1) / windowSize
-        val buckets = MutableList(bucketCount) { 0f }
-        depositsWithDate.forEach { (amount, daysAgo) ->
+        val buckets = MutableList<Float?>(bucketCount) { null }
+        val timestamps = MutableList<Long?>(bucketCount) { null }
+
+        depositsWithDate.forEach { (amount, daysAgo, createdAt) ->
             val position = rangeDays - daysAgo - 1
             val bucketIndex = position / windowSize
             if (bucketIndex in buckets.indices) {
-                buckets[bucketIndex] += amount
+                val existingTimestamp = timestamps[bucketIndex]
+                if (existingTimestamp == null || createdAt >= existingTimestamp) {
+                    buckets[bucketIndex] = amount.toFloat()
+                    timestamps[bucketIndex] = createdAt
+                }
             }
         }
-        return buckets
+
+        return buckets.map { it ?: 0f }
     }
 
     private fun ensureDrawable(values: List<Float>): List<Float> {
