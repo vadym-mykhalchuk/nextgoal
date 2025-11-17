@@ -5,7 +5,9 @@ import android.os.Build
 import android.os.Bundle
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.widget.ArrayAdapter
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.core.os.bundleOf
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.DialogFragment
@@ -17,13 +19,13 @@ class EditGoalDialogFragment : DialogFragment() {
 
     private lateinit var binding: DialogEditGoalBinding
     private lateinit var goal: FinancialGoal
-    private lateinit var currency: GoalCurrency
+    private lateinit var selectedCurrency: GoalCurrency
     private val currencyFormatter: NumberFormat = NumberFormat.getInstance()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         goal = readGoalArgument()
-        currency = goal.currency
+        selectedCurrency = goal.currency
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -47,9 +49,8 @@ class EditGoalDialogFragment : DialogFragment() {
         binding.goalAmountInput.setText(goal.targetAmount.toString())
         binding.dailyContributionInput.setText(goal.dailyContribution.toString())
         binding.currentAmountInput.setText(goal.savedAmount.toString())
-        binding.currentAmountInputLayout.suffixText = currency.shortLabel
-        binding.dailyContributionInputLayout.suffixText =
-            getString(R.string.edit_goal_daily_suffix, currency.shortLabel)
+        setupCurrencySelector()
+        updateCurrencyUi()
 
         setupHeader()
         setupProgressPreview()
@@ -100,8 +101,10 @@ class EditGoalDialogFragment : DialogFragment() {
                     progress = newProgress,
                     dailyContribution = newDailyContribution,
                     expectedDate = goal.expectedDate,  // Очікувана дата не змінюється
-                    currencyCode = goal.currencyCode,
-                    recentDeposits = goal.recentDeposits.map { it.copy() }.toMutableList()
+                    currencyCode = selectedCurrency.code,
+                    recentDeposits = goal.recentDeposits.map {
+                        it.copy(currencyCode = selectedCurrency.code)
+                    }.toMutableList()
                 )
 
                 parentFragmentManager.setFragmentResult(
@@ -119,11 +122,32 @@ class EditGoalDialogFragment : DialogFragment() {
             }
         }
 
+        binding.deleteButton.setOnClickListener {
+            confirmDeletion()
+        }
+
         return dialog
     }
 
     private fun setupHeader() {
         binding.closeButton.setOnClickListener { dismiss() }
+    }
+
+    private fun setupCurrencySelector() {
+        val currencies = GoalCurrency.all().toList()
+        val displayNames = currencies.map { it.displayName(requireContext()) }
+        val adapter = ArrayAdapter(requireContext(), R.layout.item_currency_dropdown, displayNames)
+        adapter.setDropDownViewResource(R.layout.item_currency_dropdown)
+        binding.currencyDropdown.setAdapter(adapter)
+
+        val initialIndex = currencies.indexOfFirst { it == selectedCurrency }.takeIf { it >= 0 } ?: 0
+        binding.currencyDropdown.setText(displayNames[initialIndex], false)
+
+        binding.currencyDropdown.setOnItemClickListener { _, _, position, _ ->
+            selectedCurrency = currencies[position]
+            updateCurrencyUi()
+            updateProgressPreview()
+        }
     }
 
     private fun setupProgressPreview() {
@@ -155,12 +179,19 @@ class EditGoalDialogFragment : DialogFragment() {
         val summaryText = if (targetAmount > 0) {
             val remaining = (targetAmount - savedAmount).coerceAtLeast(0)
             val formatted = currencyFormatter.format(remaining)
-            getString(R.string.edit_goal_progress_summary, formatted, currency.shortLabel)
+            getString(R.string.edit_goal_progress_summary, formatted, selectedCurrency.shortLabel)
         } else {
             getString(R.string.edit_goal_progress_empty)
         }
 
         binding.goalProgressSummary.text = summaryText
+    }
+
+    private fun updateCurrencyUi() {
+        binding.currentAmountInputLayout.suffixText = selectedCurrency.shortLabel
+        binding.dailyContributionInputLayout.suffixText =
+            getString(R.string.edit_goal_daily_suffix, selectedCurrency.shortLabel)
+        binding.goalAmountInputLayout.prefixText = selectedCurrency.shortLabel
     }
 
     private fun readGoalArgument(): FinancialGoal {
@@ -218,10 +249,26 @@ class EditGoalDialogFragment : DialogFragment() {
         return sanitized.toIntOrNull()
     }
 
+    private fun confirmDeletion() {
+        AlertDialog.Builder(requireContext())
+            .setTitle(getString(R.string.detail_delete_goal_title))
+            .setMessage(getString(R.string.detail_delete_goal_message))
+            .setPositiveButton(getString(R.string.detail_delete_goal_confirm)) { _, _ ->
+                parentFragmentManager.setFragmentResult(
+                    REQUEST_KEY,
+                    bundleOf(RESULT_DELETED_GOAL to true)
+                )
+                dismiss()
+            }
+            .setNegativeButton(getString(R.string.action_cancel), null)
+            .show()
+    }
+
     companion object {
         private const val ARG_GOAL = "arg_goal"
         const val REQUEST_KEY = "edit_goal_request"
         const val RESULT_UPDATED_GOAL = "result_updated_goal"
+        const val RESULT_DELETED_GOAL = "result_deleted_goal"
 
         fun newInstance(goal: FinancialGoal): EditGoalDialogFragment {
             return EditGoalDialogFragment().apply {
