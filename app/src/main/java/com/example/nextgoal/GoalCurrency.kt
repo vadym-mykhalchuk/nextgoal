@@ -8,7 +8,7 @@ enum class GoalCurrency(
     @StringRes private val labelRes: Int,
     val shortLabel: String
 ) {
-    UAH("UAH", R.string.currency_uah_label, "грн"),
+    UAH("UAH", R.string.currency_uah_label, "₴"),
     USD("USD", R.string.currency_usd_label, "$"),
     EUR("EUR", R.string.currency_eur_label, "€");
 

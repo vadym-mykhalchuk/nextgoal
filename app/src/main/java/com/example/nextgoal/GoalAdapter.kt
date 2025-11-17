@@ -52,7 +52,8 @@ class GoalAdapter(
         val subtitle = if (description.isNotEmpty()) {
             description
         } else {
-            holder.itemView.context.getString(R.string.goal_target_label) + " ${goal.expectedDate}"
+            val formattedDate = formatExpectedDateForLocale(goal.expectedDate, holder.itemView.context.currentLocale())
+            holder.itemView.context.getString(R.string.goal_target_label) + " $formattedDate"
         }
         holder.goalSubtitle.text = subtitle
         val context = holder.itemView.context
