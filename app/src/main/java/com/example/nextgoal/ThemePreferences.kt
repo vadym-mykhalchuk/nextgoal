@@ -7,6 +7,14 @@ object ThemePreferences {
     private const val PREFS_NAME = "theme_prefs"
     private const val KEY_DARK_THEME_ENABLED = "dark_theme_enabled"
 
+    private fun resolveNightMode(enabled: Boolean): Int {
+        return if (enabled) {
+            AppCompatDelegate.MODE_NIGHT_YES
+        } else {
+            AppCompatDelegate.MODE_NIGHT_NO
+        }
+    }
+
     fun isDarkThemeEnabled(context: Context): Boolean {
         return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .getBoolean(KEY_DARK_THEME_ENABLED, true)
@@ -20,11 +28,20 @@ object ThemePreferences {
     }
 
     fun applySavedTheme(context: Context) {
-        val mode = if (isDarkThemeEnabled(context)) {
-            AppCompatDelegate.MODE_NIGHT_YES
-        } else {
-            AppCompatDelegate.MODE_NIGHT_NO
+        val isDarkThemeEnabled = isDarkThemeEnabled(context)
+        val resolvedMode = resolveNightMode(isDarkThemeEnabled)
+
+        if (AppCompatDelegate.getDefaultNightMode() != resolvedMode) {
+            AppCompatDelegate.setDefaultNightMode(resolvedMode)
         }
-        AppCompatDelegate.setDefaultNightMode(mode)
+    }
+
+    fun updateTheme(context: Context, enableDarkTheme: Boolean) {
+        setDarkThemeEnabled(context, enableDarkTheme)
+        val resolvedMode = resolveNightMode(enableDarkTheme)
+
+        if (AppCompatDelegate.getDefaultNightMode() != resolvedMode) {
+            AppCompatDelegate.setDefaultNightMode(resolvedMode)
+        }
     }
 }
