@@ -419,33 +419,53 @@ class InsightsActivity : LocalizedActivity() {
             set(Calendar.MILLISECOND, 0)
         }
 
-        val dayOfWeek = today.get(Calendar.DAY_OF_WEEK)
-        val daysSinceSunday = (dayOfWeek - Calendar.SUNDAY + 7) % 7
+        val targetYear = today.get(Calendar.YEAR)
+        val targetMonth = today.get(Calendar.MONTH)
+        val daysInMonth = today.getActualMaximum(Calendar.DAY_OF_MONTH)
+
+        val monthDeposits = depositsWithDate.filter { deposit ->
+            val depositDate = Calendar.getInstance().apply {
+                timeInMillis = deposit.dateMillis
+                set(Calendar.HOUR_OF_DAY, 0)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }
+            depositDate.get(Calendar.YEAR) == targetYear && depositDate.get(Calendar.MONTH) == targetMonth
+        }
 
         val weekTotals = mutableListOf<Float>()
         val weekLabels = mutableListOf<String>()
 
-        val dateFormatter = SimpleDateFormat("dd.MM", Locale.getDefault()).apply {
-            isLenient = false
-        }
+        val weekRanges = listOf(1..7, 8..14, 15..21, 22..daysInMonth)
 
-        for (weeksAgo in 3 downTo 0) {
-            val weekEnd = (today.clone() as Calendar).apply {
-                add(Calendar.DAY_OF_YEAR, -(daysSinceSunday + weeksAgo * 7))
+        weekRanges.forEach { range ->
+            val startDay = range.first
+            val endDay = range.last
+
+            val weekStart = Calendar.getInstance().apply {
+                set(targetYear, targetMonth, startDay, 0, 0, 0)
+                set(Calendar.MILLISECOND, 0)
             }
-            val weekStart = (weekEnd.clone() as Calendar).apply {
-                add(Calendar.DAY_OF_YEAR, -6)
+
+            val weekEnd = Calendar.getInstance().apply {
+                set(targetYear, targetMonth, endDay, 23, 59, 59)
+                set(Calendar.MILLISECOND, 999)
             }
 
-            val startMillis = weekStart.timeInMillis
-            val endMillis = weekEnd.timeInMillis
-
-            val weeklyTotal = depositsWithDate
-                .filter { it.dateMillis in startMillis..endMillis }
+            val weeklyTotal = monthDeposits
+                .filter { it.dateMillis in weekStart.timeInMillis..weekEnd.timeInMillis }
                 .sumOf { it.amount }
 
             weekTotals.add(weeklyTotal.toFloat())
-            weekLabels.add(dateFormatter.format(weekEnd.time))
+            weekLabels.add(
+                String.format(
+                    Locale.getDefault(),
+                    "%02d-%02d",
+                    startDay,
+                    endDay
+                )
+            )
         }
 
         return weekTotals to weekLabels
