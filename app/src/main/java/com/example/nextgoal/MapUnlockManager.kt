@@ -69,7 +69,8 @@ object MapUnlockManager {
         val nextUnlockRemaining: Long?,
         val limitedAccess: Boolean,
         val hasGoals: Boolean,
-        val unavailableCountryIds: Set<String>
+        val unavailableCountryIds: Set<String>,
+        val unlockCurrency: GoalCurrency
     )
 
     fun getUnlockPrefs(context: Context): SharedPreferences {
@@ -80,9 +81,16 @@ object MapUnlockManager {
         val totalTarget = goals.fold(0L) { acc, goal ->
             acc + goal.targetAmount.coerceAtLeast(0).toLong()
         }
-        val totalSaved = goals.fold(0L) { acc, goal ->
-            acc + goal.savedAmount.coerceAtLeast(0).toLong()
+        val totalSavedByCurrency = GoalCurrency.values()
+            .associateWith { 0L }
+            .toMutableMap()
+        goals.forEach { goal ->
+            val amount = goal.savedAmount.coerceAtLeast(0).toLong()
+            val currency = goal.currency
+            totalSavedByCurrency[currency] = totalSavedByCurrency.getValue(currency) + amount
         }
+        val unlockCurrency = selectUnlockCurrency(totalSavedByCurrency)
+        val totalSaved = totalSavedByCurrency.getOrDefault(unlockCurrency, 0L)
         val hasGoals = goals.isNotEmpty()
         val availableCountries = getAvailableCountryIds(context)
         val countriesWithImages = availableCountries.filter { countryId ->
@@ -100,7 +108,8 @@ object MapUnlockManager {
                 nextUnlockRemaining = null,
                 limitedAccess = false,
                 hasGoals = hasGoals,
-                unavailableCountryIds = emptySet()
+                unavailableCountryIds = emptySet(),
+                unlockCurrency = unlockCurrency
             )
         }
 
@@ -114,7 +123,8 @@ object MapUnlockManager {
                 nextUnlockRemaining = null,
                 limitedAccess = false,
                 hasGoals = hasGoals,
-                unavailableCountryIds = unavailableCountries
+                unavailableCountryIds = unavailableCountries,
+                unlockCurrency = unlockCurrency
             )
         }
 
@@ -131,11 +141,12 @@ object MapUnlockManager {
                 nextUnlockRemaining = null,
                 limitedAccess = false,
                 hasGoals = hasGoals,
-                unavailableCountryIds = unavailableCountries
+                unavailableCountryIds = unavailableCountries,
+                unlockCurrency = unlockCurrency
             )
         }
 
-        val perCountryRequirement = STATIC_COUNTRY_UNLOCK_REQUIREMENT
+        val perCountryRequirement = getCountryUnlockRequirement(unlockCurrency)
 
         val thresholds = mutableMapOf<String, Long>()
         unlockableIds.forEachIndexed { index, countryId ->
@@ -161,8 +172,25 @@ object MapUnlockManager {
             nextUnlockRemaining = nextThreshold?.minus(totalSaved)?.coerceAtLeast(0L),
             limitedAccess = false,
             hasGoals = hasGoals,
-            unavailableCountryIds = unavailableCountries
+            unavailableCountryIds = unavailableCountries,
+            unlockCurrency = unlockCurrency
         )
+    }
+
+    private fun selectUnlockCurrency(totalsByCurrency: Map<GoalCurrency, Long>): GoalCurrency {
+        if (totalsByCurrency.isEmpty()) return GoalCurrency.UAH
+
+        return totalsByCurrency.maxByOrNull { (currency, total) ->
+            val requirement = getCountryUnlockRequirement(currency)
+            total.toDouble() / requirement
+        }?.key ?: GoalCurrency.UAH
+    }
+
+    private fun getCountryUnlockRequirement(currency: GoalCurrency): Long {
+        return when (currency) {
+            GoalCurrency.USD, GoalCurrency.EUR -> 10L
+            else -> STATIC_COUNTRY_UNLOCK_REQUIREMENT
+        }
     }
 
     private fun getCountryUnlockOrder(

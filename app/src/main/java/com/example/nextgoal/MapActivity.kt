@@ -153,7 +153,7 @@ class MapActivity : LocalizedActivity() {
                 val remaining = (requirement - unlockState.totalSaved).coerceAtLeast(0L)
                 getString(
                     R.string.map_locked_country_message_amount,
-                    formatNumber(remaining)
+                    formatAmount(remaining, unlockState.unlockCurrency)
                 )
             }
 
@@ -311,7 +311,10 @@ class MapActivity : LocalizedActivity() {
             }
 
             unlockState.nextUnlockRemaining != null -> {
-                val formatted = formatNumber(unlockState.nextUnlockRemaining)
+                val formatted = formatAmount(
+                    unlockState.nextUnlockRemaining,
+                    unlockState.unlockCurrency
+                )
                 if (unlockState.limitedAccess) {
                     getString(
                         R.string.map_progress_summary_locked_limited,
@@ -333,6 +336,14 @@ class MapActivity : LocalizedActivity() {
         }
 
         binding.mapSubtitle.text = subtitle
+    }
+
+    private fun formatAmount(value: Long, currency: GoalCurrency): String {
+        return getString(
+            R.string.map_progress_amount_with_currency,
+            formatNumber(value),
+            currency.shortLabel
+        )
     }
 
     private fun formatNumber(value: Long): String = numberFormatter.format(value)

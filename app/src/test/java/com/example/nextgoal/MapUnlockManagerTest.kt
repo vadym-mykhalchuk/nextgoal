@@ -44,6 +44,7 @@ class MapUnlockManagerTest {
 
         assertEquals(expectedTotalTarget, unlockState.totalTarget)
         assertEquals(expectedTotalSaved, unlockState.totalSaved)
+        assertEquals(GoalCurrency.UAH, unlockState.unlockCurrency)
         assertEquals(totalAvailable, unlockState.unlockableCountryIds.size)
         assertEquals(prioritizedCountries, unlockState.unlockableCountryIds.take(prioritizedCountries.size))
         assertEquals(perCountryRequirement, unlockState.thresholdsByCountry.getValue(unlockState.unlockableCountryIds.first()))
@@ -52,5 +53,48 @@ class MapUnlockManagerTest {
         assertTrue(unlockState.nextUnlockRemaining == null)
         assertEquals(false, unlockState.limitedAccess)
         assertEquals(true, unlockState.hasGoals)
+    }
+
+    @Test
+    fun calculateUnlockState_supportsUsdAndEurThresholds() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val prefs = MapUnlockManager.getUnlockPrefs(context)
+        prefs.edit().clear().apply()
+
+        val availableCountries = MapUnlockManager.getAvailableCountryIds(context)
+
+        val goals = listOf(
+            FinancialGoal(
+                title = "Dollar goal",
+                description = "",
+                savedAmount = 15,
+                targetAmount = 50,
+                progress = 0,
+                dailyContribution = 0,
+                expectedDate = "",
+                currencyCode = GoalCurrency.USD.code
+            ),
+            FinancialGoal(
+                title = "Euro goal",
+                description = "",
+                savedAmount = 5,
+                targetAmount = 30,
+                progress = 0,
+                dailyContribution = 0,
+                expectedDate = "",
+                currencyCode = GoalCurrency.EUR.code
+            )
+        )
+
+        val unlockState = MapUnlockManager.calculateUnlockState(context, goals)
+
+        val perCountryRequirement = 10L
+        assertEquals(GoalCurrency.USD, unlockState.unlockCurrency)
+        assertEquals(goals.first().targetAmount + goals.last().targetAmount.toLong(), unlockState.totalTarget)
+        assertEquals(15L, unlockState.totalSaved)
+        assertEquals(perCountryRequirement, unlockState.thresholdsByCountry.getValue(unlockState.unlockableCountryIds.first()))
+        assertEquals(availableCountries.size, unlockState.unlockableCountryIds.size)
+        assertEquals(1, unlockState.unlockedCountryIds.size)
+        assertEquals(5L, unlockState.nextUnlockRemaining)
     }
 }
