@@ -318,27 +318,38 @@ open class SavingsTrendChartView @JvmOverloads constructor(
         renderedPoints = points
         barBounds = emptyList()
 
-        path.reset()
-        fillPath.reset()
-
-        points.firstOrNull()?.let { first ->
-            path.moveTo(first.x, first.y)
-            fillPath.moveTo(first.x, baseline)
-            fillPath.lineTo(first.x, first.y)
-        }
-
-        points.drop(1).forEach { point ->
-            path.lineTo(point.x, point.y)
-            fillPath.lineTo(point.x, point.y)
-        }
-
-        points.lastOrNull()?.let { last ->
-            fillPath.lineTo(last.x, baseline)
-            fillPath.close()
-        }
+        buildSmoothPaths(points, baseline)
 
         canvas.drawPath(fillPath, fillPaint)
         canvas.drawPath(path, linePaint)
+    }
+
+    private fun buildSmoothPaths(points: List<PointF>, baseline: Float) {
+        path.reset()
+        fillPath.reset()
+
+        if (points.isEmpty()) return
+
+        val first = points.first()
+        path.moveTo(first.x, first.y)
+        fillPath.moveTo(first.x, baseline)
+        fillPath.lineTo(first.x, first.y)
+
+        for (index in 1 until points.size) {
+            val previous = points[index - 1]
+            val current = points[index]
+            val midX = (previous.x + current.x) / 2f
+            val midY = (previous.y + current.y) / 2f
+
+            path.quadTo(previous.x, previous.y, midX, midY)
+            fillPath.quadTo(previous.x, previous.y, midX, midY)
+        }
+
+        val last = points.last()
+        path.lineTo(last.x, last.y)
+        fillPath.lineTo(last.x, last.y)
+        fillPath.lineTo(last.x, baseline)
+        fillPath.close()
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
