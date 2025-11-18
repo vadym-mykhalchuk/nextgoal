@@ -219,7 +219,9 @@ class InsightsActivity : LocalizedActivity() {
         val currency = selectedCurrency ?: GoalCurrency.UAH
         val currencyGoals = goals.filter { it.currency == currency }
         val totalSavings = currencyGoals.sumOf { it.savedAmount }
-        val dailySavings = currencyGoals.sumOf { it.dailyContribution }
+        val dailySavings = currencyGoals
+            .filterNot { it.isCompleted() }
+            .sumOf { it.dailyContribution }
         val averageDeposit = if (currencyGoals.isNotEmpty()) {
             totalSavings / currencyGoals.size
         } else {
