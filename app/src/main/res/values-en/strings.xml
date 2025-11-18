@@ -177,10 +177,31 @@ Minted in 2019, award in 2021.</string>
 Category: Most artistic.
 10 kroner, silver, Denmark.
 Minted in 2006, award in 2008.</string>
-    <string name="map_country_info_title_poland">Poland</string>
-    <string name="map_country_info_description_poland">Explore savings insights and tailored guidance for Poland.</string>
-    <string name="map_country_info_title_portugal">Portugal</string>
-    <string name="map_country_info_description_portugal">Explore financial guidance and tools tailored for Portugal.</string>
+    <string name="map_country_info_title_czechia">Zvičina Hill Treasure</string>
+    <string name="map_country_info_description_czechia">2025 find in northeastern Czechia on the slope of Mount Zvičina.
+Two containers beneath a stone wall held about 598 gold coins dated 1808–1915.
+The cache also included 10 bracelets, 16 cigar cases, and jewelry pieces.
+Total weight was roughly 7 kg with an estimated value above 7.5 million Czech crowns.</string>
+    <string name="map_country_info_title_iceland">“Het Wapen van Amsterdam” Shipwreck Treasure</string>
+    <string name="map_country_info_description_iceland">In 1667 the ship “Het Wapen van Amsterdam” sank off Skeiðarársandur, Iceland.
+It carried gold, diamonds, and silver before a storm sent it to the seafloor.
+Estimates place the cargo value at up to £100 million.</string>
+    <string name="map_country_info_title_italy">Sardinia Bronze Coin Hoard</string>
+    <string name="map_country_info_description_italy">2023 discovery off Sardinia, Italy near Arzachena.
+Between 30,000 and 50,000 Roman bronze coins from about AD 324–340 were found in the sand.
+The coins rested between seagrass, likely the remains of a ship carrying them.</string>
+    <string name="map_country_info_title_moldova">Ciocâlteni Treasure</string>
+    <string name="map_country_info_description_moldova">2023 find in Ciocâlteni village, Orhei District, Moldova.
+The hoard held 376 17th-century coins: Swedish, Polish, Prussian-Brandenburg, and Imperial issues.</string>
+    <string name="map_country_info_title_poland">Słuszków Silver Hoard</string>
+    <string name="map_country_info_description_poland">2020 discovery in Słuszków, Greater Poland Voivodeship.
+Around 13,061 items were recovered, including roughly 12,500 silver “cross denarii”.
+The cache also contained jewelry and silver ingots hidden in the early 12th century.
+It is one of the largest medieval coin deposits found in Poland.</string>
+    <string name="map_country_info_title_portugal">Moncarapacho Silver Hoard</string>
+    <string name="map_country_info_description_portugal">Near the village of Moncarapacho in the Algarve, Portugal.
+An Almohad-era silver hoard with many Maghrebi coins was uncovered.
+Finds included a fragment of a dirham from the Hammudid Caliphate.</string>
     <string name="map_country_info_title_spain">Amancio Ortega</string>
     <string name="map_country_info_description_spain">Country: Spain.
 1936–present.
