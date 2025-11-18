@@ -402,21 +402,16 @@ class InsightsActivity : LocalizedActivity() {
         rangeDays: Int,
         depositsWithDate: List<DepositPoint>
     ): List<Float> {
-        val values = MutableList<Float?>(rangeDays) { null }
-        val timestamps = MutableList<Long?>(rangeDays) { null }
+        val values = MutableList(rangeDays) { 0f }
 
-        depositsWithDate.forEach { (amount, daysAgo, createdAt) ->
+        depositsWithDate.forEach { (amount, daysAgo) ->
             val index = rangeDays - daysAgo - 1
             if (index in values.indices) {
-                val existingTimestamp = timestamps[index]
-                if (existingTimestamp == null || createdAt >= existingTimestamp) {
-                    values[index] = amount.toFloat()
-                    timestamps[index] = createdAt
-                }
+                values[index] += amount.toFloat()
             }
         }
 
-        return values.map { it ?: 0f }
+        return values
     }
 
     private fun buildWeeklySeries(depositsWithDate: List<DepositPoint>): Pair<List<Float>, List<String>> {
