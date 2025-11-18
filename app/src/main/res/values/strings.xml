@@ -216,10 +216,31 @@
 10 корон, срібло, Данія.
 Викарбувано 2006, перемога - 2008.
 </string>
-    <string name="map_country_info_title_poland">Польща</string>
-    <string name="map_country_info_description_poland">Переглядайте дані заощаджень та отримуйте підказки, адаптовані для Польщі.</string>
-    <string name="map_country_info_title_portugal">Португалія</string>
-    <string name="map_country_info_description_portugal">Відкривайте фінансові інструменти та поради, адаптовані для Португалії.</string>
+    <string name="map_country_info_title_czechia">Скарб на схилі Zvičina</string>
+    <string name="map_country_info_description_czechia">2025 rік, північно‑східна Чехія, схил гори Zvičina.
+У двох контейнерах під кам’яною стіною знайдено близько 598 золотих монет (1808‑1915 рр.).
+Також виявили 10 браслетів, 16 сигарних футлярів та біжутерію.
+Загальна вага близько 7 кг, оціночна вартість понад 7,5 млн чеських крон.</string>
+    <string name="map_country_info_title_iceland">Скарб „Het Wapen van Amsterdam”</string>
+    <string name="map_country_info_description_iceland">1667 рік, узбережжя острова Skeiðarársandur, Ісландія.
+Корабель “Het Wapen van Amsterdam” перевозив золото, діаманти та срібло і затонув під час шторму.
+За оцінками, вартість вантажу могла сягати £100 млн.</string>
+    <string name="map_country_info_title_italy">Скарб монет Сардинії</string>
+    <string name="map_country_info_description_italy">2023 рік, о. Сардинія, Італія, поблизу Арзачени.
+Під піском знайшли від 30 000 до 50 000 бронзових монет Римської імперії (324‑340 рр. н.е.).
+Монети лежали між підводною травою; ймовірно, це уламки корабля-носія.</string>
+    <string name="map_country_info_title_moldova">Скарб Ciocâlteni</string>
+    <string name="map_country_info_description_moldova">2023 рік, село Ciocâlteni, Орєхівський район, Молдова.
+Знайдено 376 монет XVII століття: шведські, польські, пруссько-бранденбурзькі та імперські.</string>
+    <string name="map_country_info_title_poland">Скарб Słuszków</string>
+    <string name="map_country_info_description_poland">2020 рік, Słuszków, Велике Польське воєводство.
+Знайдено близько 13 061 предмет, серед них приблизно 12 500 срібних «крестових денаріїв».
+Також були прикраси та злитки срібла, сховані на початку XІІ століття.
+Один із найбільших депозитів середньовічних монет у Польщі.</string>
+    <string name="map_country_info_title_portugal">Скарб Монкарапашу</string>
+    <string name="map_country_info_description_portugal">Поблизу села Moncarapacho, Алгарве, Португалія.
+Срібний скарб часів Альмохадів із великою кількістю магрибських монет.
+Серед знахідок — фрагмент дирхема з халіфату хаммудидів.</string>
     <string name="map_country_info_title_spain">Амандіо Ортега</string>
     <string name="map_country_info_description_spain">Країна: Іспанія.
 1936-н.ч.

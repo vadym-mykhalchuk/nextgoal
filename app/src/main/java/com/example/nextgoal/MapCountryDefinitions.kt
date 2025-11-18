@@ -102,6 +102,11 @@ object MapCountryDefinitions {
             descriptionRes = R.string.map_country_info_description_china,
             imageRes = R.drawable.terracotta_army
         ),
+        "CZE" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_czechia,
+            descriptionRes = R.string.map_country_info_description_czechia,
+            imageRes = R.drawable.zvicina_hill_hoard
+        ),
         "ESP" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_spain,
             descriptionRes = R.string.map_country_info_description_spain,
@@ -157,6 +162,16 @@ object MapCountryDefinitions {
             descriptionRes = R.string.map_country_info_description_ireland,
             imageRes = R.drawable.chuck_feeney
         ),
+        "ISL" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_iceland,
+            descriptionRes = R.string.map_country_info_description_iceland,
+            imageRes = R.drawable.het_wapen_van_amsterdam
+        ),
+        "ITA" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_italy,
+            descriptionRes = R.string.map_country_info_description_italy,
+            imageRes = R.drawable.sardinia_coin_hoard
+        ),
         "JPN" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_japan,
             descriptionRes = R.string.map_country_info_description_japan,
@@ -172,6 +187,11 @@ object MapCountryDefinitions {
             descriptionRes = R.string.map_country_info_description_latvia,
             imageRes = R.drawable.coin_personal_freedom_obverse
         ),
+        "MDA" to CountryInfoDefinition(
+            titleRes = R.string.map_country_info_title_moldova,
+            descriptionRes = R.string.map_country_info_description_moldova,
+            imageRes = R.drawable.ciocalteni_coin_hoard
+        ),
         "MNG" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_mongolia,
             descriptionRes = R.string.map_country_info_description_mongolia,
@@ -184,11 +204,13 @@ object MapCountryDefinitions {
         ),
         "POL" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_poland,
-            descriptionRes = R.string.map_country_info_description_poland
+            descriptionRes = R.string.map_country_info_description_poland,
+            imageRes = R.drawable.sluszkow_silver_hoard
         ),
         "PRT" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_portugal,
-            descriptionRes = R.string.map_country_info_description_portugal
+            descriptionRes = R.string.map_country_info_description_portugal,
+            imageRes = R.drawable.moncarapacho_silver_hoard
         ),
         "SWE" to CountryInfoDefinition(
             titleRes = R.string.map_country_info_title_sweden,
