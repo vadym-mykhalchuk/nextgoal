@@ -111,6 +111,7 @@
     <string name="map_progress_summary_locked_limited">Відкрито %1$d з %2$d доступних країн. До наступної залишилось %3$s. Додайте нові цілі, щоб розширити карту.</string>
     <string name="map_progress_all_unlocked">Усі %1$d країни відкриті. Продовжуйте накопичувати!</string>
     <string name="map_progress_all_unlocked_limited">Ви відкрили всі %1$d доступні країни з %2$d можливих. Додайте нові цілі, щоб розблокувати більше.</string>
+    <string name="map_progress_amount_with_currency">%1$s %2$s</string>
     <string name="map_locked_country_title">%1$s</string>
     <string name="map_locked_country_message_amount">Щоб відкрити факт, відкладіть ще %1$s.</string>
     <string name="map_locked_country_message_limit">Цю країну можна буде відкрити після збільшення загальної суми цілей.</string>
