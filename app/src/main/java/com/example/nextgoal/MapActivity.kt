@@ -82,7 +82,9 @@ class MapActivity : LocalizedActivity() {
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_planner -> {
-                    startActivity(Intent(this, MainActivity::class.java))
+                    startActivity(Intent(this, MainActivity::class.java).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                    })
                     overridePendingTransition(0, 0)
                     true
                 }
@@ -90,13 +92,17 @@ class MapActivity : LocalizedActivity() {
                 R.id.nav_map -> true
 
                 R.id.nav_insights -> {
-                    startActivity(Intent(this, InsightsActivity::class.java))
+                    startActivity(Intent(this, InsightsActivity::class.java).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                    })
                     overridePendingTransition(0, 0)
                     true
                 }
 
                 R.id.nav_settings -> {
-                    startActivity(Intent(this, SettingsActivity::class.java))
+                    startActivity(Intent(this, SettingsActivity::class.java).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                    })
                     overridePendingTransition(0, 0)
                     true
                 }
