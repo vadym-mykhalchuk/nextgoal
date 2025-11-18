@@ -7,7 +7,6 @@ import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import com.example.nextgoal.databinding.ActivitySettingsBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -89,11 +88,7 @@ class SettingsActivity : LocalizedActivity() {
         }
         binding.themeSwitch.setOnCheckedChangeListener { _, isChecked ->
             if (isUpdatingThemeSwitch) return@setOnCheckedChangeListener
-            ThemePreferences.setDarkThemeEnabled(this, isChecked)
-            AppCompatDelegate.setDefaultNightMode(
-                if (isChecked) AppCompatDelegate.MODE_NIGHT_YES
-                else AppCompatDelegate.MODE_NIGHT_NO
-            )
+            ThemePreferences.updateTheme(this, isChecked)
         }
     }
 
