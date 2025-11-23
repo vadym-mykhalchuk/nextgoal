@@ -25,6 +25,7 @@ class MapActivity : LocalizedActivity() {
     private var pendingHighlightCountry: String? = null
     private var currentCountryImageResIds: List<Int> = emptyList()
     private var currentCountryImageIndex: Int = 0
+    private var isCountryImageAnimating: Boolean = false
 
     private data class CountryInfo(
         val title: String,
@@ -261,7 +262,9 @@ class MapActivity : LocalizedActivity() {
             return
         }
 
+        binding.countryInfoImage.animate().cancel()
         currentCountryImageIndex = currentCountryImageIndex.coerceIn(0, images.lastIndex)
+        binding.countryInfoImage.alpha = 1f
         binding.countryInfoImage.setImageResource(images[currentCountryImageIndex])
         binding.countryInfoImageContainer.isVisible = true
         binding.countryInfoImageHint.isVisible = hasMultiple
@@ -269,15 +272,38 @@ class MapActivity : LocalizedActivity() {
         binding.countryInfoImageContainer.isFocusable = false
         binding.countryInfoImageHint.isClickable = hasMultiple
         binding.countryInfoImageHint.isFocusable = hasMultiple
+        isCountryImageAnimating = false
 
         if (hasMultiple) {
             binding.countryInfoImageHint.setOnClickListener {
-                currentCountryImageIndex = (currentCountryImageIndex + 1) % images.size
-                binding.countryInfoImage.setImageResource(images[currentCountryImageIndex])
+                if (isCountryImageAnimating) return@setOnClickListener
+                val nextIndex = (currentCountryImageIndex + 1) % images.size
+                animateCountryImageChange(images[nextIndex]) {
+                    currentCountryImageIndex = nextIndex
+                }
             }
         } else {
             binding.countryInfoImageHint.setOnClickListener(null)
         }
+    }
+
+    private fun animateCountryImageChange(@androidx.annotation.DrawableRes imageResId: Int, onComplete: () -> Unit) {
+        isCountryImageAnimating = true
+        binding.countryInfoImage.animate()
+            .alpha(0f)
+            .setDuration(140L)
+            .withEndAction {
+                binding.countryInfoImage.setImageResource(imageResId)
+                binding.countryInfoImage.animate()
+                    .alpha(1f)
+                    .setDuration(140L)
+                    .withEndAction {
+                        isCountryImageAnimating = false
+                        onComplete()
+                    }
+                    .start()
+            }
+            .start()
     }
 
     private fun parseFacts(rawText: String): List<String> {
