@@ -163,22 +163,30 @@ class CountryMapView @JvmOverloads constructor(
         super.onDraw(canvas)
         if (projectedFeatures.isEmpty()) return
 
-        canvas.save()
-        canvas.concat(drawMatrix)
-        projectedFeatures.forEach { projected ->
-            val style = projected.feature.id
-                ?.uppercase(Locale.ROOT)
-                ?.let { featureStyles[it] }
+        val viewWidth = width.toFloat()
+        val scaledWrapWidth = (contentBounds.width() * currentScale)
+            .takeIf { it.isFinite() && it > 0f }
+            ?: 0f
 
-            fillPaint.color = style?.fillColor ?: defaultFillColor
-            strokePaint.color = style?.strokeColor ?: defaultStrokeColor
-
-            projected.paths.forEach { path ->
-                canvas.drawPath(path, fillPaint)
-                canvas.drawPath(path, strokePaint)
-            }
+        if (scaledWrapWidth <= 0f) {
+            canvas.save()
+            canvas.concat(drawMatrix)
+            drawProjectedFeatures(canvas)
+            canvas.restore()
+            return
         }
-        canvas.restore()
+
+        val copiesEachSide = ceil(viewWidth / scaledWrapWidth).toInt() + 1
+        val baseMatrix = Matrix(drawMatrix)
+
+        for (i in -copiesEachSide..copiesEachSide) {
+            canvas.save()
+            val tiledMatrix = Matrix(baseMatrix)
+            tiledMatrix.postTranslate(i * scaledWrapWidth, 0f)
+            canvas.concat(tiledMatrix)
+            drawProjectedFeatures(canvas)
+            canvas.restore()
+        }
     }
 
     fun setOnFeatureClickListener(listener: ((Feature?) -> Unit)?) {
@@ -505,7 +513,15 @@ class CountryMapView @JvmOverloads constructor(
     private fun findFeatureAt(x: Float, y: Float): Feature? {
         val mappedPoint = floatArrayOf(x, y)
         inverseMatrix.mapPoints(mappedPoint)
-        val mappedX = mappedPoint[0].toInt()
+        val wrapWidth = contentBounds.width()
+        val wrappedX = if (wrapWidth > 0f) {
+            val relativeX = mappedPoint[0] - contentBounds.left
+            val normalized = ((relativeX % wrapWidth) + wrapWidth) % wrapWidth
+            contentBounds.left + normalized
+        } else {
+            mappedPoint[0]
+        }
+        val mappedX = wrappedX.toInt()
         val mappedY = mappedPoint[1].toInt()
         projectedFeatures.forEach { projectedFeature ->
             projectedFeature.regions.forEach { region ->
@@ -543,21 +559,10 @@ class CountryMapView @JvmOverloads constructor(
         transformedBounds.set(contentBounds)
         drawMatrix.mapRect(transformedBounds)
 
-        var dx = 0f
         var dy = 0f
 
         val viewWidth = width.toFloat()
         val viewHeight = height.toFloat()
-
-        if (transformedBounds.width() <= viewWidth) {
-            dx = viewWidth / 2f - transformedBounds.centerX()
-        } else {
-            if (transformedBounds.left > 0f) {
-                dx = -transformedBounds.left
-            } else if (transformedBounds.right < viewWidth) {
-                dx = viewWidth - transformedBounds.right
-            }
-        }
 
         if (transformedBounds.height() <= viewHeight) {
             dy = viewHeight / 2f - transformedBounds.centerY()
@@ -569,11 +574,40 @@ class CountryMapView @JvmOverloads constructor(
             }
         }
 
-        if (dx != 0f || dy != 0f) {
-            drawMatrix.postTranslate(dx, dy)
+        if (dy != 0f) {
+            drawMatrix.postTranslate(0f, dy)
+            drawMatrix.mapRect(transformedBounds)
+        }
+
+        val wrapWidth = contentBounds.width() * currentScale
+        if (wrapWidth > 0f) {
+            while (transformedBounds.right < 0f) {
+                drawMatrix.postTranslate(wrapWidth, 0f)
+                transformedBounds.offset(wrapWidth, 0f)
+            }
+            while (transformedBounds.left > viewWidth) {
+                drawMatrix.postTranslate(-wrapWidth, 0f)
+                transformedBounds.offset(-wrapWidth, 0f)
+            }
         }
 
         drawMatrix.invert(inverseMatrix)
+    }
+
+    private fun drawProjectedFeatures(canvas: Canvas) {
+        projectedFeatures.forEach { projected ->
+            val style = projected.feature.id
+                ?.uppercase(Locale.ROOT)
+                ?.let { featureStyles[it] }
+
+            fillPaint.color = style?.fillColor ?: defaultFillColor
+            strokePaint.color = style?.strokeColor ?: defaultStrokeColor
+
+            projected.paths.forEach { path ->
+                canvas.drawPath(path, fillPaint)
+                canvas.drawPath(path, strokePaint)
+            }
+        }
     }
 
     fun focusOnCountry(isoCode: String, animate: Boolean = true) {
