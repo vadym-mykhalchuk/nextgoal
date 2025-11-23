@@ -27,7 +27,7 @@
     <color name="chip_surface">#0FFFFFFF</color>
     <color name="progress_track">#0FFFFFFF</color>
 
-    <color name="progress_badge_background">#19FFD600</color>
+    <color name="progress_badge_background">#B1FFD600</color>
     <color name="overlay_white">#0FFFFFFF</color>
     <color name="overlay_dark">#B3000000</color>
     <color name="map_locked_fill">#FF18181C</color>
