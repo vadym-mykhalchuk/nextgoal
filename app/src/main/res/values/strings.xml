@@ -479,6 +479,7 @@
 
     <string name="map_country_info_description_generic">Функціонал для цієї країни буде додано у майбутніх оновленнях.</string>
     <string name="map_country_info_image_content_description">Ілюстрація історичного факту про країну</string>
+    <string name="map_country_info_image_toggle_hint">Перевернути фото</string>
     <string name="map_country_info_unknown_title">Країна</string>
     <string name="map_country_info_action_acknowledge">Зрозуміло</string>
 

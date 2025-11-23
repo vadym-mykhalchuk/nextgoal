@@ -23,11 +23,13 @@ class MapActivity : LocalizedActivity() {
     }
     private var currentUnlockState: MapUnlockManager.MapUnlockState? = null
     private var pendingHighlightCountry: String? = null
+    private var currentCountryImageResIds: List<Int> = emptyList()
+    private var currentCountryImageIndex: Int = 0
 
     private data class CountryInfo(
         val title: String,
         val facts: List<String>,
-        val imageResId: Int? = null
+        val imageResIds: List<Int> = emptyList()
     )
 
     private companion object {
@@ -133,12 +135,9 @@ class MapActivity : LocalizedActivity() {
     private fun renderCountryInfo(info: CountryInfo) {
         binding.countryInfoTitle.text = info.title
         renderCountryFacts(info.facts)
-        if (info.imageResId != null) {
-            binding.countryInfoImage.setImageResource(info.imageResId)
-            binding.countryInfoImage.isVisible = true
-        } else {
-            binding.countryInfoImage.isVisible = false
-        }
+        currentCountryImageResIds = info.imageResIds
+        currentCountryImageIndex = 0
+        renderCountryImages()
         binding.countryInfoAction.setText(R.string.map_country_info_action_acknowledge)
         binding.countryInfoAction.setOnClickListener { hideCountryInfo() }
         binding.countryInfoCard.isVisible = true
@@ -172,7 +171,9 @@ class MapActivity : LocalizedActivity() {
 
         binding.countryInfoTitle.text = getString(R.string.map_locked_country_title, countryName)
         renderCountryFacts(listOf(description))
-        binding.countryInfoImage.isVisible = false
+        currentCountryImageResIds = emptyList()
+        currentCountryImageIndex = 0
+        renderCountryImages()
         binding.countryInfoAction.setText(R.string.map_locked_country_action)
         binding.countryInfoAction.setOnClickListener {
             hideCountryInfo()
@@ -194,7 +195,7 @@ class MapActivity : LocalizedActivity() {
                 return CountryInfo(
                     title = getString(definition.titleRes),
                     facts = parseFacts(getString(definition.descriptionRes)),
-                    imageResId = definition.imageRes
+                    imageResIds = listOfNotNull(definition.imageRes, definition.secondaryImageRes)
                 )
             }
         }
@@ -216,7 +217,7 @@ class MapActivity : LocalizedActivity() {
             return CountryInfo(
                 title = getString(definition.titleRes),
                 facts = parseFacts(getString(definition.descriptionRes)),
-                imageResId = definition.imageRes
+                imageResIds = listOfNotNull(definition.imageRes, definition.secondaryImageRes)
             )
         }
         val title = MapCountryDefinitions.getCountryDisplayName(this, normalizedIso)
@@ -240,6 +241,42 @@ class MapActivity : LocalizedActivity() {
         }
         binding.countryInfoFactsScroll.post {
             binding.countryInfoFactsScroll.scrollTo(0, 0)
+        }
+    }
+
+    private fun renderCountryImages() {
+        val images = currentCountryImageResIds
+        val hasImages = images.isNotEmpty()
+        val hasMultiple = images.size > 1
+
+        if (!hasImages) {
+            binding.countryInfoImageContainer.isVisible = false
+            binding.countryInfoImageHint.isVisible = false
+            binding.countryInfoImageContainer.isClickable = false
+            binding.countryInfoImageContainer.isFocusable = false
+            binding.countryInfoImageContainer.setOnClickListener(null)
+            binding.countryInfoImageHint.isClickable = false
+            binding.countryInfoImageHint.isFocusable = false
+            binding.countryInfoImageHint.setOnClickListener(null)
+            return
+        }
+
+        currentCountryImageIndex = currentCountryImageIndex.coerceIn(0, images.lastIndex)
+        binding.countryInfoImage.setImageResource(images[currentCountryImageIndex])
+        binding.countryInfoImageContainer.isVisible = true
+        binding.countryInfoImageHint.isVisible = hasMultiple
+        binding.countryInfoImageContainer.isClickable = false
+        binding.countryInfoImageContainer.isFocusable = false
+        binding.countryInfoImageHint.isClickable = hasMultiple
+        binding.countryInfoImageHint.isFocusable = hasMultiple
+
+        if (hasMultiple) {
+            binding.countryInfoImageHint.setOnClickListener {
+                currentCountryImageIndex = (currentCountryImageIndex + 1) % images.size
+                binding.countryInfoImage.setImageResource(images[currentCountryImageIndex])
+            }
+        } else {
+            binding.countryInfoImageHint.setOnClickListener(null)
         }
     }
 
