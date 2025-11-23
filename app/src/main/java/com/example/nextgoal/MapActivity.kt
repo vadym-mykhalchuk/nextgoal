@@ -255,6 +255,9 @@ class MapActivity : LocalizedActivity() {
             binding.countryInfoImageContainer.isClickable = false
             binding.countryInfoImageContainer.isFocusable = false
             binding.countryInfoImageContainer.setOnClickListener(null)
+            binding.countryInfoImageHint.isClickable = false
+            binding.countryInfoImageHint.isFocusable = false
+            binding.countryInfoImageHint.setOnClickListener(null)
             return
         }
 
@@ -262,16 +265,18 @@ class MapActivity : LocalizedActivity() {
         binding.countryInfoImage.setImageResource(images[currentCountryImageIndex])
         binding.countryInfoImageContainer.isVisible = true
         binding.countryInfoImageHint.isVisible = hasMultiple
-        binding.countryInfoImageContainer.isClickable = hasMultiple
-        binding.countryInfoImageContainer.isFocusable = hasMultiple
+        binding.countryInfoImageContainer.isClickable = false
+        binding.countryInfoImageContainer.isFocusable = false
+        binding.countryInfoImageHint.isClickable = hasMultiple
+        binding.countryInfoImageHint.isFocusable = hasMultiple
 
         if (hasMultiple) {
-            binding.countryInfoImageContainer.setOnClickListener {
+            binding.countryInfoImageHint.setOnClickListener {
                 currentCountryImageIndex = (currentCountryImageIndex + 1) % images.size
                 binding.countryInfoImage.setImageResource(images[currentCountryImageIndex])
             }
         } else {
-            binding.countryInfoImageContainer.setOnClickListener(null)
+            binding.countryInfoImageHint.setOnClickListener(null)
         }
     }
 
