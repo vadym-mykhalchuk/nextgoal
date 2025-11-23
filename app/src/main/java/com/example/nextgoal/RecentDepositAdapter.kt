@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.nextgoal.databinding.ItemRecentDepositBinding
+import androidx.core.content.ContextCompat
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 
@@ -48,12 +49,26 @@ class RecentDepositAdapter(
             binding.depositTitle.text = formatTitle(binding.root.context, deposit)
             binding.depositDate.text = deposit.date
             val currency = GoalCurrency.fromCode(deposit.currencyCode)
-            val formattedAmount = binding.root.context.getString(
-                R.string.insights_amount_positive_with_currency,
-                formatNumber(deposit.amount),
-                currency.shortLabel
-            )
+            val (formattedAmount, amountColor) = if (deposit.type == RecentDepositType.MISSED) {
+                val neutralAmount = binding.root.context.getString(
+                    R.string.insights_amount_with_currency,
+                    formatNumber(deposit.amount),
+                    currency.shortLabel
+                )
+                val neutralColor = ContextCompat.getColor(binding.root.context, R.color.text_secondary)
+                neutralAmount to neutralColor
+            } else {
+                val positiveAmount = binding.root.context.getString(
+                    R.string.insights_amount_positive_with_currency,
+                    formatNumber(deposit.amount),
+                    currency.shortLabel
+                )
+                val positiveColor = ContextCompat.getColor(binding.root.context, R.color.accent_green)
+                positiveAmount to positiveColor
+            }
+
             binding.depositAmount.text = formattedAmount
+            binding.depositAmount.setTextColor(amountColor)
 
             binding.root.setOnClickListener {
                 onItemClick?.invoke(item)
