@@ -22,4 +22,5 @@
     <dimen name="map_focus_padding">32dp</dimen>
     <dimen name="map_country_image_height">200dp</dimen>
     <dimen name="map_country_info_content_max_height">420dp</dimen>
+    <dimen name="map_horizontal_bleed">-24dp</dimen>
 </resources>
