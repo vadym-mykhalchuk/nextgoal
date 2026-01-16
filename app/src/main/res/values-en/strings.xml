@@ -454,6 +454,9 @@ Year 2023.</string>
     <string name="settings_notifications_enabled_toast">Notifications enabled</string>
     <string name="settings_notifications_disabled_toast">Notifications disabled</string>
     <string name="settings_notifications_permission_denied">Permission is required to show notifications</string>
+    <string name="settings_subscription">Subscription</string>
+    <string name="settings_terms_of_use">Terms of use</string>
+    <string name="settings_privacy_policy">Privacy policy</string>
     <string name="insights_title">Insights</string>
     <string name="insights_subtitle">Insights into your savings</string>
     <string name="insights_total_label">Total</string>
