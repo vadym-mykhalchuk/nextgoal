@@ -502,6 +502,9 @@
     <string name="settings_notifications_enabled_toast">Сповіщення увімкнено</string>
     <string name="settings_notifications_disabled_toast">Сповіщення вимкнено</string>
     <string name="settings_notifications_permission_denied">Нам потрібен дозвіл, щоб показувати сповіщення</string>
+    <string name="settings_subscription">Підписка</string>
+    <string name="settings_terms_of_use">Умови використання</string>
+    <string name="settings_privacy_policy">Політика конфіденційності</string>
     <string name="insights_title">Аналітика</string>
     <string name="insights_subtitle">Аналітика ваших заощаджень</string>
     <string name="insights_total_label">Всього</string>
