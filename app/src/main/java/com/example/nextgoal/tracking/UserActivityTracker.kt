@@ -1,4 +1,4 @@
-package com.example.nextgoal.tracking
+package com.nextgoal.app.tracking
 
 import android.content.Context
 

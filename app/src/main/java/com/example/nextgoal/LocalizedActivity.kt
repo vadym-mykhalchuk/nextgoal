@@ -1,9 +1,9 @@
-package com.example.nextgoal
+package com.nextgoal.app
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 
-import com.example.nextgoal.tracking.UserActivityTracker
+import com.nextgoal.app.tracking.UserActivityTracker
 
 open class LocalizedActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

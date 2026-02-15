@@ -1,10 +1,10 @@
-package com.example.nextgoal
+package com.nextgoal.app
 
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.example.nextgoal.databinding.ItemRecentDepositBinding
+import com.nextgoal.app.databinding.ItemRecentDepositBinding
 import androidx.core.content.ContextCompat
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols

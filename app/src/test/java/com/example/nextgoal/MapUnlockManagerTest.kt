@@ -1,4 +1,4 @@
-package com.example.nextgoal
+package com.nextgoal.app
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider

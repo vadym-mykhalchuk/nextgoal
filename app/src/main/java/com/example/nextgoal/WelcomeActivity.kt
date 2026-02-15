@@ -1,8 +1,8 @@
-package com.example.nextgoal
+package com.nextgoal.app
 
 import android.content.Intent
 import android.os.Bundle
-import com.example.nextgoal.databinding.ActivityWelcomeBinding
+import com.nextgoal.app.databinding.ActivityWelcomeBinding
 
 class WelcomeActivity : LocalizedActivity() {
 

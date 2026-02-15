@@ -1,4 +1,4 @@
-package com.example.nextgoal
+package com.nextgoal.app
 
 import android.Manifest
 import android.app.NotificationChannel
@@ -11,8 +11,8 @@ import android.os.Build
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.example.nextgoal.storage.GoalStorage
-import com.example.nextgoal.tracking.UserActivityTracker
+import com.nextgoal.app.storage.GoalStorage
+import com.nextgoal.app.tracking.UserActivityTracker
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 

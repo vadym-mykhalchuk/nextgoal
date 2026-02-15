@@ -1,4 +1,4 @@
-package com.example.nextgoal
+package com.nextgoal.app
 
 import android.app.Dialog
 import android.os.Build
@@ -11,7 +11,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.os.bundleOf
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.DialogFragment
-import com.example.nextgoal.databinding.DialogEditGoalBinding
+import com.nextgoal.app.databinding.DialogEditGoalBinding
 import java.text.NumberFormat
 import kotlin.math.roundToInt
 

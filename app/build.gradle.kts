@@ -25,13 +25,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.nextgoal"
-    compileSdk = 34 // Align with the latest stable Android SDK available in this toolchain
+    namespace = "com.nextgoal.app"
+    compileSdk = 35 // Align with the latest stable Android SDK available in this toolchain
 
     defaultConfig {
-        applicationId = "com.example.nextgoal"
+        applicationId = "com.nextgoal.app"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 

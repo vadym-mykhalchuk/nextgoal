@@ -1,14 +1,14 @@
-package com.example.nextgoal
+package com.nextgoal.app
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.example.nextgoal.databinding.ActivityMapBinding
-import com.example.nextgoal.databinding.ItemCountryFactBinding
-import com.example.nextgoal.storage.GoalStorage
-import com.example.nextgoal.ui.CountryMapView
+import com.nextgoal.app.databinding.ActivityMapBinding
+import com.nextgoal.app.databinding.ItemCountryFactBinding
+import com.nextgoal.app.storage.GoalStorage
+import com.nextgoal.app.ui.CountryMapView
 import java.text.NumberFormat
 import java.util.Locale
 

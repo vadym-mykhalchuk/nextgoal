@@ -1,9 +1,9 @@
-package com.example.nextgoal
+package com.nextgoal.app
 
 import android.app.Activity
 import android.content.Context
 import android.widget.EditText
-import com.example.nextgoal.storage.GoalStorage
+import com.nextgoal.app.storage.GoalStorage
 import com.google.android.material.button.MaterialButton
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
