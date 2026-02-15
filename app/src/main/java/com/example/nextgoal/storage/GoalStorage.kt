@@ -1,11 +1,11 @@
-package com.example.nextgoal.storage
+package com.nextgoal.app.storage
 
 import android.content.SharedPreferences
-import com.example.nextgoal.FinancialGoal
-import com.example.nextgoal.GoalCurrency
-import com.example.nextgoal.RecentDeposit
-import com.example.nextgoal.RecentDepositType
-import com.example.nextgoal.normalizeExpectedDate
+import com.nextgoal.app.FinancialGoal
+import com.nextgoal.app.GoalCurrency
+import com.nextgoal.app.RecentDeposit
+import com.nextgoal.app.RecentDepositType
+import com.nextgoal.app.normalizeExpectedDate
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject

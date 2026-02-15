@@ -1,4 +1,4 @@
-package com.example.nextgoal.ui
+package com.nextgoal.app.ui
 
 import android.content.Context
 import android.graphics.Canvas
@@ -12,7 +12,7 @@ import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
 import androidx.core.content.ContextCompat
-import com.example.nextgoal.R
+import com.nextgoal.app.R
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.max

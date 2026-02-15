@@ -1,10 +1,10 @@
-package com.example.nextgoal.storage
+package com.nextgoal.app.storage
 
 import android.content.SharedPreferences
-import com.example.nextgoal.FinancialGoal
-import com.example.nextgoal.GoalCurrency
-import com.example.nextgoal.RecentDeposit
-import com.example.nextgoal.RecentDepositType
+import com.nextgoal.app.FinancialGoal
+import com.nextgoal.app.GoalCurrency
+import com.nextgoal.app.RecentDeposit
+import com.nextgoal.app.RecentDepositType
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue

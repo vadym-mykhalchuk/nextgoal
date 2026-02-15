@@ -1,4 +1,4 @@
-package com.example.nextgoal
+package com.nextgoal.app
 
 import android.content.BroadcastReceiver
 import android.content.Context

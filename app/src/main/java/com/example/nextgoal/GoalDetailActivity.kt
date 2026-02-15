@@ -1,4 +1,4 @@
-package com.example.nextgoal
+package com.nextgoal.app
 
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -10,8 +10,8 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.nextgoal.databinding.GoalDetailActivityBinding
-import com.example.nextgoal.storage.GoalStorage
+import com.nextgoal.app.databinding.GoalDetailActivityBinding
+import com.nextgoal.app.storage.GoalStorage
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.text.SimpleDateFormat

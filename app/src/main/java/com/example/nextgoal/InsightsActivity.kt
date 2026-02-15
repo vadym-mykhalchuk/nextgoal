@@ -1,13 +1,13 @@
-package com.example.nextgoal
+package com.nextgoal.app
 
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.nextgoal.databinding.ActivityInsightsBinding
-import com.example.nextgoal.storage.GoalStorage
-import com.example.nextgoal.ui.ChartStyle
+import com.nextgoal.app.databinding.ActivityInsightsBinding
+import com.nextgoal.app.storage.GoalStorage
+import com.nextgoal.app.ui.ChartStyle
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.text.SimpleDateFormat

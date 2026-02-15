@@ -1,11 +1,11 @@
-package com.example.nextgoal
+package com.nextgoal.app
 
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Toast
-import com.example.nextgoal.databinding.ActivityAddGoalBinding
-import com.example.nextgoal.storage.GoalStorage
+import com.nextgoal.app.databinding.ActivityAddGoalBinding
+import com.nextgoal.app.storage.GoalStorage
 import java.util.*
 import kotlin.math.ceil
 

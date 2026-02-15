@@ -1,4 +1,4 @@
-package com.example.nextgoal.ui
+package com.nextgoal.app.ui
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
@@ -19,7 +19,7 @@ import android.view.ViewConfiguration
 import android.view.animation.DecelerateInterpolator
 import androidx.annotation.RawRes
 import androidx.core.content.ContextCompat
-import com.example.nextgoal.R
+import com.nextgoal.app.R
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Locale

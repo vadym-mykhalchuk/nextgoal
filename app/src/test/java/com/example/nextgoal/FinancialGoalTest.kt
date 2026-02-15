@@ -1,4 +1,4 @@
-package com.example.nextgoal
+package com.nextgoal.app
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
