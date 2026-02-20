@@ -35,6 +35,7 @@ class MainActivity : LocalizedActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupBannerAds(binding.adContainer)
 
         showWelcomeIfFirstLaunch()
 

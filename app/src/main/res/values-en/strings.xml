@@ -487,4 +487,24 @@ Year 2023.</string>
     <string name="recent_deposit_type_daily">Daily deposit</string>
     <string name="recent_deposit_type_extra">Extra deposit</string>
     <string name="recent_deposit_title_with_type">%1$s • %2$s</string>
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_banner_ad_unit_id" translatable="false">ca-app-pub-3940256099942544/9214589741</string>
+    <string name="billing_no_ads_product_id" translatable="false">no_ads</string>
+
+    <string name="subscription_title">Premium</string>
+    <string name="subscription_subtitle">Remove ads in the app with a subscription.</string>
+    <string name="subscription_status_active">Status: active. Ads are disabled.</string>
+    <string name="subscription_status_inactive">Status: inactive. Ads are enabled.</string>
+    <string name="subscription_feature_no_ads">No banner ads on main screens</string>
+    <string name="subscription_feature_support">Support future development</string>
+    <string name="subscription_subscribe_button">Subscribe and remove ads</string>
+    <string name="subscription_manage_button">Manage subscription</string>
+    <string name="subscription_restore_button">Restore purchases</string>
+    <string name="subscription_purchase_success">Subscription activated. Ads are now disabled.</string>
+    <string name="subscription_purchase_cancelled">Purchase cancelled.</string>
+    <string name="subscription_purchase_pending">Purchase is pending confirmation.</string>
+    <string name="subscription_purchase_unavailable">Subscription is unavailable. Check product ID and Play Console setup.</string>
+    <string name="subscription_restore_success">Purchases restored successfully.</string>
+    <string name="subscription_restore_not_found">No active subscription found.</string>
+    <string name="subscription_open_manage">Open Play subscriptions</string>
 </resources>

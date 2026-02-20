@@ -538,4 +538,24 @@
     <string name="recent_deposit_type_missed">Пропущений внесок</string>
     <string name="recent_deposit_missed_title">Ви забули %1$s відкласти щоденний внесок</string>
     <string name="recent_deposit_title_with_type">%1$s • %2$s</string>
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_banner_ad_unit_id" translatable="false">ca-app-pub-3940256099942544/9214589741</string>
+    <string name="billing_no_ads_product_id" translatable="false">no_ads</string>
+
+    <string name="subscription_title">Преміум</string>
+    <string name="subscription_subtitle">Оформіть підписку, щоб прибрати рекламу в додатку.</string>
+    <string name="subscription_status_active">Статус: активна. Рекламу вимкнено.</string>
+    <string name="subscription_status_inactive">Статус: неактивна. Рекламу ввімкнено.</string>
+    <string name="subscription_feature_no_ads">Без банерної реклами на головних екранах</string>
+    <string name="subscription_feature_support">Підтримка подальшого розвитку</string>
+    <string name="subscription_subscribe_button">Оформити підписку та прибрати рекламу</string>
+    <string name="subscription_manage_button">Керувати підпискою</string>
+    <string name="subscription_restore_button">Відновити покупки</string>
+    <string name="subscription_purchase_success">Підписку активовано. Рекламу вимкнено.</string>
+    <string name="subscription_purchase_cancelled">Покупку скасовано.</string>
+    <string name="subscription_purchase_pending">Покупка очікує підтвердження.</string>
+    <string name="subscription_purchase_unavailable">Підписка недоступна. Перевірте ID продукту та налаштування Play Console.</string>
+    <string name="subscription_restore_success">Покупки успішно відновлено.</string>
+    <string name="subscription_restore_not_found">Активну підписку не знайдено.</string>
+    <string name="subscription_open_manage">Відкрити підписки Play</string>
 </resources>

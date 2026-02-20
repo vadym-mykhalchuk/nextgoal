@@ -44,6 +44,7 @@ class MapActivity : LocalizedActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMapBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupBannerAds(binding.adContainer)
         pendingHighlightCountry = intent.getStringExtra(MapUnlockManager.EXTRA_HIGHLIGHT_COUNTRY)
 
         binding.countryMap.loadCountryFromGeoJson(R.raw.countries)

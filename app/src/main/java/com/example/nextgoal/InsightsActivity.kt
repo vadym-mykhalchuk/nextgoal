@@ -52,6 +52,7 @@ class InsightsActivity : LocalizedActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityInsightsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupBannerAds(binding.adContainer)
 
         binding.savingsTrendChart.valueFormatter = { value ->
             val currency = selectedCurrency ?: GoalCurrency.UAH

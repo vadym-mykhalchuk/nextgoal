@@ -30,10 +30,12 @@ class SettingsActivity : LocalizedActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupBannerAds(binding.adContainer)
 
         setupLanguageRow()
         setupThemeRow()
         setupNotificationRow()
+        setupSubscriptionRow()
         setupBottomNavigation()
     }
 
@@ -42,6 +44,7 @@ class SettingsActivity : LocalizedActivity() {
         binding.bottomNavigation.selectedItemId = R.id.nav_settings
         updateLanguageSummary()
         updateThemeSwitchState(ThemePreferences.isDarkThemeEnabled(this))
+        updateSubscriptionButtonState()
     }
 
     private fun setupBottomNavigation() {
@@ -110,6 +113,20 @@ class SettingsActivity : LocalizedActivity() {
             } else {
                 disableNotifications()
             }
+        }
+    }
+
+    private fun setupSubscriptionRow() {
+        binding.subscriptionButton.setOnClickListener {
+            startActivity(Intent(this, SubscriptionActivity::class.java))
+        }
+    }
+
+    private fun updateSubscriptionButtonState() {
+        binding.subscriptionButton.text = if (SubscriptionManager.isAdFree(this)) {
+            getString(R.string.subscription_manage_button)
+        } else {
+            getString(R.string.settings_subscription)
         }
     }
 

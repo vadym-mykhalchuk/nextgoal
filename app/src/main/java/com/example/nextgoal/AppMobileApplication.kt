@@ -12,6 +12,8 @@ class AppMobileApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         ThemePreferences.applySavedTheme(this)
+        AdsManager.initialize(this)
+        SubscriptionManager.initialize(this)
         if (NotificationPreferences.isDailyRemindersEnabled(this)) {
             DailyContributionReminderScheduler.scheduleDailyReminders(this)
             DailyContributionReminderNotifier.updateReminderNotification(this)

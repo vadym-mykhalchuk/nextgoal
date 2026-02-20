@@ -100,6 +100,9 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.play.services.fitness)
     implementation(libs.play.services.maps)
+    implementation(libs.play.services.ads)
+    implementation(libs.ump)
+    implementation(libs.billing.ktx)
     implementation(libs.androidx.recyclerview)
 
     testImplementation(libs.junit) // Тестування
