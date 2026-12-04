@@ -13,3 +13,11 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# IDE and Kotlin daemon files
+/.idea/
+.kotlin/
+/build/
+/app/build/
+/captures/
+*.apk
