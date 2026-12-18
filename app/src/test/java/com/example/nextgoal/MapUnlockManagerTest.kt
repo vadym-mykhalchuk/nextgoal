@@ -39,20 +39,23 @@ class MapUnlockManagerTest {
         val expectedTotalSaved = goals.fold(0L) { acc, goal ->
             acc + goal.savedAmount.coerceAtLeast(0).toLong()
         }
-        val totalAvailable = availableCountries.size
+        val unlockableCountries = availableCountries.filter { countryId ->
+            MapCountryDefinitions.definitions[countryId]?.imageRes != null
+        }
+        val totalUnlockable = unlockableCountries.size
         val perCountryRequirement = 500L
-        val expectedLastThreshold = perCountryRequirement * totalAvailable.toLong()
+        val expectedLastThreshold = perCountryRequirement * totalUnlockable.toLong()
         val prioritizedCountries = listOf("UKR")
-            .filter { availableCountries.contains(it) }
+            .filter { unlockableCountries.contains(it) }
 
         assertEquals(expectedTotalTarget, unlockState.totalTarget)
         assertEquals(expectedTotalSaved, unlockState.totalSaved)
         assertEquals(GoalCurrency.UAH, unlockState.unlockCurrency)
-        assertEquals(totalAvailable, unlockState.unlockableCountryIds.size)
+        assertEquals(totalUnlockable, unlockState.unlockableCountryIds.size)
         assertEquals(prioritizedCountries, unlockState.unlockableCountryIds.take(prioritizedCountries.size))
         assertEquals(perCountryRequirement, unlockState.thresholdsByCountry.getValue(unlockState.unlockableCountryIds.first()))
         assertEquals(expectedLastThreshold, unlockState.thresholdsByCountry.getValue(unlockState.unlockableCountryIds.last()))
-        assertEquals(totalAvailable, unlockState.unlockedCountryIds.size)
+        assertEquals(totalUnlockable, unlockState.unlockedCountryIds.size)
         assertTrue(unlockState.nextUnlockRemaining == null)
         assertEquals(false, unlockState.limitedAccess)
         assertEquals(true, unlockState.hasGoals)
@@ -91,12 +94,15 @@ class MapUnlockManagerTest {
 
         val unlockState = MapUnlockManager.calculateUnlockState(context, goals)
 
+        val unlockableCountries = availableCountries.filter { countryId ->
+            MapCountryDefinitions.definitions[countryId]?.imageRes != null
+        }
         val perCountryRequirement = 10L
         assertEquals(GoalCurrency.USD, unlockState.unlockCurrency)
         assertEquals(goals.first().targetAmount + goals.last().targetAmount.toLong(), unlockState.totalTarget)
         assertEquals(15L, unlockState.totalSaved)
         assertEquals(perCountryRequirement, unlockState.thresholdsByCountry.getValue(unlockState.unlockableCountryIds.first()))
-        assertEquals(availableCountries.size, unlockState.unlockableCountryIds.size)
+        assertEquals(unlockableCountries.size, unlockState.unlockableCountryIds.size)
         assertEquals(1, unlockState.unlockedCountryIds.size)
         assertEquals(5L, unlockState.nextUnlockRemaining)
     }
