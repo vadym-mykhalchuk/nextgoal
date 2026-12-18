@@ -8,6 +8,16 @@
 
 NextGoal is an Android app for planning savings goals and keeping track of contributions. It stores goals and progress on the device so the core workflow works offline.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="NextGoal planner screen with active savings goals" width="230" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/goal-detail.png" alt="NextGoal goal details and contribution history" width="230" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/insights.png" alt="NextGoal savings trend insights chart" width="230" />
+</p>
+
 ## Features
 
 - Set a savings target, currency and deadline for each goal.
