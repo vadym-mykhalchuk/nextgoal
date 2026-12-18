@@ -91,6 +91,13 @@ android {
         viewBinding = true
         buildConfig = true
     }
+
+    testOptions {
+        unitTests {
+            // Robolectric needs compiled XML layouts and string resources to inflate Activities.
+            isIncludeAndroidResources = true
+        }
+    }
 }
 
 dependencies {
