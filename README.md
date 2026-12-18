@@ -1,5 +1,9 @@
 # NextGoal
 
+![CI](https://github.com/vadym-mykhalchuk/nextgoal/actions/workflows/ci.yml/badge.svg)
+![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?logo=kotlin&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
 🏆 Brain Boost nomination at **MetLife Award 2026** · 3rd place at **Junior EXPO 2026** (Junior Achievement Ukraine).
 
 NextGoal is an Android app for planning savings goals and keeping track of contributions. It stores goals and progress on the device so the core workflow works offline.
